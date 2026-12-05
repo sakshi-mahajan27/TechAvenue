@@ -1,6 +1,5 @@
 import {
   PRODUCT_CATEGORIES,
-  type CategorySummary,
   type Product,
   type ProductCategory,
   type ProductListData,
@@ -75,18 +74,15 @@ export function getProductById(id: string): Product {
   return product;
 }
 
-export function getCategories(): CategorySummary[] {
+export function getCategories(): ProductCategory[] {
   const allProducts = getLoadedProducts();
-  const counts = new Map<ProductCategory, number>();
+  const availableCategories = new Set(
+    allProducts.map((product) => product.category)
+  );
 
-  for (const product of allProducts) {
-    counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
-  }
-
-  return PRODUCT_CATEGORIES.map((category) => ({
-    name: category,
-    count: counts.get(category) ?? 0,
-  }));
+  return PRODUCT_CATEGORIES.filter((category) =>
+    availableCategories.has(category)
+  );
 }
 
 export function getBrands(category?: ProductCategory): string[] {

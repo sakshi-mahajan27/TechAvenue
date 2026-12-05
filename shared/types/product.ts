@@ -40,11 +40,6 @@ export interface ProductListData {
   pagination: PaginationMeta;
 }
 
-export interface CategorySummary {
-  name: ProductCategory;
-  count: number;
-}
-
 export interface ProductDetailData {
   product: Product;
 }
@@ -54,7 +49,7 @@ export interface ProductBatchData {
 }
 
 export interface CategoriesData {
-  categories: CategorySummary[];
+  categories: ProductCategory[];
 }
 
 export interface BrandsData {
