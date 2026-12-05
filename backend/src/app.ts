@@ -3,8 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cookieParser from "cookie-parser";
-import type { ApiSuccess, HealthData } from "@techavenue/shared";
 import { env } from "./config/env.js";
+import { loadProductsIntoMemory } from "./store/memoryStore.js";
+import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
@@ -14,26 +15,18 @@ const __dirname = path.dirname(__filename);
 export function createApp(): Express {
   const app = express();
 
+  loadProductsIntoMemory();
+
   app.use(express.json());
   app.use(cookieParser());
 
-  app.get(
-    "/api/health",
-    (_req: Request, res: Response<ApiSuccess<HealthData>>) => {
-      res.status(200).json({
-        success: true,
-        data: {
-          status: "ok",
-        },
-      });
-    }
-  );
+  app.use("/api/products", productRouter);
 
   // Reject unknown API routes before static asset/SPA fallback handling
   app.use("/api", notFoundHandler);
 
   if (env.isProduction) {
-    const frontendDistPath = path.resolve(__dirname, "../../../frontend/dist");
+    const frontendDistPath = path.resolve(__dirname, "../../frontend/dist");
     const indexHtmlPath = path.join(frontendDistPath, "index.html");
 
     if (fs.existsSync(indexHtmlPath)) {

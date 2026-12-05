@@ -1,0 +1,4684 @@
+[
+  {
+    "id": "PROD-001",
+    "name": "Apple iPhone 15 Pro (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Grade 5 titanium smartphone powered by the 3nm A17 Pro chip with a 6.1-inch Super Retina XDR ProMotion display, Action Button, USB-C 10Gbps transfer, and a 48MP Pro camera system.",
+    "price": 119900,
+    "originalPrice": 134900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_iPhone_15_Pro.jpg/960px-Apple_iPhone_15_Pro.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/IPhone_15_pro_model.jpg/960px-IPhone_15_pro_model.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch LTPO Super Retina XDR OLED, 120Hz",
+      "Processor": "Apple A17 Pro (3nm)",
+      "Storage": "128GB NVMe",
+      "Camera": "48MP Main + 12MP Ultra Wide + 12MP 3x Telephoto",
+      "Connectivity": "5G, Wi-Fi 6E, USB-C (USB 3)",
+      "Protection": "IP68 Ceramic Shield"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-002",
+    "name": "Apple iPhone 15 Pro Max (256GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Apple's 6.7-inch titanium flagship featuring the A17 Pro processor, 5x optical tetraprism telephoto zoom, ProRes log video recording, and extended all-day battery life.",
+    "price": 144900,
+    "originalPrice": 159900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/IPhone_Pro_%28Max%29.jpg/960px-IPhone_Pro_%28Max%29.jpg"
+    ],
+    "specifications": {
+      "Display": "6.7-inch Super Retina XDR OLED, 120Hz",
+      "Processor": "Apple A17 Pro",
+      "Storage": "256GB NVMe",
+      "Camera": "48MP Main + 12MP Ultra Wide + 12MP 5x Telephoto",
+      "Battery": "4441 mAh, MagSafe & USB-C",
+      "Material": "Grade 5 Titanium"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-003",
+    "name": "Apple iPhone 15 (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Color-infused glass and aluminum smartphone featuring Dynamic Island, the A16 Bionic chip, a 48MP main camera with 2x optical-quality telephoto crop, and USB-C charging.",
+    "price": 69900,
+    "originalPrice": 79900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Back_of_iPhone_15.jpg/960px-Back_of_iPhone_15.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Super Retina XDR OLED",
+      "Processor": "Apple A16 Bionic",
+      "Storage": "128GB",
+      "Camera": "48MP Main + 12MP Ultra Wide",
+      "Port": "USB-C",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-004",
+    "name": "Apple iPhone 15 Plus (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Large-screen 6.7-inch iPhone combining Dynamic Island, A16 Bionic efficiency, a 48MP main sensor, and up to 26 hours of video playback.",
+    "price": 79900,
+    "originalPrice": 89900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/IPhone_%28Plus%29.jpg/960px-IPhone_%28Plus%29.jpg"
+    ],
+    "specifications": {
+      "Display": "6.7-inch Super Retina XDR OLED",
+      "Processor": "Apple A16 Bionic",
+      "Storage": "128GB",
+      "Camera": "48MP Main + 12MP Ultra Wide",
+      "Battery": "4383 mAh",
+      "Port": "USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-005",
+    "name": "Apple iPhone 14 Pro (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Surgical-grade stainless steel flagship introducing the Dynamic Island, Always-On 120Hz OLED display, A16 Bionic chip, and 48MP ProRAW photography.",
+    "price": 109900,
+    "originalPrice": 129900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/IPhone_14_Pro_Deep_Purple.jpg/960px-IPhone_14_Pro_Deep_Purple.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Back_of_the_iPhone_14_Pro.jpg/960px-Back_of_the_iPhone_14_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch LTPO Super Retina XDR, 120Hz",
+      "Processor": "Apple A16 Bionic",
+      "Storage": "128GB",
+      "Camera": "48MP Main + 12MP Ultra Wide + 12MP 3x Telephoto",
+      "Material": "Surgical-Grade Stainless Steel",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-006",
+    "name": "Apple iPhone 14 (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Reliable 6.1-inch OLED smartphone powered by the A15 Bionic 5-core GPU chip, featuring Photonic Engine low-light imaging, Action mode video stabilization, and Crash Detection.",
+    "price": 58900,
+    "originalPrice": 69900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/IPhone_14_Product_Red.jpg/960px-IPhone_14_Product_Red.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Super Retina XDR OLED",
+      "Processor": "Apple A15 Bionic",
+      "Storage": "128GB",
+      "Camera": "12MP Dual System with Photonic Engine",
+      "Connectivity": "5G, Wi-Fi 6, MagSafe",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-007",
+    "name": "Apple iPhone 13 Pro (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Stainless steel smartphone with 120Hz ProMotion OLED, A15 Bionic silicon, macro photography capability, and Cinematic mode depth-of-field recording.",
+    "price": 89900,
+    "originalPrice": 119900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Apple_iPhone_13_Pro_and_13_Pro_Max.jpg/960px-Apple_iPhone_13_Pro_and_13_Pro_Max.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Back_of_the_iPhone_13_Pro.jpg/960px-Back_of_the_iPhone_13_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch ProMotion OLED 120Hz",
+      "Processor": "Apple A15 Bionic",
+      "Storage": "128GB",
+      "Camera": "12MP Triple Pro Camera (3x Telephoto)",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-008",
+    "name": "Apple iPhone 12 Pro (128GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Flat-edge stainless steel 5G smartphone featuring the A14 Bionic chip, LiDAR scanner for low-light autofocus and AR depth mapping, and MagSafe magnetic charging.",
+    "price": 69900,
+    "originalPrice": 119900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/IPhone_12_Pro_-_3.jpg/960px-IPhone_12_Pro_-_3.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Super Retina XDR OLED",
+      "Processor": "Apple A14 Bionic",
+      "Storage": "128GB",
+      "Camera": "12MP Triple + LiDAR Scanner",
+      "Connectivity": "5G, MagSafe"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-009",
+    "name": "Apple iPhone 12 (64GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Lightweight aerospace-grade aluminum 5G iPhone with Ceramic Shield front cover, edge-to-edge OLED screen, and Night mode on both wide and ultra-wide cameras.",
+    "price": 44900,
+    "originalPrice": 59900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/IPhone_12_-_3.jpg/960px-IPhone_12_-_3.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Super Retina XDR OLED",
+      "Processor": "Apple A14 Bionic",
+      "Storage": "64GB",
+      "Camera": "12MP Wide + 12MP Ultra Wide",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-010",
+    "name": "Apple iPhone 11 (64GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Durable aluminum and glass smartphone powered by the A13 Bionic chip with dual 12MP ultra-wide and wide cameras, 4K 60fps video, and Liquid Retina HD LCD.",
+    "price": 38900,
+    "originalPrice": 49900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/IPhone_11_RED.jpg/960px-IPhone_11_RED.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Liquid Retina HD IPS",
+      "Processor": "Apple A13 Bionic",
+      "Storage": "64GB",
+      "Camera": "12MP Dual Camera",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-011",
+    "name": "Apple iPhone SE (3rd Gen, 64GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "Compact 4.7-inch iPhone combining Touch ID home button ergonomics with the flagship A15 Bionic chip and 5G cellular connectivity.",
+    "price": 43900,
+    "originalPrice": 49900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/IPhone_SE_Product_RED_Front.jpg/960px-IPhone_SE_Product_RED_Front.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Back_of_the_iPhone_SE_%283rd_generation%29.jpg/960px-Back_of_the_iPhone_SE_%283rd_generation%29.jpg"
+    ],
+    "specifications": {
+      "Display": "4.7-inch Retina HD IPS",
+      "Processor": "Apple A15 Bionic",
+      "Storage": "64GB",
+      "Security": "Touch ID",
+      "Connectivity": "5G, Wi-Fi 6"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-012",
+    "name": "Apple iPhone XR (64GB)",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "description": "6.1-inch Liquid Retina smartphone featuring Face ID, A12 Bionic processor, Smart HDR portrait imaging, and anodized aluminum frame.",
+    "price": 31900,
+    "originalPrice": 47900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/IPhone_XR.jpg/960px-IPhone_XR.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Back_view_of_iPhone_XR_white.jpg/960px-Back_view_of_iPhone_XR_white.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch Liquid Retina IPS",
+      "Processor": "Apple A12 Bionic",
+      "Storage": "64GB",
+      "Camera": "12MP Wide f/1.8 OIS",
+      "Protection": "IP67"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-013",
+    "name": "Samsung Galaxy S24 Ultra (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Titanium Android flagship equipped with Snapdragon 8 Gen 3 for Galaxy, integrated S Pen, Corning Gorilla Armor anti-reflective glass, and a 200MP quad-telephoto camera.",
+    "price": 121999,
+    "originalPrice": 129999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/SAMSUNG_Galaxy_S24_Ultra.jpg/960px-SAMSUNG_Galaxy_S24_Ultra.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/SAMSUNG_Galaxy_S24_Ultra_%286%29.jpg/960px-SAMSUNG_Galaxy_S24_Ultra_%286%29.jpg"
+    ],
+    "specifications": {
+      "Display": "6.8-inch QHD+ Dynamic AMOLED 2X 120Hz",
+      "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+      "Storage": "256GB UFS 4.0",
+      "Camera": "200MP + 50MP 5x + 12MP + 10MP 3x",
+      "Battery": "5000 mAh, 45W Wired",
+      "Included": "Built-in S Pen"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-014",
+    "name": "Samsung Galaxy S24 (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Compact 6.2-inch Armor Aluminum flagship featuring a 2600-nit LTPO AMOLED display, Galaxy AI live translation tools, and seven generations of OS upgrades.",
+    "price": 74999,
+    "originalPrice": 79999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Samsung_Galaxy_S24_%28webtekno%29_008.png/960px-Samsung_Galaxy_S24_%28webtekno%29_008.png"
+    ],
+    "specifications": {
+      "Display": "6.2-inch FHD+ Dynamic AMOLED 2X 120Hz",
+      "Processor": "Exynos 2400",
+      "Storage": "256GB",
+      "Camera": "50MP OIS + 12MP + 10MP 3x",
+      "Battery": "4000 mAh",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-015",
+    "name": "Samsung Galaxy S23 Ultra (512GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "High-capacity S Pen flagship featuring a 200MP Adaptive Pixel sensor, 10x optical periscope zoom, and custom Snapdragon 8 Gen 2 for Galaxy silicon.",
+    "price": 99999,
+    "originalPrice": 134999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png"
+    ],
+    "specifications": {
+      "Display": "6.8-inch QHD+ Dynamic AMOLED 2X",
+      "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+      "Storage": "512GB UFS 4.0",
+      "Camera": "200MP + 10MP 10x + 10MP 3x + 12MP",
+      "Battery": "5000 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-016",
+    "name": "Samsung Galaxy S23 (128GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Pocket-sized Snapdragon 8 Gen 2 flagship with Gorilla Glass Victus 2 protection, 120Hz AMOLED panel, and Nightography triple cameras.",
+    "price": 49999,
+    "originalPrice": 74999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Galaxy_S23.png/960px-Galaxy_S23.png"
+    ],
+    "specifications": {
+      "Display": "6.1-inch FHD+ Dynamic AMOLED 2X",
+      "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+      "Storage": "128GB",
+      "Camera": "50MP + 12MP + 10MP 3x",
+      "Battery": "3900 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-017",
+    "name": "Samsung Galaxy S22 Ultra (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Sleek contour-less S-series flagship integrating the Note-series S Pen slot, 108MP main sensor, and 100x Space Zoom capability.",
+    "price": 84999,
+    "originalPrice": 109999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Back_of_the_Samsung_Galaxy_S22_Ultra.jpg/960px-Back_of_the_Samsung_Galaxy_S22_Ultra.jpg"
+    ],
+    "specifications": {
+      "Display": "6.8-inch QHD+ Dynamic AMOLED 2X",
+      "Processor": "Snapdragon 8 Gen 1",
+      "Storage": "256GB",
+      "Camera": "108MP + 10MP 10x + 10MP 3x + 12MP",
+      "Battery": "5000 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-018",
+    "name": "Samsung Galaxy S22 (128GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Compact 6.1-inch glass and Armor Aluminum smartphone with 120Hz adaptive AMOLED display and 50MP Dual Pixel autofocus camera.",
+    "price": 44999,
+    "originalPrice": 72999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Back_of_the_Samsung_Galaxy_S22.jpg/960px-Back_of_the_Samsung_Galaxy_S22.jpg"
+    ],
+    "specifications": {
+      "Display": "6.1-inch FHD+ Dynamic AMOLED 2X",
+      "Processor": "Snapdragon 8 Gen 1",
+      "Storage": "128GB",
+      "Camera": "50MP + 12MP + 10MP",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-019",
+    "name": "Samsung Galaxy S21 Ultra (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Contour-cut metal camera housing flagship with dual telephoto zoom lenses, 108MP sensor, and WQHD+ 120Hz Dynamic AMOLED display.",
+    "price": 64999,
+    "originalPrice": 105999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/SAMSUNG_Galaxy_S21_Ultra%281%29.jpg/960px-SAMSUNG_Galaxy_S21_Ultra%281%29.jpg"
+    ],
+    "specifications": {
+      "Display": "6.8-inch WQHD+ Dynamic AMOLED 2X",
+      "Processor": "Exynos 2100",
+      "Storage": "256GB",
+      "Camera": "108MP + 10MP 10x + 10MP 3x + 12MP",
+      "Battery": "5000 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-020",
+    "name": "Samsung Galaxy Z Fold5 (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Zero-gap Flex Hinge book-style foldable unfolding into a 7.6-inch Dynamic AMOLED 2X workspace powered by Snapdragon 8 Gen 2 for Galaxy.",
+    "price": 134999,
+    "originalPrice": 154999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Samsung_Galaxy_Fold_5.jpg/960px-Samsung_Galaxy_Fold_5.jpg"
+    ],
+    "specifications": {
+      "Display": "7.6-inch Main + 6.2-inch Cover AMOLED 120Hz",
+      "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+      "Storage": "256GB UFS 4.0",
+      "Camera": "50MP + 12MP + 10MP 3x",
+      "Protection": "IPX8 Water Resistant"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-021",
+    "name": "Samsung Galaxy Z Fold4 (256GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Multitasking foldable smartphone featuring PC-style taskbar navigation, Armor Aluminum frame, and under-display inner selfie camera.",
+    "price": 114999,
+    "originalPrice": 154999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Front_of_the_Samsung_Galaxy_Z_Fold_4.jpg/960px-Front_of_the_Samsung_Galaxy_Z_Fold_4.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Samsung_Galaxy_Z_Fold_4.jpg/960px-Samsung_Galaxy_Z_Fold_4.jpg"
+    ],
+    "specifications": {
+      "Display": "7.6-inch Foldable Dynamic AMOLED 2X",
+      "Processor": "Snapdragon 8+ Gen 1",
+      "Storage": "256GB",
+      "Camera": "50MP + 12MP + 10MP",
+      "Battery": "4400 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-022",
+    "name": "Samsung Galaxy Z Flip4 (128GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Compact clamshell foldable featuring FlexCam hands-free angle capture, 1.9-inch Super AMOLED cover screen, and IPX8 water resistance.",
+    "price": 64999,
+    "originalPrice": 89999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Front_of_the_Samsung_Galaxy_Z_Flip_4.jpg/960px-Front_of_the_Samsung_Galaxy_Z_Flip_4.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Samsung_Galaxy_Z_Flip_4.jpg/960px-Samsung_Galaxy_Z_Flip_4.jpg"
+    ],
+    "specifications": {
+      "Display": "6.7-inch Foldable FHD+ AMOLED 120Hz",
+      "Processor": "Snapdragon 8+ Gen 1",
+      "Storage": "128GB",
+      "Camera": "12MP Wide + 12MP Ultra Wide",
+      "Protection": "IPX8"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-023",
+    "name": "Samsung Galaxy A54 5G (128GB)",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "Glass-backed 5G mid-range smartphone with 120Hz Super AMOLED display, 50MP OIS primary camera, and microSD storage expansion.",
+    "price": 33999,
+    "originalPrice": 38999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Back_of_the_Samsung_Galaxy_A54_5G.jpg/960px-Back_of_the_Samsung_Galaxy_A54_5G.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Samsung_Galaxy_A54_5G_2023.jpg/960px-Samsung_Galaxy_A54_5G_2023.jpg"
+    ],
+    "specifications": {
+      "Display": "6.4-inch FHD+ Super AMOLED 120Hz",
+      "Processor": "Exynos 1380",
+      "Storage": "128GB + microSD",
+      "Camera": "50MP OIS + 12MP + 5MP",
+      "Battery": "5000 mAh",
+      "Protection": "IP67"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-024",
+    "name": "Google Pixel 8 (128GB)",
+    "brand": "Google",
+    "category": "Smartphones",
+    "description": "Compact 6.2-inch Actua OLED smartphone powered by Google Tensor G3 with Best Take, Audio Magic Eraser, and seven years of OS and security updates.",
+    "price": 58999,
+    "originalPrice": 75999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Google_Pixel_8_Rose_front.jpg/960px-Google_Pixel_8_Rose_front.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Google_Pixel_8_Rose_rear.jpg/960px-Google_Pixel_8_Rose_rear.jpg"
+    ],
+    "specifications": {
+      "Display": "6.2-inch Actua OLED 120Hz",
+      "Processor": "Google Tensor G3 + Titan M2",
+      "Storage": "128GB",
+      "Camera": "50MP Octa PD + 12MP Ultra Wide",
+      "Battery": "4575 mAh",
+      "Protection": "IP68"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-025",
+    "name": "Google Pixel 7 (128GB)",
+    "brand": "Google",
+    "category": "Smartphones",
+    "description": "Recycled aluminum camera-bar smartphone featuring Tensor G2 silicon, Super Res Zoom up to 8x, and Cinematic Blur video.",
+    "price": 41999,
+    "originalPrice": 59999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Google_Pixel_7_20230416_HOF00365_RAW-Export.png/960px-Google_Pixel_7_20230416_HOF00365_RAW-Export.png"
+    ],
+    "specifications": {
+      "Display": "6.3-inch FHD+ AMOLED 90Hz",
+      "Processor": "Google Tensor G2",
+      "Storage": "128GB",
+      "Camera": "50MP Wide + 12MP Ultra Wide",
+      "Protection": "IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-026",
+    "name": "Google Pixel 6 (128GB)",
+    "brand": "Google",
+    "category": "Smartphones",
+    "description": "Distinctive two-tone Pixel debuting Google's custom Tensor chip, Magic Eraser photo cleanup, and a large 50MP 1/1.31-inch main sensor.",
+    "price": 34999,
+    "originalPrice": 49999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Google_Pixel_6_Sorta_Seafoam_front.jpg/960px-Google_Pixel_6_Sorta_Seafoam_front.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Google_Pixel_6_Sorta_Seafoam_rear.jpg/960px-Google_Pixel_6_Sorta_Seafoam_rear.jpg"
+    ],
+    "specifications": {
+      "Display": "6.4-inch AMOLED 90Hz",
+      "Processor": "Google Tensor",
+      "Storage": "128GB",
+      "Camera": "50MP + 12MP Ultra Wide",
+      "Battery": "4614 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-027",
+    "name": "OnePlus 7 Pro (256GB)",
+    "brand": "OnePlus",
+    "category": "Smartphones",
+    "description": "Notch-free 90Hz Fluid AMOLED flagship featuring a motorized pop-up selfie camera, UFS 3.0 storage, and 30W Warp Charge.",
+    "price": 39999,
+    "originalPrice": 52999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/OnePlus_7_Pro.jpg/960px-OnePlus_7_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "6.67-inch QHD+ Fluid AMOLED 90Hz",
+      "Processor": "Snapdragon 855",
+      "Storage": "256GB UFS 3.0",
+      "Camera": "48MP + 16MP + 8MP 3x Telephoto",
+      "Battery": "4000 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-028",
+    "name": "Xiaomi Redmi Note 10 Pro (128GB)",
+    "brand": "Xiaomi",
+    "category": "Smartphones",
+    "description": "Value-focused 120Hz Super AMOLED smartphone equipped with a 64MP/108MP-class quad camera array, dual stereo speakers, and 33W fast charging.",
+    "price": 16999,
+    "originalPrice": 19999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Xiaomi_Redmi_Note_10_Pro.jpg/960px-Xiaomi_Redmi_Note_10_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "6.67-inch FHD+ Super AMOLED 120Hz",
+      "Processor": "Snapdragon 732G",
+      "Storage": "128GB",
+      "Battery": "5020 mAh, 33W",
+      "Audio": "Dual Stereo + 3.5mm Jack"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-029",
+    "name": "Nothing Phone (1) (256GB)",
+    "brand": "Nothing",
+    "category": "Smartphones",
+    "description": "Transparent-back smartphone featuring the signature LED Glyph Interface, symmetrical bezel 120Hz OLED screen, and dual 50MP rear cameras.",
+    "price": 29999,
+    "originalPrice": 35999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Nothing_Phone.jpg/960px-Nothing_Phone.jpg"
+    ],
+    "specifications": {
+      "Display": "6.55-inch OLED 120Hz",
+      "Processor": "Snapdragon 778G+",
+      "Storage": "256GB",
+      "Camera": "50MP Sony IMX766 OIS + 50MP Ultra Wide",
+      "Feature": "Glyph LED Interface"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-030",
+    "name": "Motorola Edge 50 Neo (256GB)",
+    "brand": "Motorola",
+    "category": "Smartphones",
+    "description": "Compact MIL-STD-810H durable 5G phone with Pantone-validated pOLED LTPO display, 3x telephoto lens, and 68W TurboPower + 15W wireless charging.",
+    "price": 23999,
+    "originalPrice": 29999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Motorola_Edge_50_Neo.jpg/960px-Motorola_Edge_50_Neo.jpg"
+    ],
+    "specifications": {
+      "Display": "6.4-inch 1.5K LTPO pOLED 120Hz",
+      "Processor": "Dimensity 7300",
+      "Storage": "256GB",
+      "Camera": "50MP Sony LYTIA 700C + 13MP + 10MP 3x",
+      "Protection": "IP68 + MIL-STD-810H"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-031",
+    "name": "Apple MacBook Pro 16 (M1 Pro, 16GB)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "description": "16.2-inch Liquid Retina XDR mini-LED workstation powered by Apple M1 Pro silicon with MagSafe 3, three Thunderbolt 4 ports, HDMI, and SDXC card reader.",
+    "price": 219900,
+    "originalPrice": 239900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia.jpg/960px-MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia.jpg"
+    ],
+    "specifications": {
+      "Display": "16.2-inch Liquid Retina XDR 120Hz",
+      "Processor": "Apple M1 Pro (10-Core CPU / 16-Core GPU)",
+      "Memory": "16GB Unified Memory",
+      "Storage": "512GB NVMe SSD",
+      "Ports": "3x Thunderbolt 4, HDMI, SDXC, MagSafe 3"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-032",
+    "name": "Apple MacBook Pro 14 (M1 Pro, 16GB)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "description": "Compact 14.2-inch pro notebook featuring 1600-nit peak XDR contrast, six-speaker spatial audio, studio-quality mics, and full pro port selection.",
+    "price": 179900,
+    "originalPrice": 194900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Apple_Macbook_Pro_14%22_2021_-_Back_cover.png/960px-Apple_Macbook_Pro_14%22_2021_-_Back_cover.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png/960px-Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png"
+    ],
+    "specifications": {
+      "Display": "14.2-inch Liquid Retina XDR 120Hz",
+      "Processor": "Apple M1 Pro",
+      "Memory": "16GB Unified",
+      "Storage": "512GB SSD",
+      "Weight": "1.60 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-033",
+    "name": "Apple MacBook Pro 15 Touch Bar",
+    "brand": "Apple",
+    "category": "Laptops",
+    "description": "15.4-inch Retina aluminum notebook equipped with quad Thunderbolt 3 ports, Force Touch trackpad, and Radeon Pro discrete graphics.",
+    "price": 129900,
+    "originalPrice": 179900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Apple_MacBook_Pro_15%22_%282017%29.jpg/960px-Apple_MacBook_Pro_15%22_%282017%29.jpg"
+    ],
+    "specifications": {
+      "Display": "15.4-inch Retina IPS (2880x1800)",
+      "Processor": "Intel Core i7 Quad-Core",
+      "Memory": "16GB RAM",
+      "Storage": "512GB PCIe SSD",
+      "Ports": "4x Thunderbolt 3 (USB-C)"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-034",
+    "name": "Apple MacBook Air 13 (M2, 256GB)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "description": "Fanless 11.3mm Starlight aluminum ultraportable driven by the Apple M2 chip with MagSafe 3 charging, 1080p FaceTime HD camera, and 18-hour battery.",
+    "price": 92900,
+    "originalPrice": 99900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/M2_Macbook_Air_Starlight_model.jpg/960px-M2_Macbook_Air_Starlight_model.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/MacBook_Air_%28A2681%29_rear.jpg/960px-MacBook_Air_%28A2681%29_rear.jpg"
+    ],
+    "specifications": {
+      "Display": "13.6-inch Liquid Retina IPS (500 nits)",
+      "Processor": "Apple M2 (8-Core CPU)",
+      "Memory": "8GB Unified",
+      "Storage": "256GB SSD",
+      "Weight": "1.24 kg"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-035",
+    "name": "Apple MacBook Air 13 (M1, 256GB)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "description": "Iconic wedge-design silent MacBook powered by Apple M1 silicon, featuring Retina P3 color display, Touch ID, and fanless all-day efficiency.",
+    "price": 74900,
+    "originalPrice": 89900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Macbook_Air_2020_%28M1%29.jpg/960px-Macbook_Air_2020_%28M1%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/MacBook_M1.jpg/960px-MacBook_M1.jpg"
+    ],
+    "specifications": {
+      "Display": "13.3-inch Retina IPS",
+      "Processor": "Apple M1 (8-Core CPU)",
+      "Memory": "8GB Unified",
+      "Storage": "256GB SSD",
+      "Weight": "1.29 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-036",
+    "name": "Dell XPS 13 InfinityEdge",
+    "brand": "Dell",
+    "category": "Laptops",
+    "description": "Precision-machined aluminum and carbon-fiber palm rest ultrabook featuring a virtually borderless InfinityEdge display and Thunderbolt connectivity.",
+    "price": 114990,
+    "originalPrice": 129990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dell_XPS_13_%282018%29.png/960px-Dell_XPS_13_%282018%29.png"
+    ],
+    "specifications": {
+      "Display": "13.3-inch InfinityEdge IPS",
+      "Processor": "Intel Core i7",
+      "Memory": "16GB RAM",
+      "Storage": "512GB PCIe SSD",
+      "Weight": "1.23 kg"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-037",
+    "name": "Dell XPS 15 Creator Edition",
+    "brand": "Dell",
+    "category": "Laptops",
+    "description": "15.6-inch CNC aluminum creator laptop combining a color-accurate InfinityEdge panel with discrete NVIDIA GTX/RTX acceleration and full-size SD slot.",
+    "price": 159990,
+    "originalPrice": 179990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_XPS_15_%282015%29.png/960px-Dell_XPS_15_%282015%29.png"
+    ],
+    "specifications": {
+      "Display": "15.6-inch InfinityEdge 4K/FHD IPS",
+      "Processor": "Intel Core i7 H-Series",
+      "Memory": "16GB DDR4",
+      "Storage": "512GB NVMe SSD",
+      "Weight": "1.95 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-038",
+    "name": "Dell Precision 7510 Mobile Workstation",
+    "brand": "Dell",
+    "category": "Laptops",
+    "description": "ISV-certified 15.6-inch mobile workstation engineered for CAD, 3D modeling, and enterprise engineering with dual-fan thermal exhaust.",
+    "price": 94990,
+    "originalPrice": 124990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dell_Precision_7510.jpg/960px-Dell_Precision_7510.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch FHD Anti-Glare IPS",
+      "Processor": "Intel Core i7 / Xeon Mobile",
+      "Memory": "16GB DDR4",
+      "Storage": "512GB NVMe SSD",
+      "Ports": "HDMI, Mini DP, 4x USB 3.0, RJ45"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-039",
+    "name": "Dell Latitude E6400 Business Edition",
+    "brand": "Dell",
+    "category": "Laptops",
+    "description": "Classic magnesium-alloy 14.1-inch enterprise laptop featuring modular optical bay, TrackStick + touchpad dual pointing, and smart-card security.",
+    "price": 32990,
+    "originalPrice": 44990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Dell_Latitude_E6400%2C_model_no._PP27L-3173.jpg/960px-Dell_Latitude_E6400%2C_model_no._PP27L-3173.jpg"
+    ],
+    "specifications": {
+      "Display": "14.1-inch WXGA Matte LCD",
+      "Chassis": "Magnesium Alloy Tri-Metal",
+      "Connectivity": "DisplayPort, eSATA, FireWire, RJ45",
+      "Keyboard": "Backlit Spill-Resistant"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-040",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 7",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "1.09kg carbon-fiber weave enterprise ultrabook featuring the legendary ThinkPad keyboard, quad-speaker Dolby Atmos array, and MIL-STD-810G durability.",
+    "price": 124990,
+    "originalPrice": 149990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/ThinkPad_X1_Carbon_gen7_%280%29.jpg/960px-ThinkPad_X1_Carbon_gen7_%280%29.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch FHD/4K IPS Anti-Glare",
+      "Processor": "Intel Core i7",
+      "Memory": "16GB LPDDR3",
+      "Storage": "512GB PCIe SSD",
+      "Weight": "1.09 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-041",
+    "name": "Lenovo ThinkPad T490",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "14-inch corporate workhorse featuring ThinkShutter physical webcam cover, Thunderbolt 3, full-size RJ45 Ethernet, and rapid USB-C charging.",
+    "price": 82990,
+    "originalPrice": 99990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Lenovo_ThinkPad_T490.jpg/960px-Lenovo_ThinkPad_T490.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch FHD IPS",
+      "Processor": "Intel Core i5 / i7",
+      "Memory": "16GB DDR4",
+      "Storage": "512GB SSD",
+      "Ports": "Thunderbolt 3, USB-C, 2x USB-A, HDMI, RJ45"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-042",
+    "name": "Lenovo ThinkPad T430",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "Serviceable 14-inch ThinkPad known for roll-cage chassis durability, ThinkLight keyboard illumination, and modular UltraBay expandability.",
+    "price": 28990,
+    "originalPrice": 39990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Lenovo_ThinkPad_T430.jpg/960px-Lenovo_ThinkPad_T430.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch Anti-Glare LED",
+      "Memory": "8GB DDR3",
+      "Storage": "256GB SSD",
+      "Ports": "Mini DisplayPort, VGA, USB 3.0, RJ45",
+      "Durability": "MIL-STD-810G Roll Cage"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-043",
+    "name": "Lenovo Yoga 3 Pro Convertible",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "Ultra-slim watchband-hinge 2-in-1 convertible laptop featuring a 3200x1800 QHD+ touchscreen and four flexible stand/tent/tablet modes.",
+    "price": 74990,
+    "originalPrice": 99990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Lenovo_YOGA_3_Pro_%2814922206083%29.jpg/960px-Lenovo_YOGA_3_Pro_%2814922206083%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lenovo_YOGA_3_Pro_%2815356226748%29.jpg/960px-Lenovo_YOGA_3_Pro_%2815356226748%29.jpg"
+    ],
+    "specifications": {
+      "Display": "13.3-inch QHD+ (3200x1800) IPS Touch",
+      "Hinge": "813-Piece Watchband 360° Hinge",
+      "Memory": "8GB RAM",
+      "Storage": "512GB SSD",
+      "Weight": "1.19 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-044",
+    "name": "Lenovo Legion Y520 Gaming",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "15.6-inch dedicated gaming laptop equipped with crimson backlit keyboard, Harman Dolby Audio speakers, and dual-fan rear thermal vents.",
+    "price": 69990,
+    "originalPrice": 84990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Lenovo_Legion_Y520_%281%29.jpg/960px-Lenovo_Legion_Y520_%281%29.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch FHD IPS Anti-Glare",
+      "Processor": "Intel Core i7 H-Series",
+      "Graphics": "NVIDIA GeForce GTX 1050 Ti",
+      "Memory": "16GB DDR4",
+      "Storage": "256GB SSD + 1TB HDD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-045",
+    "name": "Lenovo IdeaPad 100-15IBY",
+    "brand": "Lenovo",
+    "category": "Laptops",
+    "description": "Practical 15.6-inch everyday home and student laptop offering a full-size AccuType keyboard with numeric keypad and lightweight chassis.",
+    "price": 27990,
+    "originalPrice": 33990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg/960px-Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch HD LED",
+      "Memory": "8GB RAM",
+      "Storage": "256GB SSD",
+      "Ports": "HDMI, USB 3.0, USB 2.0, SD Reader",
+      "Weight": "2.3 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-046",
+    "name": "HP Spectre x360 13t Convertible",
+    "brand": "HP",
+    "category": "Laptops",
+    "description": "Gem-cut CNC aluminum 2-in-1 convertible laptop featuring 360-degree geared hinge, Bang & Olufsen quad speakers, and Thunderbolt 3 ports.",
+    "price": 129990,
+    "originalPrice": 144990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Hp_Spectre_x360.jpg/960px-Hp_Spectre_x360.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Hp_Spectre_x360_13t.jpg/960px-Hp_Spectre_x360_13t.jpg"
+    ],
+    "specifications": {
+      "Display": "13.3-inch IPS Touch Micro-Edge",
+      "Processor": "Intel Core i7",
+      "Memory": "16GB RAM",
+      "Storage": "512GB NVMe SSD",
+      "Audio": "Bang & Olufsen Quad Speakers",
+      "Weight": "1.29 kg"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-047",
+    "name": "HP EliteBook 840 G8",
+    "brand": "HP",
+    "category": "Laptops",
+    "description": "14-inch aluminum business notebook engineered with HP Sure View privacy options, dual Thunderbolt 4 ports, and quiet whisper-keys.",
+    "price": 98990,
+    "originalPrice": 115990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/HP_EliteBook_840_G8.png/960px-HP_EliteBook_840_G8.png"
+    ],
+    "specifications": {
+      "Display": "14-inch FHD IPS Anti-Glare",
+      "Processor": "Intel Core i7 11th Gen",
+      "Memory": "16GB DDR4",
+      "Storage": "512GB NVMe SSD",
+      "Ports": "2x Thunderbolt 4, 2x USB-A, HDMI 2.0"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-048",
+    "name": "HP Envy x2 Detachable",
+    "brand": "HP",
+    "category": "Laptops",
+    "description": "Fanless magnetic detachable hybrid combining an aluminum tablet display with a full-size island-style keyboard dock and Beats Audio.",
+    "price": 62990,
+    "originalPrice": 74990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/HP_Envy_X2_%28edit%29.jpg/960px-HP_Envy_X2_%28edit%29.jpg"
+    ],
+    "specifications": {
+      "Display": "11.6-inch IPS Touch",
+      "FormFactor": "Magnetic 2-in-1 Detachable",
+      "Storage": "256GB SSD",
+      "Audio": "Beats Audio Dual Speakers"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-049",
+    "name": "ASUS ZenBook Duo UX481FL",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "Dual-screen productivity laptop pairing a 14-inch FHD NanoEdge main panel with a full-width 12.6-inch ScreenPad Plus touchscreen above the keyboard.",
+    "price": 119990,
+    "originalPrice": 134990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/ASUS_ZenBook_Duo_UX481FL.jpg/960px-ASUS_ZenBook_Duo_UX481FL.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch FHD + 12.6-inch ScreenPad Plus",
+      "Processor": "Intel Core i7 10th Gen",
+      "Graphics": "NVIDIA GeForce MX250",
+      "Memory": "16GB LPDDR3",
+      "Storage": "512GB PCIe SSD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-050",
+    "name": "ASUS Zenbook S OLED (2024)",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "Ultra-thin Ceraluminum-lid OLED ultrabook featuring 3K Lumina OLED color precision, Harman Kardon audio, and full-width USB4 connectivity.",
+    "price": 124990,
+    "originalPrice": 139990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Asus_ZenBook_20240811_HOF4954_RAW-Export_ALPHA.png/960px-Asus_ZenBook_20240811_HOF4954_RAW-Export_ALPHA.png"
+    ],
+    "specifications": {
+      "Display": "14-inch 3K Lumina OLED 120Hz",
+      "Processor": "Intel Core Ultra 7",
+      "Memory": "16GB LPDDR5x",
+      "Storage": "1TB NVMe SSD",
+      "Weight": "1.20 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-051",
+    "name": "ASUS ROG Strix G15 Advantage Edition",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "All-AMD high-refresh esports laptop powered by Ryzen 9 5900HX and Radeon RX 6800M graphics with liquid metal cooling and per-key RGB.",
+    "price": 134990,
+    "originalPrice": 154990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/ASUS_ROG_Strix_G15_%28G513QY-HQ012T%29-top_keyboard_WASD_PNr%C2%B00888.jpg/960px-ASUS_ROG_Strix_G15_%28G513QY-HQ012T%29-top_keyboard_WASD_PNr%C2%B00888.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch QHD 165Hz / FHD 300Hz",
+      "Processor": "AMD Ryzen 9 5900HX",
+      "Graphics": "AMD Radeon RX 6800M 12GB",
+      "Memory": "16GB DDR4",
+      "Storage": "1TB NVMe SSD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-052",
+    "name": "ASUS ROG Zephyrus G14",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "CNC-milled 14-inch ultraportable gaming and creator powerhouse featuring a 3K 120Hz ROG Nebula OLED panel and Slash Lighting lid strip.",
+    "price": 149990,
+    "originalPrice": 164990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/ASUS_ROG_Zephyrus_2026-08-15_G14.jpg/960px-ASUS_ROG_Zephyrus_2026-08-15_G14.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch 3K ROG Nebula OLED 120Hz",
+      "Processor": "AMD Ryzen 9",
+      "Graphics": "NVIDIA GeForce RTX 4060",
+      "Memory": "16GB LPDDR5x",
+      "Weight": "1.50 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-053",
+    "name": "ASUS VivoBook S15 OLED",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "15.6-inch metallic-lid performance laptop pairing a high-brightness OLED display with ergonomic ErgoSense typing and fast PCIe 4.0 storage.",
+    "price": 84990,
+    "originalPrice": 96990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Asus_vivobook_S15_i9.jpg/960px-Asus_vivobook_S15_i9.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch OLED",
+      "Processor": "Intel Core i9 / Ultra H-Series",
+      "Memory": "16GB RAM",
+      "Storage": "512GB NVMe SSD",
+      "Weight": "1.60 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-054",
+    "name": "ASUS VivoBook 15",
+    "brand": "ASUS",
+    "category": "Laptops",
+    "description": "Slim four-sided NanoEdge everyday notebook with ErgoLift hinge angle, full numeric keypad, and fast SSD storage for work and study.",
+    "price": 46990,
+    "originalPrice": 56990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Asus_Vivobook_15.jpg/960px-Asus_Vivobook_15.jpg"
+    ],
+    "specifications": {
+      "Display": "15.6-inch FHD Anti-Glare",
+      "Processor": "Intel Core i5 / Ryzen 5",
+      "Memory": "16GB RAM",
+      "Storage": "512GB SSD",
+      "Weight": "1.70 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-055",
+    "name": "Acer Swift 7 Ultra-Thin",
+    "brand": "Acer",
+    "category": "Laptops",
+    "description": "Sub-1kg magnesium-lithium ultrabook featuring a 92% screen-to-body ratio Gorilla Glass touchscreen and dual Thunderbolt 3 ports.",
+    "price": 99990,
+    "originalPrice": 119990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Acer_Swift_7_20201101a.jpg/960px-Acer_Swift_7_20201101a.jpg"
+    ],
+    "specifications": {
+      "Display": "14-inch FHD IPS Touch",
+      "Chassis": "Magnesium-Lithium Alloy",
+      "Memory": "16GB LPDDR3",
+      "Storage": "512GB PCIe SSD",
+      "Weight": "0.89 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-056",
+    "name": "Microsoft Surface Laptop 7",
+    "brand": "Microsoft",
+    "category": "Laptops",
+    "description": "Copilot+ anodized aluminum laptop powered by Snapdragon X Elite/Plus with PixelSense Flow 120Hz HDR touchscreen and haptic touchpad.",
+    "price": 116990,
+    "originalPrice": 124990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Microsoft_Surface_Laptop_7.jpg/960px-Microsoft_Surface_Laptop_7.jpg"
+    ],
+    "specifications": {
+      "Display": "13.8-inch PixelSense Flow 120Hz Touch",
+      "Processor": "Snapdragon X Elite / Plus",
+      "Memory": "16GB LPDDR5x",
+      "Storage": "512GB Gen 4 SSD",
+      "Ports": "2x USB4, USB-A, Surface Connect"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-057",
+    "name": "Microsoft Surface Laptop Studio",
+    "brand": "Microsoft",
+    "category": "Laptops",
+    "description": "Dynamic Woven Hinge workstation that transitions smoothly from laptop to stage and flat studio canvas for Surface Slim Pen 2 sketching.",
+    "price": 159990,
+    "originalPrice": 179990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Surface_Laptop_Studio_-_1.jpg/960px-Surface_Laptop_Studio_-_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Surface_Laptop_Studio_-_3.jpg/960px-Surface_Laptop_Studio_-_3.jpg"
+    ],
+    "specifications": {
+      "Display": "14.4-inch PixelSense Flow 120Hz Touch",
+      "Processor": "Intel Core i7 H-Series",
+      "Graphics": "NVIDIA GeForce RTX 3050 Ti",
+      "Memory": "16GB LPDDR4x",
+      "Storage": "512GB SSD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-058",
+    "name": "Framework Laptop 13 (AMD Ryzen)",
+    "brand": "Framework",
+    "category": "Laptops",
+    "description": "Modular, repairable 13.5-inch 3:2 ultraportable with user-swappable Expansion Card ports, matte 2256x1504 display, and upgradeable mainboard.",
+    "price": 109990,
+    "originalPrice": 119990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Framework_Laptop_-_the_Design_Museum.jpg/960px-Framework_Laptop_-_the_Design_Museum.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg/960px-Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg"
+    ],
+    "specifications": {
+      "Display": "13.5-inch 2256x1504 3:2 Matte IPS",
+      "Processor": "AMD Ryzen 7 7840U",
+      "Memory": "16GB DDR5",
+      "Storage": "512GB NVMe SSD",
+      "Modularity": "4x Hot-Swap Expansion Card Bays"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-059",
+    "name": "LG gram Pro 16 (2024)",
+    "brand": "LG",
+    "category": "Laptops",
+    "description": "Featherlight 16-inch magnesium-alloy laptop packing Intel Core Ultra processing, a 144Hz WQXGA anti-glare display, and MIL-STD-810H durability.",
+    "price": 144990,
+    "originalPrice": 162990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/LG_gram_Pro_16_%282024%29_16Z90SPG_%282%29.jpg/960px-LG_gram_Pro_16_%282024%29_16Z90SPG_%282%29.jpg"
+    ],
+    "specifications": {
+      "Display": "16-inch WQXGA (2560x1600) 144Hz IPS",
+      "Processor": "Intel Core Ultra 7 155H",
+      "Memory": "16GB LPDDR5x",
+      "Storage": "1TB Gen4 NVMe SSD",
+      "Weight": "1.19 kg"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-060",
+    "name": "Samsung Galaxy Book Pro 360",
+    "brand": "Samsung",
+    "category": "Laptops",
+    "description": "Ultra-slim 360-degree convertible notebook featuring a vibrant Super AMOLED touchscreen, AKG Dolby Atmos sound, and bundled S Pen.",
+    "price": 124990,
+    "originalPrice": 139990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg/960px-20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg"
+    ],
+    "specifications": {
+      "Display": "13.3/15.6-inch Super AMOLED Touch",
+      "Processor": "Intel Core i7",
+      "Memory": "16GB LPDDR4x",
+      "Storage": "512GB NVMe SSD",
+      "Included": "S Pen"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-061",
+    "name": "Apple iPad Pro 11",
+    "brand": "Apple",
+    "category": "Tablets",
+    "description": "All-screen Liquid Retina 11-inch pro tablet featuring ProMotion 120Hz refresh rate, Face ID, Thunderbolt/USB-C connectivity, and magnetic Apple Pencil support.",
+    "price": 81900,
+    "originalPrice": 89900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Apple_iPad_Pro_11.jpg/960px-Apple_iPad_Pro_11.jpg"
+    ],
+    "specifications": {
+      "Display": "11-inch Liquid Retina 120Hz ProMotion",
+      "Storage": "128GB",
+      "Connectivity": "Wi-Fi 6 / Thunderbolt USB-C",
+      "Audio": "Quad Speaker Audio",
+      "Security": "Face ID"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-062",
+    "name": "Apple iPad Air",
+    "brand": "Apple",
+    "category": "Tablets",
+    "description": "Thin aluminum tablet offering P3 wide-color Liquid Retina clarity, Touch ID security, and Apple Pencil compatibility for study and digital art.",
+    "price": 59900,
+    "originalPrice": 64900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/IPad_Air.png/960px-IPad_Air.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/IPad_Air_Tasten.jpg/960px-IPad_Air_Tasten.jpg"
+    ],
+    "specifications": {
+      "Display": "10.9-inch Liquid Retina IPS",
+      "Storage": "128GB",
+      "Connectivity": "Wi-Fi 6, USB-C",
+      "Security": "Touch ID",
+      "Weight": "461 g"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-063",
+    "name": "Apple iPad (10th Generation)",
+    "brand": "Apple",
+    "category": "Tablets",
+    "description": "All-screen 10.9-inch everyday iPad powered by the A14 Bionic chip with landscape 12MP Ultra Wide Center Stage camera and USB-C.",
+    "price": 34900,
+    "originalPrice": 39900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/About_iPad_%2810th_generation%29.jpg/960px-About_iPad_%2810th_generation%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/IPad_10th_Generation_2024.jpg/960px-IPad_10th_Generation_2024.jpg"
+    ],
+    "specifications": {
+      "Display": "10.9-inch Liquid Retina",
+      "Processor": "Apple A14 Bionic",
+      "Storage": "64GB",
+      "Camera": "12MP Rear + 12MP Landscape Front",
+      "Port": "USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-064",
+    "name": "Apple iPad mini",
+    "brand": "Apple",
+    "category": "Tablets",
+    "description": "Compact one-handed 8.3-inch Liquid Retina tablet crafted for reading, field notes, and mobile gaming in a pocketable aluminum body.",
+    "price": 49900,
+    "originalPrice": 54900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/IPad_Mini.png/960px-IPad_Mini.png"
+    ],
+    "specifications": {
+      "Display": "8.3-inch Liquid Retina",
+      "Storage": "128GB",
+      "Connectivity": "Wi-Fi 6, USB-C",
+      "Weight": "293 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-065",
+    "name": "Samsung Galaxy Tab S8 Ultra",
+    "brand": "Samsung",
+    "category": "Tablets",
+    "description": "Massive 14.6-inch Super AMOLED 120Hz canvas driven by Snapdragon 8 Gen 1, featuring ultra-slim 5.5mm Armor Aluminum build and low-latency S Pen.",
+    "price": 108999,
+    "originalPrice": 122999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Samsung_Galaxy_Tab_S8_Ultra.jpg/960px-Samsung_Galaxy_Tab_S8_Ultra.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Samsung_Galaxy_Tab_S8_Ultra_-_Rear_Side.jpg/960px-Samsung_Galaxy_Tab_S8_Ultra_-_Rear_Side.jpg"
+    ],
+    "specifications": {
+      "Display": "14.6-inch Super AMOLED 120Hz",
+      "Processor": "Snapdragon 8 Gen 1",
+      "Memory": "12GB RAM / 256GB",
+      "Battery": "11200 mAh, 45W",
+      "Included": "Magnetic S Pen"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-066",
+    "name": "Samsung Galaxy Tab S8",
+    "brand": "Samsung",
+    "category": "Tablets",
+    "description": "11-inch 120Hz LTPS TFT productivity tablet with Samsung DeX desktop mode, AKG quad Dolby Atmos speakers, and bundled S Pen.",
+    "price": 58999,
+    "originalPrice": 66999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Samsung_Galaxy_Tab_S8.jpg/960px-Samsung_Galaxy_Tab_S8.jpg"
+    ],
+    "specifications": {
+      "Display": "11-inch WQXGA 120Hz LTPS",
+      "Processor": "Snapdragon 8 Gen 1",
+      "Memory": "8GB RAM / 128GB",
+      "Battery": "8000 mAh",
+      "Included": "S Pen"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-067",
+    "name": "Samsung Galaxy Tab S7+",
+    "brand": "Samsung",
+    "category": "Tablets",
+    "description": "12.4-inch WQXGA+ Super AMOLED 120Hz media and sketching tablet with Snapdragon 865+, magnetic S Pen groove, and 10,090mAh battery.",
+    "price": 69999,
+    "originalPrice": 79999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/27/Samsung_Galaxy_Tab_S7%2B.png"
+    ],
+    "specifications": {
+      "Display": "12.4-inch Super AMOLED 120Hz",
+      "Processor": "Snapdragon 865+",
+      "Memory": "6GB RAM / 128GB",
+      "Battery": "10090 mAh",
+      "Audio": "Quad AKG Speakers"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-068",
+    "name": "Samsung Galaxy Tab S5e",
+    "brand": "Samsung",
+    "category": "Tablets",
+    "description": "Ultra-thin 5.5mm 400g aluminum tablet with a crisp 10.5-inch WQXGA Super AMOLED screen and quad AKG speakers.",
+    "price": 35999,
+    "originalPrice": 39999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/Samsung_Galaxy_Tab_S5e.jpg"
+    ],
+    "specifications": {
+      "Display": "10.5-inch Super AMOLED (2560x1600)",
+      "Thickness": "5.5 mm",
+      "Weight": "400 g",
+      "Battery": "7040 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-069",
+    "name": "Samsung Galaxy Tab A (with S Pen)",
+    "brand": "Samsung",
+    "category": "Tablets",
+    "description": "10.1-inch WUXGA family and student tablet equipped with an integrated S Pen stylus slot and expandable microSD storage.",
+    "price": 22999,
+    "originalPrice": 26999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Samsung_Galaxy_Tab_A_%282016%29_with_S_Pen.png/960px-Samsung_Galaxy_Tab_A_%282016%29_with_S_Pen.png"
+    ],
+    "specifications": {
+      "Display": "10.1-inch WUXGA (1920x1200) PLS",
+      "Included": "Built-in S Pen",
+      "Battery": "7300 mAh",
+      "Expansion": "microSD up to 256GB"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-070",
+    "name": "Microsoft Surface Pro 9 (Sapphire)",
+    "brand": "Microsoft",
+    "category": "Tablets",
+    "description": "13-inch PixelSense Flow 120Hz 2-in-1 Windows tablet with built-in kickstand, dual Thunderbolt 4 ports, and 12th Gen Intel Core power.",
+    "price": 112990,
+    "originalPrice": 124990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Surface_Pro_9_in_Sapphire_colour.jpg/960px-Surface_Pro_9_in_Sapphire_colour.jpg"
+    ],
+    "specifications": {
+      "Display": "13-inch PixelSense Flow 120Hz",
+      "Processor": "Intel Core i5/i7 12th Gen",
+      "Memory": "16GB LPDDR5",
+      "Storage": "256GB Removable SSD",
+      "Ports": "2x Thunderbolt 4"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-071",
+    "name": "Microsoft Surface Pro 6",
+    "brand": "Microsoft",
+    "category": "Tablets",
+    "description": "Magnesium-body 12.3-inch PixelSense 2-in-1 Windows tablet featuring a 165-degree kickstand and quiet fanless Core i5 architecture.",
+    "price": 69990,
+    "originalPrice": 84990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/MS_Surface_Pro_6.jpg/960px-MS_Surface_Pro_6.jpg"
+    ],
+    "specifications": {
+      "Display": "12.3-inch PixelSense (2736x1824)",
+      "Processor": "Intel Core i5 8th Gen",
+      "Memory": "8GB RAM",
+      "Storage": "256GB SSD",
+      "Weight": "770 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-072",
+    "name": "Microsoft Surface Go 3",
+    "brand": "Microsoft",
+    "category": "Tablets",
+    "description": "Lightweight 544g 10.5-inch PixelSense Windows tablet built for portable classroom notes, web apps, and Surface Pen sketching.",
+    "price": 42990,
+    "originalPrice": 47990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/MS_Surface_Go_3.png/960px-MS_Surface_Go_3.png"
+    ],
+    "specifications": {
+      "Display": "10.5-inch PixelSense Touch",
+      "Memory": "8GB RAM",
+      "Storage": "128GB SSD",
+      "Weight": "544 g",
+      "Port": "USB-C + microSDXC"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-073",
+    "name": "Google Pixel Tablet (128GB)",
+    "brand": "Google",
+    "category": "Tablets",
+    "description": "10.95-inch porcelain-coated aluminum tablet powered by Google Tensor G2 with quad-speaker audio and built-in Chromecast casting.",
+    "price": 44999,
+    "originalPrice": 49999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream.jpg/960px-Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream_2.jpg/960px-Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream_2.jpg"
+    ],
+    "specifications": {
+      "Display": "10.95-inch WQXGA LCD",
+      "Processor": "Google Tensor G2",
+      "Memory": "8GB RAM / 128GB",
+      "Audio": "4 Built-in Speakers",
+      "Weight": "493 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-074",
+    "name": "Google Pixel Slate",
+    "brand": "Google",
+    "category": "Tablets",
+    "description": "12.3-inch 3000x2000 Molecular Display ChromeOS tablet with dual front-firing speakers and dual USB-C ports.",
+    "price": 49999,
+    "originalPrice": 64999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Google_Pixel_Slate.jpg/960px-Google_Pixel_Slate.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Google_Pixel_Slate_%28closed%29.jpg/960px-Google_Pixel_Slate_%28closed%29.jpg"
+    ],
+    "specifications": {
+      "Display": "12.3-inch Molecular Display (293 PPI)",
+      "OS": "ChromeOS",
+      "Ports": "2x USB-C",
+      "Audio": "Dual Front-Firing Speakers"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-075",
+    "name": "Xiaomi Pad 6S Pro 12.4",
+    "brand": "Xiaomi",
+    "category": "Tablets",
+    "description": "12.4-inch 3K 144Hz 3:2 metal unibody tablet powered by Snapdragon 8 Gen 2 with 120W HyperCharge and six Dolby Atmos speakers.",
+    "price": 49999,
+    "originalPrice": 56999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Xiaomi_Pad_6S_Pro.jpg/960px-Xiaomi_Pad_6S_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "12.4-inch 3K 144Hz IPS",
+      "Processor": "Snapdragon 8 Gen 2",
+      "Memory": "8GB RAM / 256GB",
+      "Battery": "10000 mAh, 120W",
+      "Audio": "6 Speakers"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-076",
+    "name": "Xiaomi Pad 6 (128GB)",
+    "brand": "Xiaomi",
+    "category": "Tablets",
+    "description": "2.8K 144Hz Dolby Vision aluminum tablet powered by Snapdragon 870 with quad Dolby Atmos speakers and USB 3.2 Gen 1 display output.",
+    "price": 26999,
+    "originalPrice": 39999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Xiaomi_Pad_6_display.jpg/960px-Xiaomi_Pad_6_display.jpg"
+    ],
+    "specifications": {
+      "Display": "11-inch 2.8K 144Hz IPS",
+      "Processor": "Snapdragon 870",
+      "Memory": "6GB/8GB RAM / 128GB",
+      "Battery": "8840 mAh, 33W"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-077",
+    "name": "Huawei MatePad Pro 11",
+    "brand": "Huawei",
+    "category": "Tablets",
+    "description": "5.9mm ultra-thin 120Hz OLED tablet featuring six-speaker Huawei Sound tuning and magnetic stylus productivity.",
+    "price": 48999,
+    "originalPrice": 54999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/An_11-inch_HUAWEI_MatePad_Pro.jpg/960px-An_11-inch_HUAWEI_MatePad_Pro.jpg"
+    ],
+    "specifications": {
+      "Display": "11-inch 120Hz OLED",
+      "Thickness": "5.9 mm",
+      "Audio": "6 Speakers",
+      "Weight": "449 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-078",
+    "name": "Amazon Fire HD 8 (2022)",
+    "brand": "Amazon",
+    "category": "Tablets",
+    "description": "Compact 8-inch HD reading and streaming tablet with strengthened aluminosilicate glass, USB-C charging, and 13-hour battery life.",
+    "price": 9999,
+    "originalPrice": 11999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg/960px-Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg"
+    ],
+    "specifications": {
+      "Display": "8-inch HD (1280x800)",
+      "Storage": "32GB + microSD up to 1TB",
+      "Battery": "Up to 13 Hours",
+      "Port": "USB-C + 3.5mm Jack"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-079",
+    "name": "Amazon Kindle Paperwhite",
+    "brand": "Amazon",
+    "category": "Tablets",
+    "description": "Glare-free 300 ppi E-Ink e-reader featuring adjustable warm light, IPX8 waterproofing, and weeks of battery endurance on USB-C.",
+    "price": 14999,
+    "originalPrice": 16999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/2023_Amazon_Kindle_Paperwhite_%281%29.jpg/960px-2023_Amazon_Kindle_Paperwhite_%281%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/2023_Amazon_Kindle_Paperwhite_%282%29.jpg/960px-2023_Amazon_Kindle_Paperwhite_%282%29.jpg"
+    ],
+    "specifications": {
+      "Display": "6.8-inch 300 ppi E-Ink Carta",
+      "Lighting": "17-LED Warm/Cool Front Light",
+      "Protection": "IPX8 Waterproof",
+      "Battery": "Up to 10 Weeks"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-080",
+    "name": "reMarkable 2 Paper Tablet",
+    "brand": "reMarkable",
+    "category": "Tablets",
+    "description": "4.7mm distraction-free E-Ink digital notebook designed to replicate paper friction for handwritten notes, PDF markup, and reading.",
+    "price": 39999,
+    "originalPrice": 43999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Remarkable_2_with_standard_marker.jpg/960px-Remarkable_2_with_standard_marker.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/ReMarkable_tablet_with_pen.jpg/960px-ReMarkable_tablet_with_pen.jpg"
+    ],
+    "specifications": {
+      "Display": "10.3-inch Monochrome CANVAS E-Ink",
+      "Thickness": "4.7 mm",
+      "Storage": "8GB Internal",
+      "Battery": "Up to 2 Weeks",
+      "Weight": "403.5 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-081",
+    "name": "Sony WH-1000XM3 Wireless ANC",
+    "brand": "Sony",
+    "category": "Headphones & Earbuds",
+    "description": "Over-ear wireless headphones featuring Sony's HD Noise Cancelling Processor QN1, 40mm LCP drivers, LDAC Hi-Res audio, and 30-hour USB-C battery life.",
+    "price": 19990,
+    "originalPrice": 29990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back",
+      "ANC": "HD Noise Cancelling Processor QN1",
+      "Battery": "Up to 30 Hours",
+      "Codecs": "LDAC, aptX HD, AAC, SBC",
+      "Weight": "255 g"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-082",
+    "name": "Sony MDR-7506 Studio Monitor",
+    "brand": "Sony",
+    "category": "Headphones & Earbuds",
+    "description": "Industry-standard foldable closed-back studio headphones with 40mm neodymium drivers, coiled OFC cable, and rugged studio reliability.",
+    "price": 8990,
+    "originalPrice": 10990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Sony_MDR-7506_7615.jpg/960px-Sony_MDR-7506_7615.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Sony_MDR-7506_Stowed_7617.jpg/960px-Sony_MDR-7506_Stowed_7617.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back Wired",
+      "Driver": "40mm Neodymium",
+      "Impedance": "63 Ohms",
+      "Frequency": "10 Hz - 20 kHz",
+      "Cable": "3m Coiled + 6.3mm Adapter"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-083",
+    "name": "Sony MDR-CD900ST Studio Reference",
+    "brand": "Sony",
+    "category": "Headphones & Earbuds",
+    "description": "Classic Japanese broadcast and mastering reference headphones offering uncolored vocal midrange and crisp transient response.",
+    "price": 16990,
+    "originalPrice": 19990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/SONY_MDR-CD900ST.jpg/960px-SONY_MDR-CD900ST.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back Wired",
+      "Impedance": "63 Ohms",
+      "Frequency": "5 Hz - 30 kHz",
+      "Plug": "6.3mm Stereo Phone"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-084",
+    "name": "Apple AirPods Pro (2nd Generation)",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "Apple H2-powered active noise cancelling earbuds featuring Adaptive Audio, Conversation Awareness, Personalized Spatial Audio, and MagSafe charging case.",
+    "price": 24900,
+    "originalPrice": 26900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/AirPods_Pro_%282nd_generation%29.jpg/960px-AirPods_Pro_%282nd_generation%29.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Chip": "Apple H2",
+      "Battery": "6h Buds + 30h Case",
+      "Protection": "IP54 Dust & Sweat",
+      "Features": "Active Noise Cancellation, Transparency"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-085",
+    "name": "Apple AirPods Max",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "Anodized aluminum over-ear headphones featuring custom 40mm dynamic drivers, breathable knit-mesh canopy, Digital Crown control, and Spatial Audio.",
+    "price": 59900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Apple_AirPods_Max_3.jpg/960px-Apple_AirPods_Max_3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Apple_airpods_max_with_case.jpg/960px-Apple_airpods_max_with_case.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Wireless",
+      "Driver": "40mm Custom Dynamic",
+      "ANC": "Pro-Level ANC + Transparency",
+      "Battery": "Up to 20 Hours",
+      "Weight": "384.8 g"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-086",
+    "name": "Apple AirPods (2nd Generation)",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "Effortless open-fit true wireless earbuds powered by the Apple H1 chip with automatic ear detection and 24+ hour pocket charging case.",
+    "price": 12900,
+    "originalPrice": 14900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/AirPods_%28cropped%29.jpg/960px-AirPods_%28cropped%29.jpg"
+    ],
+    "specifications": {
+      "Type": "Open-Fit True Wireless",
+      "Chip": "Apple H1",
+      "Battery": "5h Buds + 24h Case",
+      "Connectivity": "Bluetooth 5.0"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-087",
+    "name": "Bose QuietComfort Ultra Earbuds",
+    "brand": "Bose",
+    "category": "Headphones & Earbuds",
+    "description": "In-ear flagship noise cancelling earbuds featuring CustomTune ear calibration and Bose Immersive Audio spatial sound.",
+    "price": 25900,
+    "originalPrice": 28900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bose_QuietComfort_Ultra_Earbuds_-_3.jpg/960px-Bose_QuietComfort_Ultra_Earbuds_-_3.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Audio": "Bose Immersive Audio + CustomTune",
+      "Battery": "6h + 18h Case",
+      "Protection": "IPX4",
+      "Connectivity": "Bluetooth 5.3"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-088",
+    "name": "Bose QuietComfort Earbuds II",
+    "brand": "Bose",
+    "category": "Headphones & Earbuds",
+    "description": "Tailored ANC earbuds adapting noise cancellation and frequency response uniquely to each ear canal with stability bands.",
+    "price": 21900,
+    "originalPrice": 25900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Bose_QuietComfort_Earbuds_II.jpg/960px-Bose_QuietComfort_Earbuds_II.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "ANC": "CustomTune Active Noise Cancellation",
+      "Battery": "6h + 18h Case",
+      "Protection": "IPX4"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-089",
+    "name": "Bose QuietComfort 25 ANC",
+    "brand": "Bose",
+    "category": "Headphones & Earbuds",
+    "description": "Lightweight wired acoustic noise cancelling travel headphones delivering plush earcup comfort and clear inline mic controls.",
+    "price": 14900,
+    "originalPrice": 25200,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Wired ANC",
+      "Power": "1x AAA Battery (Up to 35 Hours ANC)",
+      "Included": "Hard Carry Case + Airline Adapter",
+      "Weight": "195 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-090",
+    "name": "Sennheiser HD 800 S Reference",
+    "brand": "Sennheiser",
+    "category": "Headphones & Earbuds",
+    "description": "Flagship German-engineered open-back audiophile headphones featuring 56mm Ring Radiator transducers and absorber technology for expansive soundstage.",
+    "price": 139990,
+    "originalPrice": 159990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Sennheiser_HD800S.jpg/960px-Sennheiser_HD800S.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sennheiser_HD800S_%28alternate_view%29.jpg/960px-Sennheiser_HD800S_%28alternate_view%29.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Open-Back Wired",
+      "Driver": "56mm Ring Radiator",
+      "Impedance": "300 Ohms",
+      "Frequency": "4 Hz - 51,000 Hz",
+      "Connectors": "4.4mm Balanced + 6.3mm"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-091",
+    "name": "Sennheiser HD 600 Audiophile",
+    "brand": "Sennheiser",
+    "category": "Headphones & Earbuds",
+    "description": "Timeless open-back studio reference headphones praised by engineers and audiophiles for neutral midrange transparency.",
+    "price": 29990,
+    "originalPrice": 34990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/60/Hd600_klein.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Open-Back Wired",
+      "Impedance": "300 Ohms",
+      "Frequency": "12 Hz - 40,500 Hz",
+      "Weight": "260 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-092",
+    "name": "Sennheiser HD 25 DJ Monitor",
+    "brand": "Sennheiser",
+    "category": "Headphones & Earbuds",
+    "description": "Rugged split-headband closed-back on-ear monitor headphones capable of handling high sound pressure levels in loud environments.",
+    "price": 11990,
+    "originalPrice": 14990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Sennheiser_hd-25_headphones.jpg/960px-Sennheiser_hd-25_headphones.jpg"
+    ],
+    "specifications": {
+      "Type": "On-Ear Closed-Back Wired",
+      "Impedance": "70 Ohms",
+      "MaxSPL": "120 dB",
+      "Weight": "140 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-093",
+    "name": "Sennheiser Momentum Over-Ear",
+    "brand": "Sennheiser",
+    "category": "Headphones & Earbuds",
+    "description": "Stainless steel slider and supple leather over-ear headphones delivering rich acoustic punch and low-impedance mobile compatibility.",
+    "price": 17990,
+    "originalPrice": 24990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Momentum1_0.jpg/960px-Momentum1_0.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back",
+      "Impedance": "18 Ohms",
+      "Frequency": "16 Hz - 22 kHz",
+      "Materials": "Stainless Steel + Leather"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-094",
+    "name": "Audio-Technica ATH-M50",
+    "brand": "Audio-Technica",
+    "category": "Headphones & Earbuds",
+    "description": "Acclaimed 45mm large-aperture closed-back studio monitor headphones with 90-degree swiveling earcups for single-ear monitoring.",
+    "price": 12490,
+    "originalPrice": 15990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Audio_Technica_ATH-M50_Headphones.jpg/960px-Audio_Technica_ATH-M50_Headphones.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back Wired",
+      "Driver": "45mm Neodymium",
+      "Impedance": "38 Ohms",
+      "Frequency": "15 Hz - 28 kHz"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-095",
+    "name": "Beats Studio Buds+",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "True wireless ANC earbuds featuring custom acoustic venting, seamless one-touch iOS and Android pairing, and up to 36 hours total playback.",
+    "price": 16900,
+    "originalPrice": 18900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Beats_Studio_Buds_Plus_-_2.jpg/960px-Beats_Studio_Buds_Plus_-_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Beats_Studio_Buds_Plus_-_6.jpg/960px-Beats_Studio_Buds_Plus_-_6.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Battery": "9h + 27h Case",
+      "Protection": "IPX4",
+      "Compatibility": "iOS & Android Fast Pair"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-096",
+    "name": "Beats Solo Wireless On-Ear",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "Foldable compact on-ear wireless headphones engineered for energetic bass response and comfortable portable commuting.",
+    "price": 15900,
+    "originalPrice": 19900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Beats_Solo-2784.jpg/960px-Beats_Solo-2784.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Beats_Solo-2785.jpg/960px-Beats_Solo-2785.jpg"
+    ],
+    "specifications": {
+      "Type": "On-Ear Wireless",
+      "Foldable": "Yes",
+      "Connectivity": "Bluetooth + 3.5mm Cable"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-097",
+    "name": "Samsung Galaxy Buds2 Pro",
+    "brand": "Samsung",
+    "category": "Headphones & Earbuds",
+    "description": "24-bit Hi-Fi two-way speaker earbuds featuring intelligent 360 Audio, Voice Detect transparency, and IPX7 water resistance.",
+    "price": 14999,
+    "originalPrice": 17999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Samsung_Galaxy_Buds_FE_and_Samsung_Galaxy_Buds2_Pro.jpg/960px-Samsung_Galaxy_Buds_FE_and_Samsung_Galaxy_Buds2_Pro.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Speakers": "2-Way Coaxial (Woofer + Tweeter)",
+      "Protection": "IPX7",
+      "Battery": "5h + 13h Case (ANC On)"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-098",
+    "name": "Samsung Galaxy Buds+",
+    "brand": "Samsung",
+    "category": "Headphones & Earbuds",
+    "description": "AKG-tuned dual-driver wireless earbuds celebrated for an exceptional 11-hour single-charge battery life and three-mic call clarity.",
+    "price": 6999,
+    "originalPrice": 11990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/SAMSUNG_Galaxy_Buds%2B_%282%29.jpg/960px-SAMSUNG_Galaxy_Buds%2B_%282%29.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Drivers": "2-Way Dynamic (Woofer + Tweeter)",
+      "Battery": "11h Buds + 11h Case",
+      "Charging": "USB-C + Qi Wireless"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-099",
+    "name": "Samsung Galaxy Buds Live",
+    "brand": "Samsung",
+    "category": "Headphones & Earbuds",
+    "description": "Open-type bean-shaped wireless earbuds housing a 12mm AKG speaker with bass duct and ergonomic tip-free fit.",
+    "price": 7499,
+    "originalPrice": 14990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Samsung_Galaxy_Buds_Live.jpg/960px-Samsung_Galaxy_Buds_Live.jpg"
+    ],
+    "specifications": {
+      "Type": "Open-Fit True Wireless",
+      "Driver": "12mm Sound by AKG",
+      "ANC": "Open-Type ANC",
+      "Battery": "6h + 15h Case"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-100",
+    "name": "JBL Synchros E50BT Wireless",
+    "brand": "JBL",
+    "category": "Headphones & Earbuds",
+    "description": "Over-ear Bluetooth headphones delivering JBL's 50mm PureBass performance, ShareMe dual-headphone audio streaming, and 18-hour playback.",
+    "price": 7999,
+    "originalPrice": 11999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/JBL_Synchros_E50BT.jpg/960px-JBL_Synchros_E50BT.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Wireless",
+      "Driver": "50mm Dynamic",
+      "Battery": "Up to 18 Hours",
+      "Feature": "ShareMe Wireless Audio Sharing"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-101",
+    "name": "Marshall Monitor Over-Ear",
+    "brand": "Marshall",
+    "category": "Headphones & Earbuds",
+    "description": "Classic vinyl-wrapped Marshall studio headphones featuring removable F.T.F. treble-damping filters and collapsible brass hinges.",
+    "price": 12999,
+    "originalPrice": 16999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Marshall_Monitor_Headphone_-_5._details_%282013-05-08_08.38.08_by_Dave_Kobrehel%29.jpg/960px-Marshall_Monitor_Headphone_-_5._details_%282013-05-08_08.38.08_by_Dave_Kobrehel%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Marshall_Monitor_Headphone_-_6._with_a_pouch_%282013-05-08_08.42.13_by_Dave_Kobrehel%29.jpg/960px-Marshall_Monitor_Headphone_-_6._with_a_pouch_%282013-05-08_08.42.13_by_Dave_Kobrehel%29.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back",
+      "Driver": "40mm Dynamic",
+      "Impedance": "42 Ohms",
+      "Included": "Detachable Coil Cable + Carry Pouch"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-102",
+    "name": "Beyerdynamic DT 770 PRO (80 Ohm)",
+    "brand": "Beyerdynamic",
+    "category": "Headphones & Earbuds",
+    "description": "German-made closed-back studio tracking headphones with plush velour earpads, spring-steel headband, and detailed bass extension.",
+    "price": 14490,
+    "originalPrice": 17990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Beyerdynamic_DT_770_PRO_80_Ohm_-01.JPG/960px-Beyerdynamic_DT_770_PRO_80_Ohm_-01.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Beyerdynamic_DT_770_PRO_Headphones.jpg/960px-Beyerdynamic_DT_770_PRO_Headphones.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back Wired",
+      "Impedance": "80 Ohms",
+      "Frequency": "5 Hz - 35 kHz",
+      "Cable": "3m Straight + 6.35mm Adapter"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-103",
+    "name": "Beyerdynamic DT 990 PRO",
+    "brand": "Beyerdynamic",
+    "category": "Headphones & Earbuds",
+    "description": "Open-back studio mixing headphones engineered for spatial transparency, analytical high-frequency detail, and long-session velour comfort.",
+    "price": 14990,
+    "originalPrice": 18490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Beyerdynamic_DT_990.jpg/960px-Beyerdynamic_DT_990.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Open-Back Wired",
+      "Impedance": "250 Ohms",
+      "Frequency": "5 Hz - 35 kHz",
+      "Weight": "250 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-104",
+    "name": "AKG K701 Reference Open-Back",
+    "brand": "AKG",
+    "category": "Headphones & Earbuds",
+    "description": "Flat-wire voice coil reference headphones with Varimotion two-layer diaphragms and genuine leather self-adjusting headband.",
+    "price": 19990,
+    "originalPrice": 24990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/AKG_K701_headphones.jpg/960px-AKG_K701_headphones.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Open-Back Wired",
+      "Impedance": "62 Ohms",
+      "Frequency": "10 Hz - 39.8 kHz",
+      "Cable": "3m 6.3mm Gold-Plated"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-105",
+    "name": "AKG K240 Studio",
+    "brand": "AKG",
+    "category": "Headphones & Earbuds",
+    "description": "Semi-open studio monitoring headphones utilizing 30mm XXL Varimotion transducers and detachable mini-XLR cable.",
+    "price": 6490,
+    "originalPrice": 8490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/AKG_K240_headphones.jpg/960px-AKG_K240_headphones.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Semi-Open Wired",
+      "Impedance": "55 Ohms",
+      "Frequency": "15 Hz - 25 kHz",
+      "Cable": "Detachable 3m Mini-XLR"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-106",
+    "name": "Shure SRH840 Studio Monitor",
+    "brand": "Shure",
+    "category": "Headphones & Earbuds",
+    "description": "Collapsible closed-back reference headphones featuring 40mm neodymium drivers tailored for vocal accuracy and studio isolation.",
+    "price": 13990,
+    "originalPrice": 16990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Shure_SRH840_Iso.jpg/960px-Shure_SRH840_Iso.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Folded_Shure_SRH840.jpg/960px-Folded_Shure_SRH840.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Closed-Back Wired",
+      "Driver": "40mm Neodymium",
+      "Impedance": "44 Ohms",
+      "Frequency": "5 Hz - 25 kHz"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-107",
+    "name": "Google Pixel Buds Pro",
+    "brand": "Google",
+    "category": "Headphones & Earbuds",
+    "description": "Custom 11mm speaker ANC earbuds featuring Silent Seal noise cancellation, Bluetooth multipoint switching, and hands-free Google Assistant.",
+    "price": 17990,
+    "originalPrice": 19990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Pixel_Buds_Pro%2C_orange.jpg/960px-Pixel_Buds_Pro%2C_orange.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Pixel_Buds_Pro_%26_2017%2C_open_cases.jpg/960px-Pixel_Buds_Pro_%26_2017%2C_open_cases.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Driver": "11mm Custom Dynamic",
+      "Battery": "11h (ANC Off) / 31h Total",
+      "Protection": "IPX4 Buds / IPX2 Case"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-108",
+    "name": "Nothing Ear (1) ANC",
+    "brand": "Nothing",
+    "category": "Headphones & Earbuds",
+    "description": "Transparent-stem true wireless earbuds featuring 11.6mm Teenage Engineering tuned drivers and up to 40dB active noise cancellation.",
+    "price": 6999,
+    "originalPrice": 8999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Nothing_ear_%281%29_earphones_%28black%29.jpg/960px-Nothing_ear_%281%29_earphones_%28black%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Nothing_ear_%281%29_accessories.jpg/960px-Nothing_ear_%281%29_accessories.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Driver": "11.6mm Dynamic",
+      "ANC": "Up to 40dB Hybrid ANC",
+      "Battery": "5.7h + 34h Case",
+      "Protection": "IPX4"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-109",
+    "name": "Jabra Elite 8 Active",
+    "brand": "Jabra",
+    "category": "Headphones & Earbuds",
+    "description": "MIL-STD-810H ruggedized workout earbuds featuring IP68 dust/waterproofing, ShakeGrip liquid silicone coating, and Adaptive Hybrid ANC.",
+    "price": 17999,
+    "originalPrice": 19999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Jabra_Elite_8_Active_-_3.jpg/960px-Jabra_Elite_8_Active_-_3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Jabra_Elite_8_Active_-_4.jpg/960px-Jabra_Elite_8_Active_-_4.jpg"
+    ],
+    "specifications": {
+      "Type": "In-Ear True Wireless",
+      "Protection": "IP68 Buds / IP54 Case + MIL-STD-810H",
+      "Battery": "8h + 24h Case (ANC On)",
+      "Audio": "Dolby Spatial Sound"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-110",
+    "name": "Anker Soundcore Space One",
+    "brand": "Anker",
+    "category": "Headphones & Earbuds",
+    "description": "Over-ear LDAC wireless headphones with adaptive voice-frequency noise reduction, 40-hour ANC battery, and wear-detection auto pause.",
+    "price": 7999,
+    "originalPrice": 9999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Anker_Soundcore_Space_One.jpg/960px-Anker_Soundcore_Space_One.jpg"
+    ],
+    "specifications": {
+      "Type": "Over-Ear Wireless",
+      "Driver": "40mm Dynamic",
+      "Codecs": "LDAC, AAC, SBC",
+      "Battery": "40h ANC On / 55h ANC Off"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-111",
+    "name": "Apple Watch Ultra 2",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "49mm Grade 5 titanium adventure and dive watch powered by S9 SiP with a 3000-nit sapphire display, dual-frequency GPS, and 36-hour battery.",
+    "price": 89900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Apple_Watch_Ultra_2.jpg/960px-Apple_Watch_Ultra_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Apple_Watch_Ultra_-_3.jpg/960px-Apple_Watch_Ultra_-_3.jpg"
+    ],
+    "specifications": {
+      "Case": "49mm Aerospace Titanium",
+      "Display": "3000-nit Always-On Retina OLED",
+      "WaterResistance": "100m / EN13319 Dive 40m",
+      "Chip": "Apple S9 SiP",
+      "GPS": "Precision Dual-Frequency L1+L5"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-112",
+    "name": "Apple Watch Series 8 (45mm)",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "Midnight aluminum smartwatch featuring wrist temperature sensing, Crash Detection, ECG, Blood Oxygen monitoring, and edge-to-edge Retina OLED.",
+    "price": 41900,
+    "originalPrice": 45900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg/960px-Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Apple_Watch_Series_8.jpg/960px-Apple_Watch_Series_8.jpg"
+    ],
+    "specifications": {
+      "Case": "45mm Aluminum",
+      "Display": "Always-On Retina LTPO OLED",
+      "Sensors": "ECG, SpO2, Skin Temperature",
+      "WaterResistance": "50m Swimproof"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-113",
+    "name": "Apple Watch Series 7 (45mm)",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "Crack-resistant front crystal smartwatch featuring a narrow-border Always-On Retina display and 33% faster USB-C magnetic charging.",
+    "price": 36900,
+    "originalPrice": 41900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Apple_Watch_Series_7%3B_January_2022_%2801%29.jpg/960px-Apple_Watch_Series_7%3B_January_2022_%2801%29.jpg"
+    ],
+    "specifications": {
+      "Case": "45mm Aluminum",
+      "Display": "Always-On Retina OLED",
+      "Protection": "IP6X Dust + WR50",
+      "Battery": "Up to 18 Hours"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-114",
+    "name": "Apple Watch SE (2nd Gen, 40mm)",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "Lightweight Midnight aluminum Apple Watch combining the S8 SiP chip, Crash Detection, heart-rate alerts, and swimproof fitness tracking.",
+    "price": 24900,
+    "originalPrice": 29900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg/960px-Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Watch_SE_%282nd_generation%29.jpg/960px-Watch_SE_%282nd_generation%29.jpg"
+    ],
+    "specifications": {
+      "Case": "40mm Aluminum",
+      "Chip": "Apple S8 SiP",
+      "WaterResistance": "50m",
+      "Connectivity": "GPS + Cellular"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-115",
+    "name": "Apple Watch Series 4 (40mm)",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "Space Gray aluminum smartwatch introducing electrical heart rate sensing (ECG), fall detection, and haptic Digital Crown feedback.",
+    "price": 19900,
+    "originalPrice": 40900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Apple_Watch_Series_4_40mm_space_gray_Aluminum.jpg/960px-Apple_Watch_Series_4_40mm_space_gray_Aluminum.jpg"
+    ],
+    "specifications": {
+      "Case": "40mm Space Gray Aluminum",
+      "Sensors": "Optical & Electrical Heart Sensors",
+      "WaterResistance": "50m"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-116",
+    "name": "Samsung Galaxy Watch6 Classic",
+    "brand": "Samsung",
+    "category": "Smartwatches",
+    "description": "Stainless steel Wear OS smartwatch featuring the signature rotating physical bezel, sapphire crystal glass, and BIA body composition sensing.",
+    "price": 32999,
+    "originalPrice": 36999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Samsung_Galaxy_Watch_6_Classic_01.jpg/960px-Samsung_Galaxy_Watch_6_Classic_01.jpg"
+    ],
+    "specifications": {
+      "Case": "43/47mm Stainless Steel",
+      "Display": "Sapphire Crystal Super AMOLED",
+      "Processor": "Exynos W930",
+      "Protection": "5ATM + IP68 + MIL-STD-810H"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-117",
+    "name": "Samsung Galaxy Watch6",
+    "brand": "Samsung",
+    "category": "Smartwatches",
+    "description": "Slim Armor Aluminum Wear OS smartwatch with expanded Super AMOLED edge display, personalized heart rate zones, and sleep coaching.",
+    "price": 24999,
+    "originalPrice": 29999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Samsung_Galaxy_Watch_6.jpg/960px-Samsung_Galaxy_Watch_6.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Samsung_Galaxy_Watch_6_3.jpg/960px-Samsung_Galaxy_Watch_6_3.jpg"
+    ],
+    "specifications": {
+      "Case": "40/44mm Armor Aluminum",
+      "Display": "Sapphire Super AMOLED",
+      "OS": "Wear OS Powered by Samsung",
+      "Protection": "5ATM + IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-118",
+    "name": "Samsung Galaxy Watch5",
+    "brand": "Samsung",
+    "category": "Smartwatches",
+    "description": "Sapphire-glass fitness watch equipped with Samsung BioActive 3-in-1 health sensor, infrared temperature sensor, and fast wireless charging.",
+    "price": 21999,
+    "originalPrice": 27999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/SAMSUNG_Galaxy_Watch_%289%29.jpg/960px-SAMSUNG_Galaxy_Watch_%289%29.jpg"
+    ],
+    "specifications": {
+      "Case": "44mm Aluminum + Sapphire",
+      "Sensors": "BIA, ECG, Optical HR, Skin Temp",
+      "Protection": "5ATM + IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-119",
+    "name": "Samsung Galaxy Watch4",
+    "brand": "Samsung",
+    "category": "Smartwatches",
+    "description": "Sleek Wear OS watch introducing 15-second skeletal muscle and body fat measurement alongside Google Maps and Play Store apps.",
+    "price": 13999,
+    "originalPrice": 23999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Samsung_Galaxy_Watch_4.jpg/960px-Samsung_Galaxy_Watch_4.jpg"
+    ],
+    "specifications": {
+      "Case": "40/44mm Aluminum",
+      "Display": "Super AMOLED",
+      "Processor": "Exynos W920",
+      "Protection": "5ATM + IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-120",
+    "name": "Samsung Gear S3 Frontier",
+    "brand": "Samsung",
+    "category": "Smartwatches",
+    "description": "Rugged 46mm stainless steel circular smartwatch featuring a tactile rotating bezel, Gorilla Glass SR+, and built-in barometer/altimeter.",
+    "price": 15999,
+    "originalPrice": 28500,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Samsung_Gear_3_Frontier_%2832550534130%29.jpg/960px-Samsung_Gear_3_Frontier_%2832550534130%29.jpg"
+    ],
+    "specifications": {
+      "Case": "46mm 316L Stainless Steel",
+      "Display": "1.3-inch Super AMOLED",
+      "Protection": "IP68 + MIL-STD-810G",
+      "Battery": "380 mAh"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-121",
+    "name": "Google Pixel Watch 2",
+    "brand": "Google",
+    "category": "Smartwatches",
+    "description": "Domed circular Wear OS smartwatch featuring multi-path Fitbit heart rate sensing, cEDA stress tracking, and Qualcomm SW5100 speed.",
+    "price": 34900,
+    "originalPrice": 39900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Google_Pixel_Watch_2%2C_shown_in_Shibuya_Stream.jpg/960px-Google_Pixel_Watch_2%2C_shown_in_Shibuya_Stream.jpg"
+    ],
+    "specifications": {
+      "Case": "41mm Recycled Aluminum",
+      "Processor": "Qualcomm SW5100",
+      "Sensors": "Multi-Path HR, Skin Temp, cEDA",
+      "Protection": "5ATM + IP68"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-122",
+    "name": "Google Pixel Watch",
+    "brand": "Google",
+    "category": "Smartwatches",
+    "description": "Minimalist 3D Corning Gorilla Glass 5 smartwatch pairing Google Assistant and Wallet with continuous Fitbit heart-rate tracking.",
+    "price": 24900,
+    "originalPrice": 34900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Google_Pixel_Watch_-_1_%28cropped%29.jpg/960px-Google_Pixel_Watch_-_1_%28cropped%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Google_Pixel_Watch_-_2.jpg/960px-Google_Pixel_Watch_-_2.jpg"
+    ],
+    "specifications": {
+      "Case": "41mm Stainless Steel",
+      "Display": "Custom 3D AMOLED 1000 nits",
+      "WaterResistance": "5ATM"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-123",
+    "name": "Garmin Fenix 6X Pro Solar",
+    "brand": "Garmin",
+    "category": "Smartwatches",
+    "description": "51mm multisport GPS expedition watch with Power Glass solar charging lens, preloaded Topo maps, Pulse Ox, and 21-day battery endurance.",
+    "price": 64990,
+    "originalPrice": 89990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Garmin_Fenix_6x_Pro_Solar.jpg/960px-Garmin_Fenix_6x_Pro_Solar.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/GarminFenix6X.jpg/960px-GarminFenix6X.jpg"
+    ],
+    "specifications": {
+      "Case": "51mm Titanium / Fiber-Reinforced",
+      "Display": "1.4-inch Sunlight-Visible MIP",
+      "Solar": "Power Glass Solar Lens",
+      "Battery": "Up to 21 Days (+3 Days Solar)",
+      "WaterResistance": "10ATM"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-124",
+    "name": "Garmin Forerunner 265",
+    "brand": "Garmin",
+    "category": "Smartwatches",
+    "description": "Lightweight AMOLED GPS running and triathlon watch featuring Training Readiness, wrist-based running power, and multi-band SatIQ GNSS.",
+    "price": 47990,
+    "originalPrice": 50490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Forerunner_265.jpg/960px-Forerunner_265.jpg"
+    ],
+    "specifications": {
+      "Case": "46mm Fiber-Reinforced Polymer",
+      "Display": "1.3-inch AMOLED",
+      "Battery": "Up to 13 Days Smartwatch",
+      "GNSS": "Multi-Band GPS + SatIQ",
+      "Weight": "47 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-125",
+    "name": "Garmin Venu 3",
+    "brand": "Garmin",
+    "category": "Smartwatches",
+    "description": "45mm AMOLED health & wellness smartwatch featuring Body Battery insights, sleep coaching, wheelchair mode, and wrist speaker/mic calling.",
+    "price": 46990,
+    "originalPrice": 50490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Garmin_Venu_3_%28a%29.JPG/960px-Garmin_Venu_3_%28a%29.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Garmin_Venu_3_%28b%29.JPG/960px-Garmin_Venu_3_%28b%29.JPG"
+    ],
+    "specifications": {
+      "Case": "45mm Stainless Steel Bezel",
+      "Display": "1.4-inch AMOLED",
+      "Battery": "Up to 14 Days",
+      "WaterResistance": "5ATM"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-126",
+    "name": "Garmin Instinct 2 Solar",
+    "brand": "Garmin",
+    "category": "Smartwatches",
+    "description": "Rugged MIL-STD-810 GPS outdoor watch capable of unlimited battery life in smartwatch mode with ample sunlight exposure.",
+    "price": 38990,
+    "originalPrice": 46990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Garmin_Instinct_2_Solar_Smartwatch_Fitness_tracker_activity.png/960px-Garmin_Instinct_2_Solar_Smartwatch_Fitness_tracker_activity.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Garmin_Instinct_2s.jpg/960px-Garmin_Instinct_2s.jpg"
+    ],
+    "specifications": {
+      "Case": "45mm Fiber-Reinforced Polymer",
+      "WaterResistance": "10ATM (100m)",
+      "Solar": "Power Glass Unlimited Mode",
+      "Sensors": "ABC + Multi-GNSS + HR"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-127",
+    "name": "Garmin Forerunner 55",
+    "brand": "Garmin",
+    "category": "Smartwatches",
+    "description": "Featherweight 37g beginner-friendly GPS running watch featuring PacePro pacing guidance, daily suggested workouts, and 2-week battery.",
+    "price": 19490,
+    "originalPrice": 22490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Garmin_Forerunner_55.jpg/960px-Garmin_Forerunner_55.jpg"
+    ],
+    "specifications": {
+      "Case": "42mm Polymer",
+      "Battery": "Up to 14 Days / 20h GPS",
+      "WaterResistance": "5ATM",
+      "Weight": "37 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-128",
+    "name": "Withings ScanWatch 2",
+    "brand": "Withings",
+    "category": "Smartwatches",
+    "description": "Hybrid analog sapphire-glass smartwatch integrating medical-grade 30-second ECG, continuous TempTech24/7 temperature, and 30-day battery.",
+    "price": 32990,
+    "originalPrice": 34990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Withings_ScanWatch_2_black.jpg/960px-Withings_ScanWatch_2_black.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Withings_ScanWatch_2_white.jpg/960px-Withings_ScanWatch_2_white.jpg"
+    ],
+    "specifications": {
+      "Display": "Analog Dial + Grayscale OLED",
+      "Glass": "Sapphire Crystal",
+      "Battery": "Up to 30 Days",
+      "WaterResistance": "5ATM"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-129",
+    "name": "Mobvoi TicWatch Pro 5",
+    "brand": "Mobvoi",
+    "category": "Smartwatches",
+    "description": "Snapdragon W5+ Gen 1 Wear OS watch featuring a dual-layer AMOLED + ultra-low-power FSTN display and rotating crown navigation.",
+    "price": 27999,
+    "originalPrice": 34999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Mobvoi_Ticwatch_Pro_5%2C_Sandstone.png/960px-Mobvoi_Ticwatch_Pro_5%2C_Sandstone.png"
+    ],
+    "specifications": {
+      "Display": "1.43-inch Dual-Layer AMOLED + FSTN",
+      "Processor": "Snapdragon W5+ Gen 1",
+      "Battery": "628 mAh (Up to 80 Hours)",
+      "Protection": "5ATM + MIL-STD-810H"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-130",
+    "name": "Xiaomi Mi Smart Band 4",
+    "brand": "Xiaomi",
+    "category": "Smartwatches",
+    "description": "Compact 0.95-inch color AMOLED fitness tracker offering 5ATM swim tracking, 24/7 heart-rate monitoring, and 20-day battery endurance.",
+    "price": 2299,
+    "originalPrice": 2499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Mi_Band_4.jpg/960px-Mi_Band_4.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Mi_Band_4_default_face.jpg/960px-Mi_Band_4_default_face.jpg"
+    ],
+    "specifications": {
+      "Display": "0.95-inch Color AMOLED",
+      "WaterResistance": "5ATM (50m)",
+      "Battery": "Up to 20 Days",
+      "Weight": "22.1 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-131",
+    "name": "Canon EOS R5 Mirrorless Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "45MP full-frame CMOS mirrorless camera offering internal 8K RAW video, 20fps electronic shutter, Dual Pixel CMOS AF II, and up to 8-stop in-body stabilization.",
+    "price": 319990,
+    "originalPrice": 339995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Canon_EOS_R5.jpg/960px-Canon_EOS_R5.jpg"
+    ],
+    "specifications": {
+      "Sensor": "45MP Full-Frame CMOS",
+      "Video": "8K 30p RAW / 4K 120p",
+      "Stabilization": "Up to 8-Stop 5-Axis IBIS",
+      "Mount": "Canon RF",
+      "Slots": "CFexpress Type B + SD UHS-II"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-132",
+    "name": "Canon EOS R6 Mirrorless Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "20.1MP low-light full-frame hybrid camera featuring Dual Pixel CMOS AF II, 20fps silent burst shooting, and oversampled 4K 60p 10-bit video.",
+    "price": 189990,
+    "originalPrice": 215995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Canon_EOS_R6_16.jpg/960px-Canon_EOS_R6_16.jpg"
+    ],
+    "specifications": {
+      "Sensor": "20.1MP Full-Frame CMOS",
+      "Video": "4K 60p 10-bit C-Log",
+      "Stabilization": "8-Stop 5-Axis IBIS",
+      "Slots": "Dual UHS-II SD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-133",
+    "name": "Canon EOS R Mirrorless Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "30.3MP full-frame RF-mount mirrorless camera featuring a magnesium alloy weather-sealed body, vari-angle LCD, and multi-function touch bar.",
+    "price": 124990,
+    "originalPrice": 159990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Canon_EOS_R.jpg/960px-Canon_EOS_R.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Canon_EOS_R_07_sep_2018a.jpg/960px-Canon_EOS_R_07_sep_2018a.jpg"
+    ],
+    "specifications": {
+      "Sensor": "30.3MP Full-Frame CMOS",
+      "Processor": "DIGIC 8",
+      "Video": "4K 30p C-Log",
+      "Mount": "Canon RF"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-134",
+    "name": "Canon EOS 5D Mark IV DSLR Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "30.4MP full-frame professional DSLR offering 61-point AF, Dual Pixel RAW capture, weather-sealed magnesium body, and DCI 4K video.",
+    "price": 209990,
+    "originalPrice": 245990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Canon_EOS_5D_Mark_IV_%28Front%29%2C_1803241116%2C_ako.jpg/960px-Canon_EOS_5D_Mark_IV_%28Front%29%2C_1803241116%2C_ako.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Canon_EOS_5D_Mark_IV_%28Rear%29%2C_1803241121%2C_ako.jpg/960px-Canon_EOS_5D_Mark_IV_%28Rear%29%2C_1803241121%2C_ako.jpg"
+    ],
+    "specifications": {
+      "Sensor": "30.4MP Full-Frame CMOS",
+      "AFSystem": "61-Point High-Density Reticular AF",
+      "Burst": "7 fps",
+      "Mount": "Canon EF"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-135",
+    "name": "Canon EOS 90D DSLR Body",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "32.5MP APS-C DSLR engineered for wildlife and action with 10fps optical viewfinder shooting and uncropped 4K 30p video.",
+    "price": 98990,
+    "originalPrice": 109990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Canon_EOS_90D_Body_Front_View.jpg/960px-Canon_EOS_90D_Body_Front_View.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Canon_EOS_90D_Body_Rare_View.jpg/960px-Canon_EOS_90D_Body_Rare_View.jpg"
+    ],
+    "specifications": {
+      "Sensor": "32.5MP APS-C CMOS",
+      "Burst": "10 fps",
+      "Video": "4K 30p Uncropped",
+      "Mount": "Canon EF / EF-S"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-136",
+    "name": "Canon RF 50mm f/1.2L USM Lens",
+    "brand": "Canon",
+    "category": "Cameras",
+    "description": "Flagship L-series ultra-fast prime lens engineered for Canon RF mount with ring-type USM autofocus and creamy circular bokeh.",
+    "price": 199990,
+    "originalPrice": 219995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Canon_RF_50mm_F1.2L_USM.jpg/960px-Canon_RF_50mm_F1.2L_USM.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Canon_RF_50mm_F1.2L_USM%2C_with_lens_hood.jpg/960px-Canon_RF_50mm_F1.2L_USM%2C_with_lens_hood.jpg"
+    ],
+    "specifications": {
+      "Mount": "Canon RF",
+      "FocalLength": "50mm",
+      "MaxAperture": "f/1.2",
+      "FilterThread": "77mm",
+      "Weight": "950 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-137",
+    "name": "Nikon Z8 Full-Frame Mirrorless Body",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "description": "45.7MP stacked FX mirrorless flagship featuring blackout-free viewfinder, internal 8K 60p N-RAW video, and EXPEED 7 subject detection.",
+    "price": 319990,
+    "originalPrice": 343995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Nikon_Z8_%2852956802197%29.jpg/960px-Nikon_Z8_%2852956802197%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Nikon_Z_8_27_may_2023b.jpg/960px-Nikon_Z_8_27_may_2023b.jpg"
+    ],
+    "specifications": {
+      "Sensor": "45.7MP Stacked Full-Frame CMOS",
+      "Processor": "EXPEED 7",
+      "Video": "8K 60p N-RAW / 4K 120p",
+      "Mount": "Nikon Z"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-138",
+    "name": "Nikon Z7 II Full-Frame Mirrorless",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "description": "45.7MP high-resolution FX mirrorless camera powered by dual EXPEED 6 processors with 10fps burst and dual CFexpress/SD card slots.",
+    "price": 234990,
+    "originalPrice": 259990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg/960px-Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg"
+    ],
+    "specifications": {
+      "Sensor": "45.7MP BSI Full-Frame CMOS",
+      "Video": "4K 60p",
+      "Stabilization": "5-Axis In-Body VR",
+      "Mount": "Nikon Z"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-139",
+    "name": "Nikon Z6 Full-Frame Mirrorless",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "description": "24.5MP BSI full-frame mirrorless all-rounder offering 273-point Hybrid AF, full-pixel readout 4K UHD video, and weather-sealed magnesium build.",
+    "price": 139990,
+    "originalPrice": 169990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Nikon_Z6_Top.jpg/960px-Nikon_Z6_Top.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Nikon_Z6_Rear_Display_and_Controls.jpg/960px-Nikon_Z6_Rear_Display_and_Controls.jpg"
+    ],
+    "specifications": {
+      "Sensor": "24.5MP BSI Full-Frame CMOS",
+      "Burst": "12 fps",
+      "Stabilization": "5-Axis VR",
+      "Mount": "Nikon Z"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-140",
+    "name": "Nikon Z50 Mirrorless Body",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "description": "Compact 20.9MP DX-format mirrorless camera combining ergonomic deep grip, tilting vlogging monitor, and 11fps continuous shooting.",
+    "price": 69990,
+    "originalPrice": 85990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nikon_Z_50_0.jpg/960px-Nikon_Z_50_0.jpg"
+    ],
+    "specifications": {
+      "Sensor": "20.9MP APS-C CMOS",
+      "Burst": "11 fps",
+      "Video": "4K UHD 30p",
+      "Weight": "450 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-141",
+    "name": "Nikon D850 DSLR Body",
+    "brand": "Nikon",
+    "category": "Cameras",
+    "description": "45.7MP FX-format DSLR powerhouse combining ultra-high resolution with 7fps burst (9fps with grip), 153-point AF, and illuminated buttons.",
+    "price": 214990,
+    "originalPrice": 254990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/20171009_D850_front.jpg/960px-20171009_D850_front.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/20171009_D850_rear.jpg/960px-20171009_D850_rear.jpg"
+    ],
+    "specifications": {
+      "Sensor": "45.7MP BSI Full-Frame CMOS",
+      "AFSystem": "153-Point Multi-CAM 20K",
+      "Video": "4K UHD Full-Frame",
+      "Mount": "Nikon F"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-142",
+    "name": "Sony Alpha 7 III (with FE 24-105mm F4)",
+    "brand": "Sony",
+    "category": "Cameras",
+    "description": "24.2MP Exmor R full-frame hybrid camera featuring 693-point phase-detection AF, 10fps silent shooting, and 5-axis in-body stabilization.",
+    "price": 189990,
+    "originalPrice": 229990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg"
+    ],
+    "specifications": {
+      "Sensor": "24.2MP Exmor R Full-Frame CMOS",
+      "AF": "693 Phase-Detection Points",
+      "Video": "4K HDR (HLG / S-Log3)",
+      "Mount": "Sony E-Mount"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-143",
+    "name": "Sony ZV-E10 + 16-50mm Power Zoom Kit",
+    "brand": "Sony",
+    "category": "Cameras",
+    "description": "24.2MP APS-C interchangeable-lens vlog camera featuring Product Showcase AF, directional 3-capsule mic with windscreen, and vari-angle LCD.",
+    "price": 61990,
+    "originalPrice": 69990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Sony_ZV-E10_with_Sony_E_16-50mm_F3.5-5.6_OSS_PZ_-_by_Henry_S%C3%B6derlund_%2851375243603%29.jpg/960px-Sony_ZV-E10_with_Sony_E_16-50mm_F3.5-5.6_OSS_PZ_-_by_Henry_S%C3%B6derlund_%2851375243603%29.jpg"
+    ],
+    "specifications": {
+      "Sensor": "24.2MP APS-C Exmor CMOS",
+      "LensIncluded": "E PZ 16-50mm F3.5-5.6 OSS",
+      "Video": "4K 30p Oversampled",
+      "Weight": "343 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-144",
+    "name": "Sony ZV-1 II Vlog Compact",
+    "brand": "Sony",
+    "category": "Cameras",
+    "description": "Pocket 1-inch sensor creator camera with an 18-50mm f/1.8-4 wide zoom lens, Cinematic Vlog mode, and intelligent 3-capsule microphone.",
+    "price": 72990,
+    "originalPrice": 79990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sony_ZV-1_II_by_Henry_S%C3%B6derlund.jpg/960px-Sony_ZV-1_II_by_Henry_S%C3%B6derlund.jpg"
+    ],
+    "specifications": {
+      "Sensor": "20.1MP 1-inch Exmor RS",
+      "Lens": "18-50mm f/1.8-4 ZEISS",
+      "NDFilter": "Built-in 3-Stop",
+      "Weight": "292 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-145",
+    "name": "Fujifilm X-T5 Mirrorless Body",
+    "brand": "Fujifilm",
+    "category": "Cameras",
+    "description": "40.2MP X-Trans CMOS 5 HR APS-C camera featuring classic shutter/ISO/exposure dials, 7-stop IBIS, and 19 signature Film Simulations.",
+    "price": 159990,
+    "originalPrice": 169990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Fujifilm_X-T5.jpg/960px-Fujifilm_X-T5.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Fujifilm_X-T5_4_nov_2022a.jpg/960px-Fujifilm_X-T5_4_nov_2022a.jpg"
+    ],
+    "specifications": {
+      "Sensor": "40.2MP X-Trans CMOS 5 HR",
+      "Stabilization": "7-Stop 5-Axis IBIS",
+      "Video": "6.2K 30p 10-bit",
+      "Weight": "557 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-146",
+    "name": "Fujifilm X-T4 (with XF 16-55mm f/2.8)",
+    "brand": "Fujifilm",
+    "category": "Cameras",
+    "description": "26.1MP X-Trans CMOS 4 hybrid mirrorless featuring a vari-angle touchscreen, 15fps mechanical shutter, and 6.5-stop in-body stabilization.",
+    "price": 174990,
+    "originalPrice": 199990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fujifilm_X-T4_with_Fujinon_XF_16-55mm_F2.8_R_LM_WR_%2849905559928%29.jpg/960px-Fujifilm_X-T4_with_Fujinon_XF_16-55mm_F2.8_R_LM_WR_%2849905559928%29.jpg"
+    ],
+    "specifications": {
+      "Sensor": "26.1MP X-Trans CMOS 4",
+      "Stabilization": "6.5-Stop IBIS",
+      "Video": "DCI 4K 60p 10-bit",
+      "Slots": "Dual UHS-II SD"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-147",
+    "name": "GoPro HERO10 Black",
+    "brand": "GoPro",
+    "category": "Cameras",
+    "description": "Waterproof GP2-powered action camera capturing 5.3K 60fps and 4K 120fps video with HyperSmooth 4.0 horizon leveling and front color LCD.",
+    "price": 29990,
+    "originalPrice": 44990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/GoPro_Hero_10_Black_with_battery_door_open.jpg/960px-GoPro_Hero_10_Black_with_battery_door_open.jpg"
+    ],
+    "specifications": {
+      "Sensor": "23MP CMOS",
+      "Video": "5.3K 60fps / 4K 120fps",
+      "Stabilization": "HyperSmooth 4.0",
+      "Waterproof": "10m Without Housing"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-148",
+    "name": "DJI Osmo Action 5 Pro",
+    "brand": "DJI",
+    "category": "Cameras",
+    "description": "Next-gen 1/1.3-inch sensor action camera with 13.5 stops of dynamic range, dual OLED touchscreens, 20m waterproofing, and 4-hour battery.",
+    "price": 36990,
+    "originalPrice": 41990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/DJI_Osmo_Action_5_Pro_01.jpg/960px-DJI_Osmo_Action_5_Pro_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/DJI_Osmo_Action_5_Pro_02.jpg/960px-DJI_Osmo_Action_5_Pro_02.jpg"
+    ],
+    "specifications": {
+      "Sensor": "1/1.3-inch CMOS",
+      "Video": "4K 120fps 10-bit D-Log M",
+      "Waterproof": "20m Bare Camera",
+      "Display": "Dual High-Brightness OLED"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-149",
+    "name": "Leica Q Full-Frame Compact",
+    "brand": "Leica",
+    "category": "Cameras",
+    "description": "German-crafted 24MP full-frame fixed-lens compact camera pairing a bright Summilux 28mm f/1.7 ASPH lens with macro focusing ring.",
+    "price": 329990,
+    "originalPrice": 375000,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Leica_Q-IMG_9924.JPG/960px-Leica_Q-IMG_9924.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Leica_Q_with_hood_01.jpg/960px-Leica_Q_with_hood_01.jpg"
+    ],
+    "specifications": {
+      "Sensor": "24.2MP Full-Frame CMOS",
+      "Lens": "Summilux 28mm f/1.7 ASPH",
+      "Viewfinder": "3.68MP LCOS EVF",
+      "Build": "Machined Aluminum & Magnesium"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-150",
+    "name": "Olympus OM-D E-M1 Mark II",
+    "brand": "Olympus",
+    "category": "Cameras",
+    "description": "Weather-sealed Micro Four Thirds flagship featuring 60fps silent electronic burst, 5.5-stop 5-axis IBIS, and Pro Capture buffer.",
+    "price": 94990,
+    "originalPrice": 129990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Olympus_OM-D_E-M1_Mark_II_Geh%C3%A4use-20240116-RM-122742.jpg/960px-Olympus_OM-D_E-M1_Mark_II_Geh%C3%A4use-20240116-RM-122742.jpg"
+    ],
+    "specifications": {
+      "Sensor": "20.4MP Live MOS Micro Four Thirds",
+      "Burst": "60 fps Electronic / 15 fps Mech",
+      "Stabilization": "5.5-Stop 5-Axis IBIS",
+      "Protection": "Freezeproof & Splashproof"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-151",
+    "name": "Apple Studio Display 27-inch 5K",
+    "brand": "Apple",
+    "category": "Monitors",
+    "description": "27-inch 5K Retina aluminum reference display featuring 600 nits brightness, P3 wide color, 12MP Center Stage webcam, and six-speaker Spatial Audio.",
+    "price": 159900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Apple_Studio_Display_2024.jpg/960px-Apple_Studio_Display_2024.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Apple_Studio_Display_7671.jpg/960px-Apple_Studio_Display_7671.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch 5K Retina IPS",
+      "Resolution": "5120 x 2880 (218 PPI)",
+      "Brightness": "600 nits, True Tone",
+      "Ports": "1x Thunderbolt 3 (96W Host), 3x USB-C"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-152",
+    "name": "Apple Pro Display XDR 32-inch 6K",
+    "brand": "Apple",
+    "category": "Monitors",
+    "description": "32-inch 6K Retina XDR reference monitor engineered for HDR grading with 1600 nits peak brightness, 1,000,000:1 contrast, and 10-bit color.",
+    "price": 449900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Apple_Pro_Display_XDR_and_Mac_Pro_%282019_model%29_-_1.jpg/960px-Apple_Pro_Display_XDR_and_Mac_Pro_%282019_model%29_-_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Apple_Pro_Display_XDR_rear.jpg/960px-Apple_Pro_Display_XDR_rear.jpg"
+    ],
+    "specifications": {
+      "Size": "32-inch 6K Retina XDR",
+      "Resolution": "6016 x 3384",
+      "Contrast": "1,000,000:1",
+      "Ports": "Thunderbolt 3 (96W), 3x USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-153",
+    "name": "Apple LED Cinema Display 24-inch",
+    "brand": "Apple",
+    "category": "Monitors",
+    "description": "Iconic aluminum and edge-to-edge glass 24-inch LED-backlit IPS display with integrated iSight webcam, speakers, and Mini DisplayPort.",
+    "price": 34990,
+    "originalPrice": 54900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Apple_LED_Cinema_Display_24_inch_monitor.jpg/960px-Apple_LED_Cinema_Display_24_inch_monitor.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Apple_LED_Cinema_Display_24_inch_monitor_rear.jpg/960px-Apple_LED_Cinema_Display_24_inch_monitor_rear.jpg"
+    ],
+    "specifications": {
+      "Size": "24-inch LED IPS",
+      "Resolution": "1920 x 1200 (16:10)",
+      "Features": "Built-in iSight Camera & 2.1 Speakers",
+      "Input": "Mini DisplayPort + USB 2.0 Hub"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-154",
+    "name": "LG UltraFine 5K Display (27MD5KL)",
+    "brand": "LG",
+    "category": "Monitors",
+    "description": "27-inch 5K IPS creator display offering 99% DCI-P3 color gamut, 500 nits brightness, and single-cable 94W Thunderbolt 3 connectivity.",
+    "price": 109990,
+    "originalPrice": 124990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/LG_UltraFine_5K_Display.jpg/960px-LG_UltraFine_5K_Display.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch 5K IPS",
+      "Resolution": "5120 x 2880",
+      "ColorGamut": "99% DCI-P3",
+      "Ports": "Thunderbolt 3 (94W PD), 3x USB-C"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-155",
+    "name": "LG UltraWide 34-inch IPS Monitor",
+    "brand": "LG",
+    "category": "Monitors",
+    "description": "21:9 aspect ratio panoramic IPS monitor crafted for multi-window timelines, financial dashboards, and distraction-free split coding.",
+    "price": 36990,
+    "originalPrice": 44990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/LG_UltraWide_monitors.jpg/960px-LG_UltraWide_monitors.jpg"
+    ],
+    "specifications": {
+      "Size": "34-inch 21:9 UltraWide IPS",
+      "Resolution": "2560 x 1080 / 3440 x 1440",
+      "ColorGamut": "99% sRGB",
+      "Ports": "HDMI, DisplayPort"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-156",
+    "name": "LG UltraGear Gaming Monitor",
+    "brand": "LG",
+    "category": "Monitors",
+    "description": "High-refresh Nano IPS esports display featuring 1ms GtG response time, Adaptive-Sync compatibility, and narrow three-side bezels.",
+    "price": 26990,
+    "originalPrice": 34990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/LG_%EC%9A%B8%ED%8A%B8%EB%9D%BC%EA%B8%B0%EC%96%B4_%EC%95%9E%EC%84%B8%EC%9B%8C_%EA%B2%8C%EC%9D%B4%EB%B0%8D_%EB%AA%A8%EB%8B%88%ED%84%B0_%EC%88%98%EC%9A%94_%EC%9E%A1%EB%8A%94%EB%8B%A4_-_50396067637.jpg/960px-LG_%EC%9A%B8%ED%8A%B8%EB%9D%BC%EA%B8%B0%EC%96%B4_%EC%95%9E%EC%84%B8%EC%9B%8C_%EA%B2%8C%EC%9D%B4%EB%B0%8D_%EB%AA%A8%EB%8B%88%ED%84%B0_%EC%88%98%EC%9A%94_%EC%9E%A1%EB%8A%94%EB%8B%A4_-_50396067637.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch Nano IPS",
+      "RefreshRate": "144Hz - 180Hz",
+      "ResponseTime": "1ms GtG",
+      "Ergonomics": "Height / Tilt / Pivot"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-157",
+    "name": "Dell UltraSharp 2405FPW Workstation",
+    "brand": "Dell",
+    "category": "Monitors",
+    "description": "24-inch 16:10 WUXGA ergonomics-first UltraSharp display with full height, swivel, and portrait-rotation pivot stand plus card reader.",
+    "price": 21990,
+    "originalPrice": 34990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Dell_2405FPW%2C_Tiger_screen_rotation_-_Flickr_-_Glenn_Gutierrez.jpg/960px-Dell_2405FPW%2C_Tiger_screen_rotation_-_Flickr_-_Glenn_Gutierrez.jpg"
+    ],
+    "specifications": {
+      "Size": "24-inch 16:10 WUXGA PVA",
+      "Resolution": "1920 x 1200",
+      "Stand": "Height / Pivot / Swivel / Tilt",
+      "Ports": "DVI-D, VGA, USB Hub, Card Reader"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-158",
+    "name": "Dell UltraSharp Multi-Display Monitor",
+    "brand": "Dell",
+    "category": "Monitors",
+    "description": "Factory-calibrated Dell UltraSharp IPS monitor engineered for crisp text legibility, narrow borders, and comfortable dual-screen setups.",
+    "price": 32990,
+    "originalPrice": 39990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/3x_Dell_Ultrasharps.jpg/960px-3x_Dell_Ultrasharps.jpg"
+    ],
+    "specifications": {
+      "Size": "24/27-inch IPS Anti-Glare",
+      "ColorGamut": "99% sRGB",
+      "Stand": "Fully Adjustable Ergonomic Stand",
+      "Ports": "DisplayPort, HDMI, USB 3.0 Hub"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-159",
+    "name": "ASUS ProArt PA246Q Color Monitor",
+    "brand": "ASUS",
+    "category": "Monitors",
+    "description": "24-inch P-IPS professional graphics monitor covering 98% Adobe RGB with QuickFit virtual scale overlay and hardware 12-bit LUT.",
+    "price": 34990,
+    "originalPrice": 44990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Asus_ProArt_PA246Q_monitor_2.JPG/960px-Asus_ProArt_PA246Q_monitor_2.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Asus_ProArt_PA246Q_monitor_3.JPG/960px-Asus_ProArt_PA246Q_monitor_3.JPG"
+    ],
+    "specifications": {
+      "Size": "24-inch 16:10 P-IPS",
+      "Resolution": "1920 x 1200",
+      "ColorGamut": "98% Adobe RGB / 100% sRGB",
+      "Ports": "DisplayPort, HDMI, DVI-D, Card Reader"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-160",
+    "name": "ASUS ROG Strix XG32VQR Curved",
+    "brand": "ASUS",
+    "category": "Monitors",
+    "description": "31.5-inch 1800R curved WQHD 144Hz HDR gaming monitor featuring Aura Sync rear lighting and DisplayHDR 400 certification.",
+    "price": 42990,
+    "originalPrice": 52990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/ASUS_ROG_Strix_XG32VQR_monitor.jpg/960px-ASUS_ROG_Strix_XG32VQR_monitor.jpg"
+    ],
+    "specifications": {
+      "Size": "31.5-inch 1800R Curved VA",
+      "Resolution": "2560 x 1440 (WQHD)",
+      "RefreshRate": "144Hz",
+      "HDR": "DisplayHDR 400, FreeSync 2"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-161",
+    "name": "ASUS PB278Q 27-inch WQHD",
+    "brand": "ASUS",
+    "category": "Monitors",
+    "description": "27-inch 2560x1440 PLS wide-viewing-angle workstation display delivering 100% sRGB fidelity and ergonomic pivot adjustment.",
+    "price": 24990,
+    "originalPrice": 32990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/ASUS_PB278Q_%28PXL_20250914_223256075%29.jpg/960px-ASUS_PB278Q_%28PXL_20250914_223256075%29.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch WQHD PLS",
+      "Resolution": "2560 x 1440",
+      "ColorGamut": "100% sRGB",
+      "Inputs": "DisplayPort 1.2, HDMI 1.4, Dual-Link DVI"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-162",
+    "name": "Lenovo ThinkVision X24q-10 QHD",
+    "brand": "Lenovo",
+    "category": "Monitors",
+    "description": "23.8-inch ultra-slim NearEdgeless QHD IPS monitor delivering 1440p sharpness and minimal desk footprint.",
+    "price": 23990,
+    "originalPrice": 28990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/ThinkVision_X24q-10.jpg/960px-ThinkVision_X24q-10.jpg"
+    ],
+    "specifications": {
+      "Size": "23.8-inch NearEdgeless IPS",
+      "Resolution": "2560 x 1440 (QHD)",
+      "Thickness": "4 mm Top Bezel",
+      "Ports": "HDMI 1.4, DisplayPort 1.2"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-163",
+    "name": "Lenovo ThinkVision LT1423p Mobile Touch",
+    "brand": "Lenovo",
+    "category": "Monitors",
+    "description": "Portable 13.3-inch AH-IPS Gorilla Glass touch monitor designed for dual-screen travel presentations and pen annotation.",
+    "price": 19990,
+    "originalPrice": 26990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lenovo_ThinkVision_LT1423p_Wireless_Touch_Monitor_017_%2813970843995%29.jpg/960px-Lenovo_ThinkVision_LT1423p_Wireless_Touch_Monitor_017_%2813970843995%29.jpg"
+    ],
+    "specifications": {
+      "Size": "13.3-inch AH-IPS Touch",
+      "Resolution": "1600 x 900",
+      "Glass": "Corning Gorilla Glass",
+      "Weight": "730 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-164",
+    "name": "MSI Optix MPG341CQR Ultrawide",
+    "brand": "MSI",
+    "category": "Monitors",
+    "description": "34-inch 1800R curved UWQHD 144Hz gaming display featuring SteelSeries GameSense front RGB bar and integrated camera cradle.",
+    "price": 54990,
+    "originalPrice": 69990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/MSI_Optix_MPG341CQR_20190601.jpg/960px-MSI_Optix_MPG341CQR_20190601.jpg"
+    ],
+    "specifications": {
+      "Size": "34-inch 1800R Curved VA",
+      "Resolution": "3440 x 1440",
+      "RefreshRate": "144Hz",
+      "ResponseTime": "1ms MPRT"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-165",
+    "name": "MSI MAG 272UP QD-OLED 4K",
+    "brand": "MSI",
+    "category": "Monitors",
+    "description": "27-inch 4K QD-OLED high-refresh display delivering infinite OLED contrast, 0.03ms response, and vibrant HDR color volume.",
+    "price": 78990,
+    "originalPrice": 89990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Forza_Motorsport_on_MAG_272UP_QD-OLED_X24_at_MSI_booth_20251220.jpg/960px-Forza_Motorsport_on_MAG_272UP_QD-OLED_X24_at_MSI_booth_20251220.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch QD-OLED",
+      "Resolution": "3840 x 2160 (4K)",
+      "RefreshRate": "240Hz",
+      "ResponseTime": "0.03ms GtG"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-166",
+    "name": "Gigabyte AORUS AD27QD QHD 144Hz",
+    "brand": "Gigabyte",
+    "category": "Monitors",
+    "description": "27-inch 10-bit IPS tactical gaming monitor featuring 95% DCI-P3 coverage, ANC mic jack, and OSD Sidekick hardware controls.",
+    "price": 35990,
+    "originalPrice": 44990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gigabyte_AORUS_AD27QD_20190601.jpg/960px-Gigabyte_AORUS_AD27QD_20190601.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch 10-bit IPS",
+      "Resolution": "2560 x 1440",
+      "RefreshRate": "144Hz",
+      "ColorGamut": "95% DCI-P3"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-167",
+    "name": "AOC 27B2H 27-inch Frameless IPS",
+    "brand": "AOC",
+    "category": "Monitors",
+    "description": "Three-sided frameless 27-inch Full HD IPS monitor with Low Blue Mode and Flicker-Free eye protection for home and office desks.",
+    "price": 12490,
+    "originalPrice": 15990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/AOC_27B2H_LCD_MONITOR.jpg/960px-AOC_27B2H_LCD_MONITOR.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch IPS",
+      "Resolution": "1920 x 1080 (FHD)",
+      "RefreshRate": "75Hz",
+      "Ports": "HDMI 1.4, VGA"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-168",
+    "name": "EIZO ColorEdge CG277 27-inch",
+    "brand": "EIZO",
+    "category": "Monitors",
+    "description": "27-inch QHD hardware-calibrating studio monitor with built-in self-calibration swing sensor, 99% Adobe RGB, and shading hood.",
+    "price": 129990,
+    "originalPrice": 149990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Monitor-Eizo-CG277-BK-27inches-01.jpg/960px-Monitor-Eizo-CG277-BK-27inches-01.jpg"
+    ],
+    "specifications": {
+      "Size": "27-inch IPS",
+      "Resolution": "2560 x 1440",
+      "ColorGamut": "99% Adobe RGB",
+      "Calibration": "Built-in Swing Self-Calibration Sensor"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-169",
+    "name": "ViewSonic VX2452mh 24-inch Gaming",
+    "brand": "ViewSonic",
+    "category": "Monitors",
+    "description": "24-inch 2ms Full HD TN monitor featuring Game Mode contrast presets and dual integrated 2W speakers.",
+    "price": 11990,
+    "originalPrice": 15990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4a/ViewSonic_VX2452mh_monitor_next_to_stand.jpg"
+    ],
+    "specifications": {
+      "Size": "24-inch FHD",
+      "Resolution": "1920 x 1080",
+      "ResponseTime": "2ms",
+      "Ports": "HDMI, DVI, VGA"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-170",
+    "name": "EIZO Foris FG2421 240Hz Turbo",
+    "brand": "EIZO",
+    "category": "Monitors",
+    "description": "23.5-inch high-contrast VA gaming monitor featuring 5000:1 native contrast ratio and 240Hz Turbo motion blur reduction.",
+    "price": 32990,
+    "originalPrice": 42990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png/960px-EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png"
+    ],
+    "specifications": {
+      "Size": "23.5-inch VA",
+      "Resolution": "1920 x 1080",
+      "ContrastRatio": "5000:1 Native",
+      "RefreshRate": "120Hz / 240Hz Turbo"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-171",
+    "name": "Sony DualSense Wireless Controller",
+    "brand": "Sony",
+    "category": "Gaming Accessories",
+    "description": "PlayStation 5 and PC wireless controller featuring immersive dual-actuator haptic feedback, dynamic adaptive triggers, and built-in mic array.",
+    "price": 5990,
+    "originalPrice": 6390,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Playstation_DualSense_Controller.png/960px-Playstation_DualSense_Controller.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/KontrolerDualSense.jpg/960px-KontrolerDualSense.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "PS5, Windows PC, macOS, Mobile",
+      "Feedback": "Haptic Actuators + Adaptive Triggers",
+      "Connectivity": "Bluetooth 5.1 / USB-C",
+      "Audio": "Built-in Mic + 3.5mm Jack"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-172",
+    "name": "Sony DualSense Chroma Pearl",
+    "brand": "Sony",
+    "category": "Gaming Accessories",
+    "description": "Iridescent Chroma Pearl edition DualSense controller shifting subtly across warm white and pink tones with full haptic feedback.",
+    "price": 6490,
+    "originalPrice": 6849,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/DualSense_Controller_Chroma_Pearl.jpg/960px-DualSense_Controller_Chroma_Pearl.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "PS5, PC, Mobile",
+      "Finish": "Iridescent Chroma Pearl",
+      "Connectivity": "Bluetooth 5.1 / USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-173",
+    "name": "Sony DualShock 4 Wireless Controller",
+    "brand": "Sony",
+    "category": "Gaming Accessories",
+    "description": "Ergonomic PlayStation 4 and PC gamepad featuring an integrated capacitive touchpad, light bar, six-axis motion sensors, and Share button.",
+    "price": 4690,
+    "originalPrice": 5290,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/DualShock_4.jpg/960px-DualShock_4.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "PS4, Windows PC, Mobile",
+      "Features": "Touchpad, Light Bar, Six-Axis Gyro",
+      "Audio": "Speaker + 3.5mm Jack"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-174",
+    "name": "Xbox Wireless Controller (Carbon Black)",
+    "brand": "Microsoft",
+    "category": "Gaming Accessories",
+    "description": "Sculpted Xbox Series X|S & PC controller featuring textured grip triggers, hybrid D-pad, dedicated Share button, and USB-C + Bluetooth.",
+    "price": 5390,
+    "originalPrice": 5890,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Xbox_Series_Controller_Carbon_Black.jpg/960px-Xbox_Series_Controller_Carbon_Black.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "Xbox Series X|S, Xbox One, Windows PC, Android, iOS",
+      "Connectivity": "Xbox Wireless + Bluetooth + USB-C",
+      "Battery": "2x AA"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-175",
+    "name": "Nintendo Switch Pro Controller",
+    "brand": "Nintendo",
+    "category": "Gaming Accessories",
+    "description": "Full-size wireless controller featuring HD Rumble, gyro motion aiming, built-in amiibo NFC reader, and 40-hour rechargeable battery.",
+    "price": 6499,
+    "originalPrice": 7499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/960px-Nintendo-Switch-Pro-Controller-FL.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Nintendo-Switch-Pro-Controller-BR.jpg/960px-Nintendo-Switch-Pro-Controller-BR.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "Nintendo Switch, PC (Steam)",
+      "Battery": "Up to 40 Hours (USB-C)",
+      "Features": "HD Rumble, Gyro, NFC"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-176",
+    "name": "Logitech G PRO X SUPERLIGHT 2",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "60g featherweight esports wireless mouse combining HERO 2 sensor precision, LIGHTFORCE hybrid optical-mechanical switches, and USB-C charging.",
+    "price": 13995,
+    "originalPrice": 16995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logitech_Pro_X_Superlight_2_sample_20231216.jpg/960px-Logitech_Pro_X_Superlight_2_sample_20231216.jpg"
+    ],
+    "specifications": {
+      "Weight": "60 g",
+      "Sensor": "HERO 2 Optical (up to 44,000 DPI)",
+      "Switches": "LIGHTFORCE Hybrid",
+      "Battery": "Up to 95 Hours"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-177",
+    "name": "Logitech G PRO TKL Mechanical Keyboard",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "Tournament-compact tenkeyless mechanical gaming keyboard featuring detachable micro-USB cable and customizable LIGHTSYNC RGB.",
+    "price": 10995,
+    "originalPrice": 12995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Logitech_G_PRO_TKL_gaming_keyboard_-_English_%28United_States%29_layout.jpg/960px-Logitech_G_PRO_TKL_gaming_keyboard_-_English_%28United_States%29_layout.jpg"
+    ],
+    "specifications": {
+      "Layout": "Tenkeyless (TKL)",
+      "Lighting": "Per-Key LIGHTSYNC RGB",
+      "Switches": "GX Mechanical Switches"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-178",
+    "name": "Logitech G502 Gaming Mouse",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "11-button precision gaming mouse featuring tunable internal weights, dual-mode hyper-fast scroll wheel, and thumb sniper DPI shift.",
+    "price": 3995,
+    "originalPrice": 4995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logitech-g502_%2813971828117%29.jpg"
+    ],
+    "specifications": {
+      "Buttons": "11 Programmable",
+      "Tuning": "5x 3.6g Removable Weights",
+      "ScrollWheel": "Dual-Mode Hyper-Fast"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-179",
+    "name": "Logitech G903 LIGHTSPEED Wireless",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "Ambidextrous flagship wireless gaming mouse with HERO sensor, hyper-fast metal scroll wheel, and optional POWERPLAY wireless charging.",
+    "price": 11995,
+    "originalPrice": 14995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg/960px-2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg"
+    ],
+    "specifications": {
+      "Shape": "Ambidextrous Modular Side Buttons",
+      "Connectivity": "1ms LIGHTSPEED 2.4GHz",
+      "Weight": "110 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-180",
+    "name": "Logitech G703 LIGHTSPEED Wireless",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "Sculpted ergonomic right-handed wireless mouse featuring rubberized side grips, 10g optional weight, and 1ms LIGHTSPEED wireless.",
+    "price": 7995,
+    "originalPrice": 9995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Logitech%28G703%29_mouse.jpg/960px-Logitech%28G703%29_mouse.jpg"
+    ],
+    "specifications": {
+      "Ergonomics": "Right-Handed Contoured",
+      "Connectivity": "LIGHTSPEED 2.4GHz",
+      "Weight": "95 g (+10g Optional)"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-181",
+    "name": "Logitech G29 Driving Force Wheel",
+    "brand": "Logitech",
+    "category": "Gaming Accessories",
+    "description": "Dual-motor helical-geared force feedback sim racing wheel wrapped in hand-stitched leather with stainless steel 3-pedal floor unit.",
+    "price": 31995,
+    "originalPrice": 36995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Logitech_G29_steering_wheel.jpg/960px-Logitech_G29_steering_wheel.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Logitech_G29_and_G920_Pedals.jpg/960px-Logitech_G29_and_G920_Pedals.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "PS5, PS4, PC",
+      "Rotation": "900 Degrees Lock-to-Lock",
+      "Pedals": "Throttle, Non-Linear Brake, Clutch"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-182",
+    "name": "Razer DeathAdder Elite Gaming Mouse",
+    "brand": "Razer",
+    "category": "Gaming Accessories",
+    "description": "Classic ergonomic right-handed esports mouse equipped with 16,000 DPI 5G optical sensor, 50M-click mechanical switches, and Chroma RGB.",
+    "price": 3999,
+    "originalPrice": 5499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg/960px-Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Razer_DeathAdder_Elite-top_PNr%C2%B00466.jpg/960px-Razer_DeathAdder_Elite-top_PNr%C2%B00466.jpg"
+    ],
+    "specifications": {
+      "Sensor": "16,000 DPI 5G Optical",
+      "Switches": "Razer Mechanical (50M Clicks)",
+      "Weight": "105 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-183",
+    "name": "Razer BlackWidow Chroma Mechanical",
+    "brand": "Razer",
+    "category": "Gaming Accessories",
+    "description": "Full-size mechanical gaming keyboard featuring tactile Razer Green switches, five dedicated macro keys, and audio/USB pass-through.",
+    "price": 11999,
+    "originalPrice": 14999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Razer_Blackwidow_Chroma_1_2017-01-01.jpg/960px-Razer_Blackwidow_Chroma_1_2017-01-01.jpg"
+    ],
+    "specifications": {
+      "Layout": "Full-Size + 5 Macro Keys",
+      "Switches": "Razer Green Tactile & Clicky",
+      "Lighting": "16.8M Color Razer Chroma RGB"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-184",
+    "name": "Razer Naga Classic MMO Mouse",
+    "brand": "Razer",
+    "category": "Gaming Accessories",
+    "description": "MMO and MOBA ergonomic mouse featuring a 12-button mechanical thumb grid for instant spell, macro, and hotkey execution.",
+    "price": 6999,
+    "originalPrice": 8999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Razer_Naga_Classic.jpg/960px-Razer_Naga_Classic.jpg"
+    ],
+    "specifications": {
+      "ThumbGrid": "12-Button Mechanical Grid",
+      "Buttons": "19 Programmable",
+      "Ergonomics": "Right-Handed Ring-Finger Rest"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-185",
+    "name": "SteelSeries Apex 5 Hybrid Mechanical",
+    "brand": "SteelSeries",
+    "category": "Gaming Accessories",
+    "description": "Aircraft-grade aluminum gaming keyboard featuring an integrated OLED Smart Display, clickable metal roller, and magnetic wrist rest.",
+    "price": 9999,
+    "originalPrice": 12499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/SteelSeries_Apex_5.jpg/960px-SteelSeries_Apex_5.jpg"
+    ],
+    "specifications": {
+      "Switches": "Hybrid Mechanical Blue",
+      "Display": "OLED Smart Display",
+      "Frame": "Series 5000 Aircraft Aluminum"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-186",
+    "name": "SteelSeries Rival Gaming Mouse",
+    "brand": "SteelSeries",
+    "category": "Gaming Accessories",
+    "description": "Low-latency esports optical mouse engineered for claw and palm grip stability with zero hardware acceleration.",
+    "price": 3999,
+    "originalPrice": 4999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Rival_Mouse_by_SteelSeries%2C_FACEIT_%282018%2C_Cropped%29.jpg/960px-Rival_Mouse_by_SteelSeries%2C_FACEIT_%282018%2C_Cropped%29.jpg"
+    ],
+    "specifications": {
+      "Buttons": "6 Programmable",
+      "Lighting": "Dual-Zone Prism RGB",
+      "Grip": "Right-Handed Ergonomic"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-187",
+    "name": "Corsair K65 RGB Compact Mechanical",
+    "brand": "Corsair",
+    "category": "Gaming Accessories",
+    "description": "Tenkeyless brushed anodized aluminum keyboard equipped with genuine Cherry MX mechanical switches and per-key RGB backlighting.",
+    "price": 10999,
+    "originalPrice": 13499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Corsair_K65_1_2017-01-01.jpg/960px-Corsair_K65_1_2017-01-01.jpg"
+    ],
+    "specifications": {
+      "Layout": "Tenkeyless (TKL)",
+      "Switches": "Cherry MX Mechanical",
+      "Frame": "Brushed Anodized Aluminum"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-188",
+    "name": "Valve Steam Deck Handheld PC",
+    "brand": "Valve",
+    "category": "Gaming Accessories",
+    "description": "Portable x86 handheld gaming PC powered by custom AMD Zen 2 + RDNA 2 APU with dual trackpads, gyro aiming, and SteamOS 3.",
+    "price": 46990,
+    "originalPrice": 52990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Steam_Deck_%28front%29.png/960px-Steam_Deck_%28front%29.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg/960px-Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+    ],
+    "specifications": {
+      "Display": "7-inch 1280x800 Touch",
+      "APU": "Custom AMD Zen 2 + RDNA 2",
+      "Memory": "16GB LPDDR5",
+      "Storage": "256GB/512GB NVMe SSD + microSD"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-189",
+    "name": "ASUS ROG Ally Gaming Handheld",
+    "brand": "ASUS",
+    "category": "Gaming Accessories",
+    "description": "Windows 11 portable gaming handheld powered by AMD Ryzen Z1 Extreme featuring a 120Hz VRR 500-nit Full HD touchscreen.",
+    "price": 54990,
+    "originalPrice": 69990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png/960px-ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png"
+    ],
+    "specifications": {
+      "Display": "7-inch FHD 120Hz FreeSync Premium",
+      "Processor": "AMD Ryzen Z1 Extreme",
+      "Memory": "16GB LPDDR5",
+      "Storage": "512GB PCIe 4.0 NVMe"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-190",
+    "name": "Elgato Stream Deck+",
+    "brand": "Elgato",
+    "category": "Gaming Accessories",
+    "description": "Tactile studio controller combining 8 customizable LCD keys, a dynamic touch strip, and 4 rotary push-dials for audio and live workflows.",
+    "price": 18999,
+    "originalPrice": 21999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Elgato_Stream_Deck_%2B.jpg/960px-Elgato_Stream_Deck_%2B.jpg"
+    ],
+    "specifications": {
+      "Controls": "8 LCD Keys + Touch Strip + 4 Rotary Dials",
+      "Interface": "USB-C",
+      "Compatibility": "Windows 10+ / macOS 11+"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-191",
+    "name": "Thrustmaster TX Racing Wheel Leather",
+    "brand": "Thrustmaster",
+    "category": "Gaming Accessories",
+    "description": "Brushless industrial servomotor force-feedback racing wheel with hand-stitched leather rim, magnetic paddles, and T3PA 3-pedal set.",
+    "price": 44990,
+    "originalPrice": 49990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Thrustmaster_TX_Racing_Wheel_Leather_edition_-_front.jpg/960px-Thrustmaster_TX_Racing_Wheel_Leather_edition_-_front.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Thrustmaster_TX_Racing_Wheel_Leather_edition_-_closeup.jpg/960px-Thrustmaster_TX_Racing_Wheel_Leather_edition_-_closeup.jpg"
+    ],
+    "specifications": {
+      "Compatibility": "Xbox & Windows PC",
+      "Motor": "Brushless Industrial Servomotor",
+      "Rotation": "Up to 900 Degrees",
+      "Pedals": "T3PA 3-Pedal Metal Set"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-192",
+    "name": "Meta Quest 3 (128GB) Mixed Reality",
+    "brand": "Meta",
+    "category": "Gaming Accessories",
+    "description": "Standalone VR and full-color passthrough mixed-reality headset powered by Snapdragon XR2 Gen 2 with ultra-slim pancake lenses.",
+    "price": 49990,
+    "originalPrice": 54990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Meta_Quest_3_front_View.jpg/960px-Meta_Quest_3_front_View.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Meta_Quest_3_display_unit.jpg/960px-Meta_Quest_3_display_unit.jpg"
+    ],
+    "specifications": {
+      "Processor": "Qualcomm Snapdragon XR2 Gen 2",
+      "Optics": "4K+ Infinite Display Pancake Lenses",
+      "Storage": "128GB",
+      "Controllers": "Touch Plus Controllers"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-193",
+    "name": "Meta Quest 3S (128GB) VR Headset",
+    "brand": "Meta",
+    "category": "Gaming Accessories",
+    "description": "Accessible Snapdragon XR2 Gen 2 standalone mixed-reality headset with full-color passthrough and Touch Plus controllers.",
+    "price": 32990,
+    "originalPrice": 36990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Meta_Quest_3S_Display_Unit.jpg/960px-Meta_Quest_3S_Display_Unit.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Meta_Quest_3s_with_controllers.jpg/960px-Meta_Quest_3s_with_controllers.jpg"
+    ],
+    "specifications": {
+      "Processor": "Snapdragon XR2 Gen 2",
+      "Memory": "8GB RAM",
+      "Storage": "128GB",
+      "Passthrough": "Full-Color Dual RGB"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-194",
+    "name": "Sony PlayStation Portal Remote Player",
+    "brand": "Sony",
+    "category": "Gaming Accessories",
+    "description": "Dedicated 8-inch 1080p 60Hz PlayStation 5 Remote Play handheld integrating full DualSense adaptive triggers and haptics over Wi-Fi.",
+    "price": 18990,
+    "originalPrice": 19990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/PlayStation_Portal.jpg/960px-PlayStation_Portal.jpg"
+    ],
+    "specifications": {
+      "Display": "8-inch FHD 60Hz LCD",
+      "Controls": "DualSense Haptics + Adaptive Triggers",
+      "Connectivity": "Wi-Fi + 3.5mm Audio Jack"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-195",
+    "name": "8BitDo Ultimate 2C Wireless Controller",
+    "brand": "8BitDo",
+    "category": "Gaming Accessories",
+    "description": "Hall-effect joystick and trigger wireless PC/Android controller featuring 1000Hz polling rate and extra L4/R4 fast bumpers.",
+    "price": 2999,
+    "originalPrice": 3499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/8BitDo_Ultimate_2C_Wireless_Controller_Wukong.jpg/960px-8BitDo_Ultimate_2C_Wireless_Controller_Wukong.jpg"
+    ],
+    "specifications": {
+      "Joysticks": "Hall-Effect Anti-Drift",
+      "PollingRate": "1000Hz (2.4GHz & Wired)",
+      "Compatibility": "Windows PC, Android"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-196",
+    "name": "Apple HomePod (2nd Generation)",
+    "brand": "Apple",
+    "category": "Speakers",
+    "description": "Acoustically transparent mesh smart speaker with a 4-inch high-excursion woofer, five beamforming tweeters, room sensing, and Spatial Audio.",
+    "price": 32900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/HomePod_2024.jpg/960px-HomePod_2024.jpg"
+    ],
+    "specifications": {
+      "Drivers": "4-inch Woofer + 5 Horn-Loaded Tweeters",
+      "Sensors": "Temperature & Humidity, Sound Recognition",
+      "Connectivity": "Wi-Fi, AirPlay 2, Thread, Matter"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-197",
+    "name": "Apple HomePod mini",
+    "brand": "Apple",
+    "category": "Speakers",
+    "description": "Compact 3.3-inch spherical smart speaker engineered with an acoustic waveguide for 360-degree computational audio and Thread smart-home hub.",
+    "price": 9900,
+    "originalPrice": 10900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/HomePod_mini_%28Orange%29.jpg/960px-HomePod_mini_%28Orange%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Apple_HomePod_mini.jpg/960px-Apple_HomePod_mini.jpg"
+    ],
+    "specifications": {
+      "Audio": "Full-Range Driver + Dual Force-Cancelling Radiators",
+      "Size": "84.3mm Height",
+      "Connectivity": "Wi-Fi, AirPlay, Thread, UWB"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-198",
+    "name": "Sonos One SL Wi-Fi Speaker",
+    "brand": "Sonos",
+    "category": "Speakers",
+    "description": "Humidity-resistant compact Wi-Fi speaker powered by two Class-D amplifiers with Trueplay room tuning and Apple AirPlay 2.",
+    "price": 17999,
+    "originalPrice": 19999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Sonos_One_SL_Speaker.jpg/960px-Sonos_One_SL_Speaker.jpg"
+    ],
+    "specifications": {
+      "Amplification": "2x Class-D Digital Amps",
+      "Drivers": "1x Tweeter + 1x Mid-Woofer",
+      "Connectivity": "Wi-Fi, AirPlay 2, Ethernet"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-199",
+    "name": "Sonos PLAY:5 Wireless Hi-Fi Speaker",
+    "brand": "Sonos",
+    "category": "Speakers",
+    "description": "Six-driver studio-grade Wi-Fi speaker featuring three mid-woofers, three tweeters, touch controls, and 3.5mm analog line-in.",
+    "price": 49999,
+    "originalPrice": 54999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Sonos_PLAY5_Wireless_speaker.jpeg/960px-Sonos_PLAY5_Wireless_speaker.jpeg"
+    ],
+    "specifications": {
+      "Drivers": "3x Mid-Woofers + 3x Tweeters",
+      "Amplification": "6x Dedicated Class-D Amps",
+      "Inputs": "Wi-Fi, Ethernet, 3.5mm Line-In"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-200",
+    "name": "Sonos PLAY:1 Compact Speaker",
+    "brand": "Sonos",
+    "category": "Speakers",
+    "description": "Compact humidity-resistant Wi-Fi speaker delivering deep low-end punch from two custom-tuned Class-D drivers.",
+    "price": 15999,
+    "originalPrice": 18999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Sonos_PLAY_1_wireless_speaker.jpg/960px-Sonos_PLAY_1_wireless_speaker.jpg"
+    ],
+    "specifications": {
+      "Drivers": "1x Tweeter + 1x Mid-Woofer",
+      "Connectivity": "Wi-Fi + 10/100 Ethernet",
+      "Mount": "1/4-inch Threaded Mount"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-201",
+    "name": "JBL Boombox 3 Portable Speaker",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "Massive 3-way acoustic party speaker featuring an integrated metal handle, built-in subwoofer, IP67 waterproofing, and 24-hour battery.",
+    "price": 39999,
+    "originalPrice": 49999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/JBL_Boombox3.jpg/960px-JBL_Boombox3.jpg"
+    ],
+    "specifications": {
+      "Acoustics": "3-Way (Subwoofer + 2x Midrange + 2x Tweeter)",
+      "Battery": "Up to 24 Hours",
+      "Protection": "IP67 Waterproof & Dustproof",
+      "Connectivity": "Bluetooth 5.3 + PartyBoost"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-202",
+    "name": "JBL Boombox 2 Portable",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "High-output IPX7 waterproof outdoor speaker delivering signature monstrous JBL bass and a built-in USB powerbank.",
+    "price": 31999,
+    "originalPrice": 39999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/JBL_Boombox_2_1v2.jpg/960px-JBL_Boombox_2_1v2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/JBL_Boombox_2_2v2.jpg/960px-JBL_Boombox_2_2v2.jpg"
+    ],
+    "specifications": {
+      "Power": "2x 40W RMS (AC Mode)",
+      "Battery": "Up to 24 Hours (10,000mAh)",
+      "Protection": "IPX7 Waterproof"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-203",
+    "name": "JBL Pulse 5 Lightshow Speaker",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "360-degree transparent LED lightshow Bluetooth speaker pairing an up-firing woofer and bottom passive radiator with IP67 durability.",
+    "price": 22999,
+    "originalPrice": 26999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/JBL_Pulse_5_Portable_Bluetooth_Speaker.jpg/960px-JBL_Pulse_5_Portable_Bluetooth_Speaker.jpg"
+    ],
+    "specifications": {
+      "Output": "30W Woofer + 10W Tweeter",
+      "Battery": "Up to 12 Hours",
+      "Protection": "IP67",
+      "Feature": "360° Synchronized LED Lightshow"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-204",
+    "name": "JBL Charge 4 Portable Bluetooth",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "Rugged fabric IPX7 speaker housing a 7500mAh battery for 20-hour music playback and simultaneous USB smartphone charging.",
+    "price": 11999,
+    "originalPrice": 15999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/JBL_Charge_4_1v2.jpg/960px-JBL_Charge_4_1v2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/JBL_Charge_4_2v2.jpg/960px-JBL_Charge_4_2v2.jpg"
+    ],
+    "specifications": {
+      "Output": "30W RMS",
+      "Battery": "Up to 20 Hours (7500mAh)",
+      "Protection": "IPX7",
+      "Port": "USB-C Charge + AUX 3.5mm"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-205",
+    "name": "JBL Flip 4 Waterproof Speaker",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "All-purpose stereo cylinder speaker offering dual external passive bass radiators, IPX7 immersion proofing, and 12-hour runtime.",
+    "price": 7499,
+    "originalPrice": 9999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/JBL_Flip_4.jpg/960px-JBL_Flip_4.jpg"
+    ],
+    "specifications": {
+      "Output": "2x 8W",
+      "Battery": "Up to 12 Hours",
+      "Protection": "IPX7",
+      "Weight": "515 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-206",
+    "name": "JBL Clip 5 Ultra-Portable",
+    "brand": "JBL",
+    "category": "Speakers",
+    "description": "Pocket carabiner outdoor speaker featuring a wide-opening clip, 7W JBL Pro Sound, Auracast multi-speaker pairing, and IP67 rating.",
+    "price": 4999,
+    "originalPrice": 6999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/JBL_Clip_5_Gray.jpg/960px-JBL_Clip_5_Gray.jpg"
+    ],
+    "specifications": {
+      "Output": "7W RMS",
+      "Battery": "12h (+3h Playtime Boost)",
+      "Protection": "IP67",
+      "Connectivity": "Bluetooth 5.3 + Auracast"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-207",
+    "name": "Bose SoundLink Flex Bluetooth",
+    "brand": "Bose",
+    "category": "Speakers",
+    "description": "Powder-coated steel grille and silicone outdoor speaker with PositionIQ orientation sensing and IP67 floatable waterproofing.",
+    "price": 14900,
+    "originalPrice": 15900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Bose_SoundLink_Flex_Speaker.jpg/960px-Bose_SoundLink_Flex_Speaker.jpg"
+    ],
+    "specifications": {
+      "Feature": "PositionIQ Auto-EQ",
+      "Battery": "Up to 12 Hours",
+      "Protection": "IP67 (Floats)",
+      "Port": "USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-208",
+    "name": "Bose SoundLink Micro",
+    "brand": "Bose",
+    "category": "Speakers",
+    "description": "Pocket-sized tear-resistant silicone strap speaker delivering crisp balanced acoustics and IP67 waterproof durability.",
+    "price": 10900,
+    "originalPrice": 11900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Bose_SoundLink_Micro.jpg/960px-Bose_SoundLink_Micro.jpg"
+    ],
+    "specifications": {
+      "Battery": "Up to 6 Hours",
+      "Protection": "IP67 Waterproof",
+      "Weight": "290 g",
+      "Mount": "Integrated Silicone Strap"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-209",
+    "name": "Bose SoundLink Mini",
+    "brand": "Bose",
+    "category": "Speakers",
+    "description": "Anodized single-piece aluminum Bluetooth speaker famous for full-bodied low frequencies from dual passive radiators.",
+    "price": 16900,
+    "originalPrice": 19900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BOSE_SoundLink_mini.jpg/960px-BOSE_SoundLink_mini.jpg"
+    ],
+    "specifications": {
+      "Body": "Anodized Aluminum Unibody",
+      "Inputs": "Bluetooth + 3.5mm AUX",
+      "Weight": "670 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-210",
+    "name": "Bose Home Speaker 500",
+    "brand": "Bose",
+    "category": "Speakers",
+    "description": "Two custom drivers pointing in opposite directions bounce wall-to-wall stereo sound alongside a front color LCD album display.",
+    "price": 38900,
+    "originalPrice": 44900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Bose_Home_Speaker_500.jpg/960px-Bose_Home_Speaker_500.jpg"
+    ],
+    "specifications": {
+      "Audio": "Wall-to-Wall Stereo Dual Drivers",
+      "Display": "Color Album Art LCD",
+      "Connectivity": "Wi-Fi, Bluetooth, AirPlay 2, AUX"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-211",
+    "name": "Bose Home Speaker 300",
+    "brand": "Bose",
+    "category": "Speakers",
+    "description": "Compact anodized aluminum smart speaker radiating 360-degree bass-rich sound with six physical top preset buttons.",
+    "price": 25900,
+    "originalPrice": 29900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Bose_Home_Speaker_300.jpg/960px-Bose_Home_Speaker_300.jpg"
+    ],
+    "specifications": {
+      "Pattern": "360-Degree Spatial Dispersion",
+      "Controls": "6 One-Touch Preset Buttons",
+      "Connectivity": "Wi-Fi, Bluetooth, AirPlay 2, AUX"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-212",
+    "name": "Google Nest Audio Smart Speaker",
+    "brand": "Google",
+    "category": "Speakers",
+    "description": "Recycled acoustic-fabric smart speaker pairing a 75mm woofer and 19mm tweeter with ambient-noise-aware EQ tuning.",
+    "price": 7999,
+    "originalPrice": 9999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Nest_Audio.jpg/960px-Google_Nest_Audio.jpg"
+    ],
+    "specifications": {
+      "Drivers": "75mm Woofer + 19mm Tweeter",
+      "Connectivity": "Wi-Fi 5, Bluetooth 5.0, Chromecast",
+      "Switch": "Physical Mic Mute Switch"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-213",
+    "name": "Amazon Echo (2nd Generation)",
+    "brand": "Amazon",
+    "category": "Speakers",
+    "description": "Far-field 7-microphone Alexa smart speaker featuring dedicated 2.5-inch woofer and 0.6-inch tweeter with Dolby audio.",
+    "price": 6999,
+    "originalPrice": 9999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Echo_2nd_gen.jpg/960px-Amazon_Echo_2nd_gen.jpg"
+    ],
+    "specifications": {
+      "Drivers": "2.5-inch Woofer + 0.6-inch Tweeter",
+      "Microphones": "7 Far-Field Beamforming",
+      "Connectivity": "Wi-Fi, Bluetooth, 3.5mm Audio Out"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-214",
+    "name": "Logitech Z-5500 5.1 THX Surround System",
+    "brand": "Logitech",
+    "category": "Speakers",
+    "description": "THX-certified 505W RMS 5.1 surround speaker system featuring a 10-inch long-throw subwoofer and digital SoundTouch control pod.",
+    "price": 29995,
+    "originalPrice": 36995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Logitech_Z-5500_surround_speakers.jpg/960px-Logitech_Z-5500_surround_speakers.jpg"
+    ],
+    "specifications": {
+      "Power": "505W RMS (188W Sub + 5x Satellites)",
+      "Certification": "THX, Dolby Digital, DTS",
+      "Inputs": "Optical, Coaxial, 6-Ch Direct"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-215",
+    "name": "Anker Soundcore Select 4 Go",
+    "brand": "Anker",
+    "category": "Speakers",
+    "description": "Pocket IP67 waterproof and dustproof outdoor speaker that floats on water with up to 20-hour single-charge battery life.",
+    "price": 2499,
+    "originalPrice": 3299,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Anker_Soundcore_Select_4_Go.jpg/960px-Anker_Soundcore_Select_4_Go.jpg"
+    ],
+    "specifications": {
+      "Output": "5W Full-Range",
+      "Battery": "Up to 20 Hours",
+      "Protection": "IP67 (Floats)",
+      "Port": "USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-216",
+    "name": "Logitech MX Master 3S Wireless Mouse",
+    "brand": "Logitech",
+    "category": "Computer Accessories",
+    "description": "Ergonomic flagship productivity mouse featuring an 8000 DPI Darkfield glass-tracking sensor, Quiet Click switches, and MagSpeed scroll wheel.",
+    "price": 9495,
+    "originalPrice": 10995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Logitech_MX_Master_3S_HS05.jpg/960px-Logitech_MX_Master_3S_HS05.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Logitech_MX_Master_3S_HS03.jpg/960px-Logitech_MX_Master_3S_HS03.jpg"
+    ],
+    "specifications": {
+      "Sensor": "Darkfield 8000 DPI",
+      "ScrollWheel": "MagSpeed Electromagnetic",
+      "Connectivity": "Logi Bolt + 3-Device Bluetooth",
+      "Battery": "Up to 70 Days USB-C"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-217",
+    "name": "Logitech MX Keys Wireless Keyboard",
+    "brand": "Logitech",
+    "category": "Computer Accessories",
+    "description": "Precision metal-plate wireless keyboard with spherically dished Perfect Stroke keys, hand-proximity backlighting, and multi-OS layout.",
+    "price": 10495,
+    "originalPrice": 12495,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg/960px-Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg"
+    ],
+    "specifications": {
+      "Layout": "Full-Size with Numpad",
+      "Backlighting": "Hand-Proximity Smart White",
+      "Connectivity": "Unifying USB + 3-Device Bluetooth",
+      "Charging": "USB-C"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-218",
+    "name": "Logitech Brio 301 Full HD Webcam",
+    "brand": "Logitech",
+    "category": "Computer Accessories",
+    "description": "1080p USB-C desktop webcam featuring RightLight 2 auto-light correction, integrated privacy shutter, and noise-reducing mic.",
+    "price": 5495,
+    "originalPrice": 6995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Logitech_Brio_301_webcam_HS1.jpg/960px-Logitech_Brio_301_webcam_HS1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Logitech_Brio_301_webcam_HS2.jpg/960px-Logitech_Brio_301_webcam_HS2.jpg"
+    ],
+    "specifications": {
+      "Resolution": "1080p 30fps",
+      "Connection": "USB-C Plug-and-Play",
+      "Privacy": "Integrated Rotating Lens Cover",
+      "Mic": "Mono Noise-Reducing"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-219",
+    "name": "Logitech C922 Pro Stream Webcam",
+    "brand": "Logitech",
+    "category": "Computer Accessories",
+    "description": "Full HD glass-lens streaming webcam capable of smooth 720p 60fps capture, stereo mics, and standard tripod mounting.",
+    "price": 8495,
+    "originalPrice": 10495,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Webcam_%28Logitech_c922%29.jpg/960px-Webcam_%28Logitech_c922%29.jpg"
+    ],
+    "specifications": {
+      "Resolution": "1080p 30fps / 720p 60fps",
+      "FOV": "78 Degrees",
+      "Audio": "Dual Omnidirectional Mics",
+      "Interface": "USB-A"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-220",
+    "name": "Apple Magic Keyboard (US Layout)",
+    "brand": "Apple",
+    "category": "Computer Accessories",
+    "description": "Compact anodized aluminum wireless scissor-switch keyboard delivering crisp low-profile typing and month-long battery life.",
+    "price": 9500,
+    "originalPrice": 9900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Apple_Magic_Keyboard_-_US.jpg/960px-Apple_Magic_Keyboard_-_US.jpg"
+    ],
+    "specifications": {
+      "Layout": "Compact 78-Key",
+      "Connectivity": "Bluetooth + Wired",
+      "Compatibility": "macOS, iPadOS, iOS"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-221",
+    "name": "Apple Magic Mouse 2",
+    "brand": "Apple",
+    "category": "Computer Accessories",
+    "description": "Seamless Multi-Touch wireless mouse supporting intuitive swipe and scroll gestures across macOS workspaces.",
+    "price": 7500,
+    "originalPrice": 7900,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg/960px-Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg"
+    ],
+    "specifications": {
+      "Surface": "Seamless Multi-Touch Shell",
+      "Connectivity": "Bluetooth",
+      "Weight": "99 g"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-222",
+    "name": "Apple Magic Trackpad 2",
+    "brand": "Apple",
+    "category": "Computer Accessories",
+    "description": "Edge-to-edge Force Touch glass trackpad sensing subtle pressure differences for timeline scrubbing, drawing, and Multi-Touch gestures.",
+    "price": 12500,
+    "originalPrice": 13500,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Magic_Trackpad_2.jpg/960px-Magic_Trackpad_2.jpg"
+    ],
+    "specifications": {
+      "Surface": "Force Touch Glass",
+      "Connectivity": "Bluetooth + USB",
+      "Dimensions": "16.0 x 11.49 cm"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-223",
+    "name": "Samsung T7 Shield Portable SSD (4TB)",
+    "brand": "Samsung",
+    "category": "Computer Accessories",
+    "description": "IP65 water/dust-resistant ruggedized USB 3.2 Gen 2 portable NVMe SSD sustaining up to 1050MB/s read speeds in elastomer armor.",
+    "price": 32999,
+    "originalPrice": 39999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg"
+    ],
+    "specifications": {
+      "Capacity": "4TB NVMe",
+      "Speed": "1050 MB/s Read / 1000 MB/s Write",
+      "Protection": "IP65 + 3m Drop",
+      "Interface": "USB 3.2 Gen 2 (10Gbps)"
+    },
+    "featured": true
+  },
+  {
+    "id": "PROD-224",
+    "name": "Samsung 980 PRO NVMe M.2 SSD (1TB)",
+    "brand": "Samsung",
+    "category": "Computer Accessories",
+    "description": "PCIe 4.0 x4 internal NVMe M.2 2280 solid-state drive delivering up to 7,000 MB/s sequential read speeds for workstations and PS5.",
+    "price": 9499,
+    "originalPrice": 12999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg/960px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
+    ],
+    "specifications": {
+      "Capacity": "1TB",
+      "FormFactor": "M.2 2280 PCIe Gen 4.0 x4",
+      "SequentialRead": "Up to 7,000 MB/s",
+      "SequentialWrite": "Up to 5,000 MB/s"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-225",
+    "name": "SanDisk Extreme Portable SSD (1TB)",
+    "brand": "SanDisk",
+    "category": "Computer Accessories",
+    "description": "Pocket-sized forged silicon-cased NVMe portable drive featuring a built-in carabiner loop and IP65 water and dust resistance.",
+    "price": 9999,
+    "originalPrice": 13500,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/SanDisk_Extreme_Portable_SSD_1_TB_-_front_view.jpg/960px-SanDisk_Extreme_Portable_SSD_1_TB_-_front_view.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg/960px-SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg"
+    ],
+    "specifications": {
+      "Capacity": "1TB",
+      "Speed": "1050 MB/s Read / 1000 MB/s Write",
+      "Protection": "IP65 + 3m Drop",
+      "Interface": "USB-C 3.2 Gen 2"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-226",
+    "name": "Keychron Q6 QMK Custom Mechanical",
+    "brand": "Keychron",
+    "category": "Computer Accessories",
+    "description": "Full-size CNC machined aluminum custom mechanical keyboard featuring double-gasket mount, hot-swappable PCB, and QMK/VIA firmware.",
+    "price": 17999,
+    "originalPrice": 19999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Keychron-q6-whacky-ozzy_%2852978547316%29.jpg/960px-Keychron-q6-whacky-ozzy_%2852978547316%29.jpg"
+    ],
+    "specifications": {
+      "Layout": "100% Full-Size",
+      "Body": "CNC Machined 6063 Aluminum",
+      "Firmware": "QMK / VIA Open-Source",
+      "Mount": "Double-Gasket Design"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-227",
+    "name": "Keychron K1 v2 Low-Profile TKL",
+    "brand": "Keychron",
+    "category": "Computer Accessories",
+    "description": "Ultra-slim 18mm aircraft-aluminum wireless Bluetooth mechanical keyboard with low-profile blue switches and Mac/Windows keycaps.",
+    "price": 7499,
+    "originalPrice": 8999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Keychron_K1_v2_TKL_blue_switches.jpg/960px-Keychron_K1_v2_TKL_blue_switches.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Keychron_K1_v2_TKL_side_view.jpg/960px-Keychron_K1_v2_TKL_side_view.jpg"
+    ],
+    "specifications": {
+      "Layout": "87-Key TKL",
+      "Switches": "Low-Profile Mechanical Blue",
+      "Connectivity": "Bluetooth + USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-228",
+    "name": "HHKB Professional Hybrid Type-S",
+    "brand": "PFU",
+    "category": "Computer Accessories",
+    "description": "Minimalist 60% UNIX-layout Topre electrostatic capacitive keyboard combining silenced 45g tactile switches with 4-device Bluetooth.",
+    "price": 26990,
+    "originalPrice": 29990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/HHKB_Pro_Hybrid_Type-S.jpg/960px-HHKB_Pro_Hybrid_Type-S.jpg"
+    ],
+    "specifications": {
+      "Layout": "60% HHKB UNIX Layout",
+      "Switches": "Topre 45g Silenced Capacitive",
+      "Connectivity": "4-Host Bluetooth + USB-C"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-229",
+    "name": "Wacom Intuos Pro Pen Tablet",
+    "brand": "Wacom",
+    "category": "Computer Accessories",
+    "description": "Professional creative drawing tablet pairing the battery-free 8192-level Pro Pen 2 with ExpressKeys, Touch Ring, and Bluetooth.",
+    "price": 29990,
+    "originalPrice": 34990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Wacom_Intuos_Pro.jpg/960px-Wacom_Intuos_Pro.jpg"
+    ],
+    "specifications": {
+      "PressureLevels": "8,192 Levels + Tilt Recognition",
+      "Connectivity": "USB-C + Bluetooth",
+      "Controls": "8 ExpressKeys + Touch Ring"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-230",
+    "name": "Wacom Intuos Small Bluetooth",
+    "brand": "Wacom",
+    "category": "Computer Accessories",
+    "description": "Slim 8.8mm beginner creative pen tablet featuring 4096 pressure levels, built-in pen tray, and four customizable ExpressKeys.",
+    "price": 7990,
+    "originalPrice": 9990,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Wacom_Intuos_S.jpg/960px-Wacom_Intuos_S.jpg"
+    ],
+    "specifications": {
+      "ActiveArea": "152 x 95 mm",
+      "PressureLevels": "4,096 Levels",
+      "Connectivity": "Bluetooth 4.2 + USB"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-231",
+    "name": "Yubico YubiKey 5C NFC Security Key",
+    "brand": "Yubico",
+    "category": "Computer Accessories",
+    "description": "Hardware two-factor and passkey security token supporting FIDO2/WebAuthn, PIV, and OpenPGP over USB-C and tap-to-authenticate NFC.",
+    "price": 5999,
+    "originalPrice": 6999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/YubiKey_5C_NFC.jpg/960px-YubiKey_5C_NFC.jpg"
+    ],
+    "specifications": {
+      "Interface": "USB-C + NFC",
+      "Protocols": "FIDO2, FIDO U2F, PIV, OATH, OpenPGP",
+      "Protection": "IP68 Crushproof"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-232",
+    "name": "Anker PowerPort 40W 5-Port Charger",
+    "brand": "Anker",
+    "category": "Computer Accessories",
+    "description": "Compact 5-port desktop USB charging hub featuring PowerIQ and VoltageBoost adaptive charging across phones, tablets, and accessories.",
+    "price": 2999,
+    "originalPrice": 3799,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg/960px-Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg/960px-Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg"
+    ],
+    "specifications": {
+      "TotalOutput": "40W / 8A",
+      "Ports": "5x USB-A PowerIQ",
+      "Input": "100-240V AC Detachable Cord"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-233",
+    "name": "Seagate Expansion Portable Drive (2TB)",
+    "brand": "Seagate",
+    "category": "Computer Accessories",
+    "description": "Plug-and-play USB 3.0 textured portable external hard drive offering effortless drag-and-drop backup for Windows and Mac.",
+    "price": 6299,
+    "originalPrice": 7499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Seagate_SRD0NF1_portable_hard_drive_HS1.jpg/960px-Seagate_SRD0NF1_portable_hard_drive_HS1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Seagate_SRD0NF1_portable_hard_drive_HS2.jpg/960px-Seagate_SRD0NF1_portable_hard_drive_HS2.jpg"
+    ],
+    "specifications": {
+      "Capacity": "2TB",
+      "Interface": "USB 3.0 (Micro-B to USB-A)",
+      "FormFactor": "2.5-inch Portable"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-234",
+    "name": "WD My Passport Ultra (1TB)",
+    "brand": "Western Digital",
+    "category": "Computer Accessories",
+    "description": "Compact external portable USB 3.0 hard drive featuring 256-bit AES hardware encryption and automatic backup software support.",
+    "price": 5499,
+    "originalPrice": 6799,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg/960px-WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg"
+    ],
+    "specifications": {
+      "Capacity": "1TB",
+      "Interface": "USB 3.0",
+      "Security": "256-bit AES Hardware Encryption"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-235",
+    "name": "Crucial MX300 525GB SATA SSD",
+    "brand": "Crucial",
+    "category": "Computer Accessories",
+    "description": "2.5-inch Micron 3D NAND SATA III internal SSD featuring Dynamic Write Acceleration and power-loss immunity protection.",
+    "price": 4499,
+    "originalPrice": 6499,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Crucial_SSD_MX300_525GB-8478.jpg/960px-Crucial_SSD_MX300_525GB-8478.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Crucial_SSD_MX300_525GB-8479.jpg/960px-Crucial_SSD_MX300_525GB-8479.jpg"
+    ],
+    "specifications": {
+      "Capacity": "525GB",
+      "FormFactor": "2.5-inch 7mm SATA 6Gbps",
+      "SequentialRead": "530 MB/s"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-236",
+    "name": "Kingston NV2 2TB PCIe 4.0 NVMe SSD",
+    "brand": "Kingston",
+    "category": "Computer Accessories",
+    "description": "Single-sided M.2 2280 PCIe 4.0 x4 NVMe SSD tailored for thin laptops and compact SFF desktops requiring 2TB capacity.",
+    "price": 10999,
+    "originalPrice": 14999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2023_Dysk_SSD_Kingston_NV2_2TB.jpg/960px-2023_Dysk_SSD_Kingston_NV2_2TB.jpg"
+    ],
+    "specifications": {
+      "Capacity": "2TB",
+      "FormFactor": "M.2 2280 Single-Sided",
+      "Interface": "PCIe 4.0 x4 NVMe"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-237",
+    "name": "Blue Yeti Blackout USB Microphone",
+    "brand": "Logitech",
+    "category": "Computer Accessories",
+    "description": "Tri-capsule studio USB condenser mic offering four pickup patterns (cardioid, bidirectional, omnidirectional, stereo) and zero-latency headphone monitor.",
+    "price": 10995,
+    "originalPrice": 12995,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Blue_Yeti_Blackout_USB_microphone_%2851844234538%29.jpg/960px-Blue_Yeti_Blackout_USB_microphone_%2851844234538%29.jpg"
+    ],
+    "specifications": {
+      "Capsules": "3x 14mm Condenser Capsules",
+      "Patterns": "Cardioid, Stereo, Omni, Bidirectional",
+      "SampleRate": "48 kHz / 16-bit"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-238",
+    "name": "Rode NT-USB Mini Studio Mic",
+    "brand": "Rode",
+    "category": "Computer Accessories",
+    "description": "Compact cardioid USB-C condenser microphone featuring a 360-degree swing mount, magnetic desk stand, and built-in pop filter.",
+    "price": 8990,
+    "originalPrice": 10490,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rode_NT-USB_Mini_microphone_001.jpg/960px-Rode_NT-USB_Mini_microphone_001.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Rode_NT-USB_Mini_microphone_002.jpg/960px-Rode_NT-USB_Mini_microphone_002.jpg"
+    ],
+    "specifications": {
+      "PolarPattern": "Cardioid",
+      "SampleRate": "48 kHz / 24-bit",
+      "Port": "USB-C + 3.5mm Zero-Latency Monitor"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-239",
+    "name": "Elgato Cam Link 4K HDMI Capture",
+    "brand": "Elgato",
+    "category": "Computer Accessories",
+    "description": "Ultra-low-latency USB 3.0 HDMI capture dongle turning mirrorless, DSLR, or action cameras into crisp 4K 30fps / 1080p 60fps webcams.",
+    "price": 10999,
+    "originalPrice": 12999,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Elgato_Cam_Link_-_top.jpg/960px-Elgato_Cam_Link_-_top.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Elgato_Cam_Link_-_back.jpg/960px-Elgato_Cam_Link_-_back.jpg"
+    ],
+    "specifications": {
+      "Input": "HDMI Unencrypted up to 4K 30p",
+      "Interface": "USB 3.0 Type-A",
+      "Compatibility": "Windows & macOS"
+    },
+    "featured": false
+  },
+  {
+    "id": "PROD-240",
+    "name": "UGREEN USB-C SD/TF Card Reader",
+    "brand": "UGREEN",
+    "category": "Computer Accessories",
+    "description": "Dual-slot UHS-I USB-C memory card reader supporting simultaneous SD and microSD transfers up to 5Gbps on laptops and tablets.",
+    "price": 1199,
+    "originalPrice": 1599,
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/UGREEN_SD_Card_Reader.jpg/960px-UGREEN_SD_Card_Reader.jpg"
+    ],
+    "specifications": {
+      "Slots": "SD + microSD (TF) Simultaneous",
+      "Interface": "USB-C 3.0 (5Gbps)",
+      "Compatibility": "macOS, Windows, iPadOS, Android"
+    },
+    "featured": false
+  }
+]

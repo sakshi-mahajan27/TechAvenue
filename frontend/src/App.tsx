@@ -6,31 +6,43 @@ import {
   faRotateRight,
   faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
-import type { ApiSuccess, HealthData } from "@techavenue/shared";
+import type { ApiSuccess, CategoriesData } from "@techavenue/shared";
 import { api } from "./services/api";
 
-type HealthState =
+type CatalogueState =
   | { status: "loading" }
-  | { status: "connected"; data: HealthData }
+  | {
+      status: "connected";
+      categoryCount: number;
+      productCount: number;
+    }
   | { status: "error"; message: string };
 
 export function App() {
-  const [health, setHealth] = useState<HealthState>({ status: "loading" });
+  const [state, setState] = useState<CatalogueState>({ status: "loading" });
 
-  const checkHealth = async () => {
-    setHealth({ status: "loading" });
+  const loadCatalogue = async () => {
+    setState({ status: "loading" });
     try {
-      const response = await api.get<ApiSuccess<HealthData>>("/health");
-      setHealth({ status: "connected", data: response.data.data });
+      const categoriesRes = await api.get<ApiSuccess<CategoriesData>>(
+        "/products/categories"
+      );
+      const categories = categoriesRes.data.data.categories;
+      const productCount = categories.reduce((sum, cat) => sum + cat.count, 0);
+      setState({
+        status: "connected",
+        categoryCount: categories.length,
+        productCount,
+      });
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Unable to reach backend API";
-      setHealth({ status: "error", message });
+      setState({ status: "error", message });
     }
   };
 
   useEffect(() => {
-    void checkHealth();
+    void loadCatalogue();
   }, []);
 
   return (
@@ -39,7 +51,7 @@ export function App() {
         <div className="flex items-center justify-between border-b border-[#E8E8E8] pb-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9F1239]">
-              Phase 01 · Project Initialization
+              Phase 02 · Product Dataset &amp; Catalogue APIs
             </p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#080808]">
               TechAvenue<span className="text-[#9F1239]">.</span>
@@ -51,47 +63,57 @@ export function App() {
         </div>
 
         <p className="mt-5 text-sm leading-relaxed text-[#666666]">
-          Full-stack TypeScript monorepo powered by React, Vite, Tailwind CSS,
-          and Express without a database.
+          Electronics catalogue API and 240-product dataset served from Express
+          in-memory JSON store.
         </p>
 
-        <div className="mt-6 rounded-lg border border-[#E8E8E8] bg-[#FAFAFA] p-4">
+        <div className="mt-6 space-y-3 rounded-lg border border-[#E8E8E8] bg-[#FAFAFA] p-4">
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm font-medium text-[#080808]">
-              Backend API Health (<code>/api/health</code>)
+              Catalogue API (<code>/api/products/categories</code>)
             </span>
 
-            {health.status === "loading" && (
+            {state.status === "loading" && (
               <span className="inline-flex items-center gap-2 text-sm text-[#666666]">
                 <FontAwesomeIcon icon={faSpinner} spin />
-                Checking...
+                Loading...
               </span>
             )}
 
-            {health.status === "connected" && (
+            {state.status === "connected" && (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-[#15803D]">
                 <FontAwesomeIcon icon={faCheckCircle} />
-                Status: {health.data.status}
+                Connected
               </span>
             )}
 
-            {health.status === "error" && (
+            {state.status === "error" && (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B91C1C]">
                 <FontAwesomeIcon icon={faExclamationTriangle} />
-                {health.message}
+                {state.message}
               </span>
             )}
           </div>
+
+          {state.status === "connected" && (
+            <div className="flex items-center justify-between border-t border-[#E8E8E8] pt-3 text-sm">
+              <span className="text-[#666666]">Catalogue loaded via API</span>
+              <span className="font-medium text-[#080808]">
+                {state.productCount} products across {state.categoryCount}{" "}
+                categories
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="mt-6 flex items-center justify-end">
           <button
             type="button"
-            onClick={() => void checkHealth()}
+            onClick={() => void loadCatalogue()}
             className="inline-flex items-center gap-2 rounded-lg bg-[#9F1239] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#881337] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9F1239] focus-visible:ring-offset-2"
           >
             <FontAwesomeIcon icon={faRotateRight} />
-            Recheck Connection
+            Reload Catalogue
           </button>
         </div>
       </section>
