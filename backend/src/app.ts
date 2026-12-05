@@ -4,7 +4,12 @@ import { fileURLToPath } from "node:url";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
-import { loadProductsIntoMemory } from "./store/memoryStore.js";
+import {
+  loadOrdersFromFile,
+  loadProductsIntoMemory,
+  loadUsersFromFile,
+} from "./store/memoryStore.js";
+import { authRouter } from "./routes/authRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -15,11 +20,18 @@ const __dirname = path.dirname(__filename);
 export function createApp(): Express {
   const app = express();
 
+  if (env.isProduction) {
+    app.set("trust proxy", 1);
+  }
+
   loadProductsIntoMemory();
+  loadUsersFromFile();
+  loadOrdersFromFile();
 
   app.use(express.json());
   app.use(cookieParser());
 
+  app.use("/api/auth", authRouter);
   app.use("/api/products", productRouter);
 
   // Reject unknown API routes before static asset/SPA fallback handling

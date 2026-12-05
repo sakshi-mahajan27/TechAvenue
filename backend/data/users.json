@@ -1,0 +1,20 @@
+[
+  {
+    "id": "058cc854-b568-45bc-8aea-373cdb952622",
+    "firstName": "Test",
+    "lastName": "Test",
+    "email": "test@gmail.com",
+    "phone": "9876549876",
+    "passwordHash": "$2b$10$bAoH/Tzyl5oSf7wsQbhMiOWC0DThRCFT4AxJCweAtXLDEN4PhwtiW",
+    "createdAt": "2026-12-05T14:20:27.041Z"
+  },
+  {
+    "id": "ba3b1e1d-06fb-42a0-8b83-6f37384a289b",
+    "firstName": "Ram",
+    "lastName": "Bedi",
+    "email": "ram.bedi@gmail.com",
+    "phone": "9876549876",
+    "passwordHash": "$2b$10$tJdv/pxVydtsRrudSYkBX.V/uFfVjMLy.tkHkuwRc15GL28i356QW",
+    "createdAt": "2026-12-05T14:26:48.748Z"
+  }
+]

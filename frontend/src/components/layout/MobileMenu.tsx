@@ -1,16 +1,19 @@
 import { useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBagShopping,
   faChevronRight,
   faHouse,
+  faRightFromBracket,
   faStore,
   faUser,
   faUserPlus,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { PRODUCT_CATEGORIES } from "@techavenue/shared";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { logoutUser, selectAuthUser } from "../../store/slices/authSlice";
 
 export interface MobileMenuProps {
   isOpen: boolean;
@@ -18,6 +21,10 @@ export interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectAuthUser);
+
   useEffect(() => {
     if (!isOpen) {
       return;
@@ -36,6 +43,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   if (!isOpen) {
     return null;
   }
+
+  const handleLogout = async () => {
+    await dispatch(logoutUser());
+    onClose();
+    navigate("/login", { replace: true });
+  };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
@@ -135,23 +148,46 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </ul>
           </div>
 
-          <div className="border-t border-border pt-4 space-y-2">
-            <Link
-              to="/login"
-              onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60"
-            >
-              <FontAwesomeIcon icon={faUser} aria-hidden="true" />
-              Sign In
-            </Link>
-            <Link
-              to="/register"
-              onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover"
-            >
-              <FontAwesomeIcon icon={faUserPlus} aria-hidden="true" />
-              Create Account
-            </Link>
+          <div className="space-y-2 border-t border-border pt-4">
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  onClick={onClose}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60"
+                >
+                  <FontAwesomeIcon icon={faUser} aria-hidden="true" />
+                  <span>{user.firstName}&apos;s Profile</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-charcoal px-4 py-2.5 text-sm font-medium text-porcelain transition-colors hover:bg-noir"
+                >
+                  <FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" />
+                  <span>Sign Out</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  onClick={onClose}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60"
+                >
+                  <FontAwesomeIcon icon={faUser} aria-hidden="true" />
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={onClose}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover"
+                >
+                  <FontAwesomeIcon icon={faUserPlus} aria-hidden="true" />
+                  Create Account
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </nav>

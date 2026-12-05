@@ -1,5 +1,13 @@
 import axios from "axios";
 
+type UnauthorizedHandler = () => void;
+
+let onUnauthorized: UnauthorizedHandler | null = null;
+
+export function setUnauthorizedHandler(handler: UnauthorizedHandler): void {
+  onUnauthorized = handler;
+}
+
 export const api = axios.create({
   baseURL: "/api",
   withCredentials: true,
@@ -7,3 +15,20 @@ export const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error: unknown) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      const requestUrl = error.config?.url ?? "";
+      const isPublicAuthAttempt =
+        requestUrl.includes("/auth/login") ||
+        requestUrl.includes("/auth/register");
+
+      if (!isPublicAuthAttempt && onUnauthorized) {
+        onUnauthorized();
+      }
+    }
+    return Promise.reject(error);
+  }
+);

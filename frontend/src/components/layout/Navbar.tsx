@@ -1,15 +1,18 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBagShopping,
   faBars,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
+import { useAppSelector } from "../../store/hooks";
+import { selectAuthUser } from "../../store/slices/authSlice";
 import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const user = useAppSelector(selectAuthUser);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
@@ -38,7 +41,7 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <Link
             to="/cart"
             className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
@@ -47,20 +50,42 @@ export function Navbar() {
             <span>Cart</span>
           </Link>
 
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          >
-            <FontAwesomeIcon icon={faUser} className="text-xs" aria-hidden="true" />
-            <span>Sign In</span>
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/profile"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <FontAwesomeIcon
+                  icon={faUser}
+                  className="text-xs text-accent"
+                  aria-hidden="true"
+                />
+                <span>{user.firstName}</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <FontAwesomeIcon
+                  icon={faUser}
+                  className="text-xs"
+                  aria-hidden="true"
+                />
+                <span>Sign In</span>
+              </Link>
 
-          <Link
-            to="/register"
-            className="inline-flex items-center rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-          >
-            Register
-          </Link>
+              <Link
+                to="/register"
+                className="inline-flex items-center rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         <button
