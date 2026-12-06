@@ -1,79 +1,84 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TechAvenue — Engineered for Excellence</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      try {
-        if (window.localStorage.getItem("store:theme:v1") === "dark") {
-          document.documentElement.classList.add("dark");
-        }
-      } catch {}
-    </script>
-    <style>
-      #initial-loader {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #fafafa;
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechAvenue</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <script>
+    try {
+      if (window.localStorage.getItem("store:theme:v1") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch { }
+  </script>
+  <style>
+    #initial-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fafafa;
+      opacity: 1;
+      transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html.dark #initial-loader {
+      background-color: #080808;
+    }
+
+    #initial-loader.is-fading-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .initial-loader-logo {
+      width: clamp(84px, 18vw, 124px);
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      animation: initial-logo-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes initial-logo-pulse {
+
+      0%,
+      100% {
         opacity: 1;
-        transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
       }
-      html.dark #initial-loader {
-        background-color: #080808;
+
+      50% {
+        opacity: 0.28;
       }
-      #initial-loader.is-fading-out {
-        opacity: 0;
-        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #initial-loader {
+        transition-duration: 0.01ms !important;
       }
+
       .initial-loader-logo {
-        width: clamp(84px, 18vw, 124px);
-        height: auto;
-        object-fit: contain;
-        user-select: none;
-        animation: initial-logo-pulse 2s ease-in-out infinite;
+        animation: none !important;
+        opacity: 1;
       }
-      @keyframes initial-logo-pulse {
-        0%, 100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.28;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #initial-loader {
-          transition-duration: 0.01ms !important;
-        }
-        .initial-loader-logo {
-          animation: none !important;
-          opacity: 1;
-        }
-      }
-    </style>
-  </head>
-  <body class="bg-background text-primary antialiased">
-    <div id="initial-loader" role="status" aria-label="Loading TechAvenue">
-      <img
-        src="/images/logo.png"
-        alt="TechAvenue"
-        width="1638"
-        height="907"
-        class="initial-loader-logo"
-      />
-    </div>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    }
+  </style>
+</head>
+
+<body class="bg-background text-primary antialiased">
+  <div id="initial-loader" role="status" aria-label="Loading TechAvenue">
+    <img src="/images/logo.png" alt="TechAvenue" width="1638" height="907" class="initial-loader-logo" />
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>
