@@ -7,3 +7,4 @@ export * from "./types/location.js";
 export * from "./schemas/authSchema.js";
 export * from "./schemas/orderSchema.js";
 export * from "./utils/orderPricing.js";
+export * from "./utils/calculateDiscountPercentage.js";

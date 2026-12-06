@@ -6,32 +6,13 @@ export function NotFoundPage() {
   return (
     <div className="mx-auto flex max-w-[1440px] items-center justify-center px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
       <section className="w-full max-w-lg rounded-xl border border-border bg-surface px-6 py-12 text-center sm:px-10">
-        <svg
-          viewBox="0 0 160 110"
-          fill="none"
-          aria-hidden="true"
-          className="mx-auto h-28 w-40 text-secondary"
-        >
-          <rect
-            x="16"
-            y="14"
-            width="128"
-            height="82"
-            rx="12"
-            className="fill-background stroke-border"
-            strokeWidth="2"
-          />
-          <circle cx="34" cy="28" r="3" className="fill-brand" />
-          <circle cx="46" cy="28" r="3" className="fill-border" />
-          <circle cx="58" cy="28" r="3" className="fill-border" />
-          <path
-            d="M48 68V52l12 10V52m20 0a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm24 16V52l12 10V52"
-            className="stroke-primary"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img
+          src="/images/pageNotFound.png"
+          alt="404 page not found"
+          width={1761}
+          height={1419}
+          className="mx-auto h-auto w-44 select-none object-contain sm:w-52"
+        />
 
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
           Error 404

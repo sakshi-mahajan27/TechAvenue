@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
 import type { Order } from "@techavenue/shared";
+import { ProductLink } from "../product/ProductLink";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDate } from "../../utils/formatDate";
 import { handleProductImageError } from "../../utils/productImage";
@@ -127,12 +127,12 @@ export function OrderHistory({
                         className="h-12 w-12 shrink-0 rounded-lg border border-border bg-surface object-contain p-1"
                       />
                       <div className="min-w-0">
-                        <Link
-                          to={`/products/${encodeURIComponent(item.productId)}`}
+                        <ProductLink
+                          productId={item.productId}
                           className="block truncate text-sm font-medium text-primary hover:text-brand"
                         >
                           {item.name}
-                        </Link>
+                        </ProductLink>
                         <p className="text-xs text-secondary">
                           Qty: {item.quantity} &times;{" "}
                           {formatCurrency(item.unitPrice)}

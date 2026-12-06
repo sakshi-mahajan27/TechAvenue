@@ -34,9 +34,17 @@ export function Footer() {
           <div className="space-y-4">
             <Link
               to="/"
-              className="inline-block font-heading text-2xl font-bold tracking-tight text-porcelain"
+              className="inline-flex items-center gap-2.5 rounded font-heading text-2xl font-bold tracking-tight text-porcelain focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              TechAvenue<span className="text-brand">.</span>
+              <img
+                src="/images/logo.png"
+                alt=""
+                width={1638}
+                height={907}
+                aria-hidden="true"
+                className="h-7 w-auto shrink-0 object-contain"
+              />
+              <span>TechAvenue</span>
             </Link>
 
             <p className="max-w-xs text-sm leading-relaxed text-porcelain/70">

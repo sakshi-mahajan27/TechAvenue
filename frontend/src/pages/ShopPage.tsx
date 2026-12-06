@@ -6,7 +6,10 @@ import {
   faSliders,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import type { ProductSortOption } from "@techavenue/shared";
+import {
+  PRODUCT_SORT_OPTIONS,
+  type ProductSortOption,
+} from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import {
   loadBrands,
@@ -21,7 +24,13 @@ import {
 } from "../store/slices/productSlice";
 import { ProductFilters } from "../components/product/ProductFilters";
 import { ProductGrid } from "../components/product/ProductGrid";
+import {
+  DEFAULT_PRODUCT_SORT,
+  PRODUCT_SORT_LABELS,
+  ProductSort,
+} from "../components/product/ProductSort";
 import { Pagination } from "../components/product/Pagination";
+import { useRestoreScroll } from "../hooks/useRestoreScroll";
 import { formatCurrency } from "../utils/formatCurrency";
 
 const PAGE_SIZE = 12;
@@ -43,11 +52,14 @@ function parsePositiveIntParam(value: string | null): number | undefined {
   return Number.isInteger(num) && num >= 1 ? num : undefined;
 }
 
-function parseSortParam(value: string | null): ProductSortOption | "" {
-  if (value === "price-asc" || value === "price-desc") {
-    return value;
+function parseSortParam(value: string | null): ProductSortOption {
+  if (
+    value &&
+    (PRODUCT_SORT_OPTIONS as readonly string[]).includes(value)
+  ) {
+    return value as ProductSortOption;
   }
-  return "";
+  return DEFAULT_PRODUCT_SORT;
 }
 
 export function ShopPage() {
@@ -62,6 +74,8 @@ export function ShopPage() {
   const brands = useAppSelector(selectProductBrands);
   const isLoading = useAppSelector(selectProductsLoading);
   const error = useAppSelector(selectProductsError);
+
+  useRestoreScroll(!isLoading);
 
   const selectedCategory = searchParams.get("category") ?? "";
   const selectedBrand = searchParams.get("brand") ?? "";
@@ -135,7 +149,7 @@ export function ShopPage() {
         minPrice,
         maxPrice,
         search: urlSearch.trim() || undefined,
-        sort: selectedSort || undefined,
+        sort: selectedSort,
         page: currentPage,
         limit: PAGE_SIZE,
       })
@@ -200,9 +214,9 @@ export function ShopPage() {
     );
   };
 
-  const handleSortChange = (nextSort: string) => {
+  const handleSortChange = (nextSort: ProductSortOption) => {
     updateParams(
-      { sort: parseSortParam(nextSort) || undefined },
+      { sort: nextSort === DEFAULT_PRODUCT_SORT ? undefined : nextSort },
       { resetPage: true }
     );
   };
@@ -222,12 +236,13 @@ export function ShopPage() {
     setSearchParams({});
   };
 
+  const hasCustomSort = selectedSort !== DEFAULT_PRODUCT_SORT;
   const activeFilterCount =
     Number(Boolean(selectedCategory)) +
     Number(Boolean(selectedBrand)) +
     Number(minPrice !== undefined || maxPrice !== undefined) +
     Number(Boolean(urlSearch.trim())) +
-    Number(Boolean(selectedSort));
+    Number(hasCustomSort);
 
   const hasActiveFilters = activeFilterCount > 0;
   const totalCount = pagination?.totalProducts ?? products.length;
@@ -337,18 +352,13 @@ export function ShopPage() {
               />
             </button>
           )}
-          {selectedSort && (
+          {hasCustomSort && (
             <button
               type="button"
-              onClick={() => handleSortChange("")}
+              onClick={() => handleSortChange(DEFAULT_PRODUCT_SORT)}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-primary hover:border-primary"
             >
-              <span>
-                Sort:{" "}
-                {selectedSort === "price-asc"
-                  ? "Price: Low to High"
-                  : "Price: High to Low"}
-              </span>
+              <span>Sort: {PRODUCT_SORT_LABELS[selectedSort]}</span>
               <FontAwesomeIcon
                 icon={faXmark}
                 className="text-[11px] text-secondary"
@@ -411,24 +421,7 @@ export function ShopPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <label
-                htmlFor="product-sort"
-                className="shrink-0 text-sm font-medium text-secondary"
-              >
-                Sort by:
-              </label>
-              <select
-                id="product-sort"
-                value={selectedSort}
-                onChange={(e) => handleSortChange(e.target.value)}
-                className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:w-52"
-              >
-                <option value="">Default</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-            </div>
+            <ProductSort value={selectedSort} onChange={handleSortChange} />
           </div>
 
           <ProductGrid

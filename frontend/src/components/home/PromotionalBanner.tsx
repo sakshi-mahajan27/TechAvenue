@@ -29,7 +29,7 @@ export function PromotionalBanner() {
               Studio &amp; Audio Showcase
             </span>
             <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-              Precision acoustics and color-calibrated displays.
+              Precision acoustics and color-calibrated displays
             </h2>
             <p className="text-sm leading-relaxed text-porcelain/75 sm:text-base">
               Pair reference open-back headphones and noise-cancelling gear with

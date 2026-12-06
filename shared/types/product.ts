@@ -21,12 +21,24 @@ export interface Product {
   description: string;
   price: number;
   originalPrice?: number;
+  rating: number;
+  reviewCount: number;
   images: string[];
   specifications: Record<string, string>;
   featured: boolean;
 }
 
-export type ProductSortOption = "price-asc" | "price-desc";
+export const PRODUCT_SORT_OPTIONS = [
+  "featured",
+  "price-asc",
+  "price-desc",
+  "rating-desc",
+  "rating-asc",
+  "discount-desc",
+  "discount-asc",
+] as const;
+
+export type ProductSortOption = (typeof PRODUCT_SORT_OPTIONS)[number];
 
 export interface PaginationMeta {
   currentPage: number;

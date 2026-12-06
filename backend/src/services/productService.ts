@@ -1,5 +1,6 @@
 import {
   PRODUCT_CATEGORIES,
+  calculateDiscountPercentage,
   type Product,
   type ProductCategory,
   type ProductListData,
@@ -34,6 +35,34 @@ export function resolveProductCategory(
 ): ProductCategory | undefined {
   return CATEGORY_LOOKUP.get(input.trim().toLowerCase());
 }
+
+function compareTieBreak(a: Product, b: Product): number {
+  const reviewDiff = b.reviewCount - a.reviewCount;
+  if (reviewDiff !== 0) {
+    return reviewDiff;
+  }
+  return a.id.localeCompare(b.id);
+}
+
+const SORT_COMPARATORS: Record<
+  ProductSortOption,
+  (a: Product, b: Product) => number
+> = {
+  featured: (a, b) =>
+    Number(b.featured) - Number(a.featured) || compareTieBreak(a, b),
+  "price-asc": (a, b) => a.price - b.price || compareTieBreak(a, b),
+  "price-desc": (a, b) => b.price - a.price || compareTieBreak(a, b),
+  "rating-desc": (a, b) => b.rating - a.rating || compareTieBreak(a, b),
+  "rating-asc": (a, b) => a.rating - b.rating || compareTieBreak(a, b),
+  "discount-desc": (a, b) =>
+    calculateDiscountPercentage(b.price, b.originalPrice) -
+      calculateDiscountPercentage(a.price, a.originalPrice) ||
+    compareTieBreak(a, b),
+  "discount-asc": (a, b) =>
+    calculateDiscountPercentage(a.price, a.originalPrice) -
+      calculateDiscountPercentage(b.price, b.originalPrice) ||
+    compareTieBreak(a, b),
+};
 
 export function listProducts(filters: ProductFilterOptions): ProductListData {
   const allProducts = getLoadedProducts();
@@ -71,12 +100,8 @@ export function listProducts(filters: ProductFilterOptions): ProductListData {
     return true;
   });
 
-  const sorted =
-    filters.sort === "price-asc"
-      ? [...filtered].sort((a, b) => a.price - b.price)
-      : filters.sort === "price-desc"
-        ? [...filtered].sort((a, b) => b.price - a.price)
-        : filtered;
+  const activeSort: ProductSortOption = filters.sort ?? "featured";
+  const sorted = [...filtered].sort(SORT_COMPARATORS[activeSort]);
 
   const pageSize = filters.limit ?? DEFAULT_PRODUCTS_PAGE_SIZE;
   const totalProducts = sorted.length;

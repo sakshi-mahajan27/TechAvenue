@@ -12,6 +12,7 @@ import { CategorySection } from "../components/home/CategorySection";
 import { FeaturedProducts } from "../components/home/FeaturedProducts";
 import { PromotionalBanner } from "../components/home/PromotionalBanner";
 import { StoreBenefits } from "../components/home/StoreBenefits";
+import { useRestoreScroll } from "../hooks/useRestoreScroll";
 
 interface HomeSectionState<T> {
   data: T;
@@ -90,6 +91,8 @@ export function HomePage() {
   }, [fetchCategories, fetchFeaturedProducts]);
 
   const spotlightProduct = featuredState.data[0];
+
+  useRestoreScroll(!categoriesState.isLoading && !featuredState.isLoading);
 
   return (
     <>

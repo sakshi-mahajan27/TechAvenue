@@ -63,7 +63,7 @@ export function CategorySection({
             Categories
           </p>
           <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-            Discover the essentials.
+            Discover the essentials
           </h2>
         </div>
         <Link

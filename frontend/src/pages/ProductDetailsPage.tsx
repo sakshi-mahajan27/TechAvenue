@@ -1,11 +1,12 @@
 import { useCallback, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faBagShopping,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
+import { calculateDiscountPercentage } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import {
   addToCart,
@@ -24,15 +25,31 @@ import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
 import { Button } from "../components/common/Button";
 import { QuantityControl } from "../components/common/QuantityControl";
+import { StarRating } from "../components/common/StarRating";
+import { DiscountBadge } from "../components/product/DiscountBadge";
 import { ProductSpecifications } from "../components/product/ProductSpecifications";
 import { formatCurrency } from "../utils/formatCurrency";
 import {
   getPrimaryProductImage,
   handleProductImageError,
 } from "../utils/productImage";
+import { parseProductReturnState } from "../utils/productNavigation";
 
 export function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { from, scrollY } = parseProductReturnState(location.state);
+
+  const handleBack = () => {
+    if (from) {
+      navigate(from, {
+        state: scrollY !== null ? { restoreScrollY: scrollY } : undefined,
+      });
+      return;
+    }
+    navigate("/shop");
+  };
 
   const dispatch = useAppDispatch();
   const product = useAppSelector(selectSelectedProduct);
@@ -77,26 +94,42 @@ export function ProductDetailsPage() {
           onRetry={id ? () => void fetchDetails() : undefined}
         />
         <div className="mt-6 text-center">
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+          <button
+            type="button"
+            onClick={handleBack}
+            className="inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-md px-2 py-1"
           >
             <FontAwesomeIcon icon={faArrowLeft} className="text-xs" aria-hidden="true" />
-            <span>Back to Shop</span>
-          </Link>
+            <span>{from ? "Back" : "Back to Shop"}</span>
+          </button>
         </div>
       </div>
     );
   }
 
-  const hasDiscount =
-    product.originalPrice !== undefined && product.originalPrice > product.price;
-  const discountPercent = hasDiscount && product.originalPrice
-    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-    : 0;
+  const discountPercent = calculateDiscountPercentage(
+    product.price,
+    product.originalPrice
+  );
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
+      {/* Back Button */}
+      <div className="mb-4">
+        <button
+          type="button"
+          onClick={handleBack}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-primary transition-colors duration-200 hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          <FontAwesomeIcon
+            icon={faArrowLeft}
+            className="text-xs"
+            aria-hidden="true"
+          />
+          <span>Back</span>
+        </button>
+      </div>
+
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -138,20 +171,26 @@ export function ProductDetailsPage() {
             {product.name}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-baseline gap-3 border-b border-border pb-6">
+          <StarRating
+            rating={product.rating}
+            reviewCount={product.reviewCount}
+            size="md"
+            className="mt-3"
+          />
+
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-b border-border pb-6">
             <span className="font-heading text-3xl font-bold text-primary">
               {formatCurrency(product.price)}
             </span>
-            {hasDiscount && product.originalPrice && (
+            {discountPercent > 0 && product.originalPrice && (
               <>
                 <span className="text-base text-secondary line-through">
                   {formatCurrency(product.originalPrice)}
                 </span>
-                {discountPercent > 0 && (
-                  <span className="rounded-md bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
-                    {discountPercent}% OFF
-                  </span>
-                )}
+                <DiscountBadge
+                  price={product.price}
+                  originalPrice={product.originalPrice}
+                />
               </>
             )}
           </div>

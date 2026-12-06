@@ -23,6 +23,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { parseRestoreScrollY } from "./utils/productNavigation";
 
 function ViewTransitionRouter({ children }: { children: ReactNode }) {
   const historyRef = useRef<ReturnType<
@@ -52,6 +53,9 @@ function ViewTransitionRouter({ children }: { children: ReactNode }) {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      const restoreScrollY = parseRestoreScrollY(nextState.location.state);
+      const targetScrollY = restoreScrollY ?? 0;
+
       if (
         isRouteChange &&
         !prefersReducedMotion &&
@@ -62,7 +66,11 @@ function ViewTransitionRouter({ children }: { children: ReactNode }) {
             new Promise<void>((resolve) => {
               queueMicrotask(() => {
                 flushSync(() => {
-                  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                  window.scrollTo({
+                    top: targetScrollY,
+                    left: 0,
+                    behavior: "auto",
+                  });
                   setState(nextState);
                 });
                 resolve();

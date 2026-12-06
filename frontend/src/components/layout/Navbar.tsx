@@ -37,9 +37,17 @@ export function Navbar() {
         <div className="flex items-center gap-10">
           <Link
             to="/"
-            className="font-heading text-2xl font-bold tracking-tight text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
+            className="inline-flex items-center gap-2.5 rounded font-heading text-2xl font-bold tracking-tight text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            TechAvenue<span className="text-brand">.</span>
+            <img
+              src="/images/logo.png"
+              alt=""
+              width={1638}
+              height={907}
+              aria-hidden="true"
+              className="h-7 w-auto shrink-0 object-contain"
+            />
+            <span>TechAvenue</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">

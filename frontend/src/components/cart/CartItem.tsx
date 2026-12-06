@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
 import { QuantityControl } from "../common/QuantityControl";
+import { ProductLink } from "../product/ProductLink";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
   getPrimaryProductImage,
@@ -24,14 +24,13 @@ export function CartItem({
   onDecrement,
   onRemove,
 }: CartItemProps) {
-  const productHref = `/products/${encodeURIComponent(product.id)}`;
   const lineTotal = product.price * quantity;
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div className="flex items-start gap-4 sm:items-center">
-        <Link
-          to={productHref}
+        <ProductLink
+          productId={product.id}
           className="h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-border bg-background p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-24 sm:w-24"
         >
           <img
@@ -40,7 +39,7 @@ export function CartItem({
             onError={handleProductImageError}
             className="h-full w-full object-contain"
           />
-        </Link>
+        </ProductLink>
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
@@ -53,12 +52,12 @@ export function CartItem({
             <span className="text-secondary">{product.category}</span>
           </div>
 
-          <Link
-            to={productHref}
+          <ProductLink
+            productId={product.id}
             className="mt-1 block font-heading text-base font-semibold text-primary hover:text-brand focus:outline-none focus-visible:underline"
           >
             {product.name}
-          </Link>
+          </ProductLink>
 
           <p className="mt-1 text-sm text-secondary">
             Unit Price: {formatCurrency(product.price)}

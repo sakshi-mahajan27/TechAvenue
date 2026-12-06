@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
@@ -11,6 +10,9 @@ import {
 } from "../../store/slices/cartSlice";
 import { Button } from "../common/Button";
 import { QuantityControl } from "../common/QuantityControl";
+import { StarRating } from "../common/StarRating";
+import { DiscountBadge } from "./DiscountBadge";
+import { ProductLink } from "./ProductLink";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
   getPrimaryProductImage,
@@ -27,15 +29,18 @@ export function ProductCard({ product }: ProductCardProps) {
     selectCartItemQuantity(state, product.id)
   );
 
-  const productHref = `/products/${encodeURIComponent(product.id)}`;
-
   return (
     <article className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-3.5 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-md motion-reduce:transform-none sm:p-4">
-      <Link
-        to={productHref}
+      <ProductLink
+        productId={product.id}
         className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        <div className="aspect-square w-full overflow-hidden rounded-lg border border-border bg-background p-3">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-border bg-background p-3">
+          <DiscountBadge
+            price={product.price}
+            originalPrice={product.originalPrice}
+            className="pointer-events-none absolute left-2.5 top-2.5 z-10"
+          />
           <img
             src={getPrimaryProductImage(product.images)}
             alt={product.name}
@@ -63,9 +68,15 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.description}
           </p>
         </div>
-      </Link>
+      </ProductLink>
 
-      <div className="mt-4 flex flex-col gap-3 border-t border-border pt-3">
+      <div className="mt-4 flex flex-col gap-2.5 border-t border-border pt-3">
+        <StarRating
+          rating={product.rating}
+          reviewCount={product.reviewCount}
+          size="sm"
+        />
+
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-heading text-base font-bold text-primary sm:text-lg">
             {formatCurrency(product.price)}

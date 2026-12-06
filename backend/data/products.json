@@ -7,6 +7,8 @@
     "description": "Grade 5 titanium smartphone powered by the 3nm A17 Pro chip with a 6.1-inch Super Retina XDR ProMotion display, Action Button, USB-C 10Gbps transfer, and a 48MP Pro camera system.",
     "price": 119900,
     "originalPrice": 134900,
+    "rating": 4.4,
+    "reviewCount": 1843,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_iPhone_15_Pro.jpg/960px-Apple_iPhone_15_Pro.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/IPhone_15_pro_model.jpg/960px-IPhone_15_pro_model.jpg"
@@ -29,6 +31,8 @@
     "description": "Apple's 6.7-inch titanium flagship featuring the A17 Pro processor, 5x optical tetraprism telephoto zoom, ProRes log video recording, and extended all-day battery life.",
     "price": 144900,
     "originalPrice": 159900,
+    "rating": 4.5,
+    "reviewCount": 1330,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/IPhone_Pro_%28Max%29.jpg/960px-IPhone_Pro_%28Max%29.jpg"
     ],
@@ -50,6 +54,8 @@
     "description": "Color-infused glass and aluminum smartphone featuring Dynamic Island, the A16 Bionic chip, a 48MP main camera with 2x optical-quality telephoto crop, and USB-C charging.",
     "price": 69900,
     "originalPrice": 79900,
+    "rating": 4.8,
+    "reviewCount": 787,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Back_of_iPhone_15.jpg/960px-Back_of_iPhone_15.jpg"
     ],
@@ -71,6 +77,8 @@
     "description": "Large-screen 6.7-inch iPhone combining Dynamic Island, A16 Bionic efficiency, a 48MP main sensor, and up to 26 hours of video playback.",
     "price": 79900,
     "originalPrice": 89900,
+    "rating": 4.2,
+    "reviewCount": 1720,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/IPhone_%28Plus%29.jpg/960px-IPhone_%28Plus%29.jpg"
     ],
@@ -92,6 +100,8 @@
     "description": "Surgical-grade stainless steel flagship introducing the Dynamic Island, Always-On 120Hz OLED display, A16 Bionic chip, and 48MP ProRAW photography.",
     "price": 109900,
     "originalPrice": 129900,
+    "rating": 3.7,
+    "reviewCount": 1745,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/IPhone_14_Pro_Deep_Purple.jpg/960px-IPhone_14_Pro_Deep_Purple.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Back_of_the_iPhone_14_Pro.jpg/960px-Back_of_the_iPhone_14_Pro.jpg"
@@ -114,6 +124,8 @@
     "description": "Reliable 6.1-inch OLED smartphone powered by the A15 Bionic 5-core GPU chip, featuring Photonic Engine low-light imaging, Action mode video stabilization, and Crash Detection.",
     "price": 58900,
     "originalPrice": 69900,
+    "rating": 3.7,
+    "reviewCount": 346,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/IPhone_14_Product_Red.jpg/960px-IPhone_14_Product_Red.jpg"
     ],
@@ -135,6 +147,8 @@
     "description": "Stainless steel smartphone with 120Hz ProMotion OLED, A15 Bionic silicon, macro photography capability, and Cinematic mode depth-of-field recording.",
     "price": 89900,
     "originalPrice": 119900,
+    "rating": 3.2,
+    "reviewCount": 813,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Apple_iPhone_13_Pro_and_13_Pro_Max.jpg/960px-Apple_iPhone_13_Pro_and_13_Pro_Max.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Back_of_the_iPhone_13_Pro.jpg/960px-Back_of_the_iPhone_13_Pro.jpg"
@@ -156,6 +170,8 @@
     "description": "Flat-edge stainless steel 5G smartphone featuring the A14 Bionic chip, LiDAR scanner for low-light autofocus and AR depth mapping, and MagSafe magnetic charging.",
     "price": 69900,
     "originalPrice": 119900,
+    "rating": 3.8,
+    "reviewCount": 672,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/IPhone_12_Pro_-_3.jpg/960px-IPhone_12_Pro_-_3.jpg"
     ],
@@ -176,6 +192,8 @@
     "description": "Lightweight aerospace-grade aluminum 5G iPhone with Ceramic Shield front cover, edge-to-edge OLED screen, and Night mode on both wide and ultra-wide cameras.",
     "price": 44900,
     "originalPrice": 59900,
+    "rating": 4,
+    "reviewCount": 1613,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/IPhone_12_-_3.jpg/960px-IPhone_12_-_3.jpg"
     ],
@@ -196,6 +214,8 @@
     "description": "Durable aluminum and glass smartphone powered by the A13 Bionic chip with dual 12MP ultra-wide and wide cameras, 4K 60fps video, and Liquid Retina HD LCD.",
     "price": 38900,
     "originalPrice": 49900,
+    "rating": 4.8,
+    "reviewCount": 759,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/IPhone_11_RED.jpg/960px-IPhone_11_RED.jpg"
     ],
@@ -216,6 +236,8 @@
     "description": "Compact 4.7-inch iPhone combining Touch ID home button ergonomics with the flagship A15 Bionic chip and 5G cellular connectivity.",
     "price": 43900,
     "originalPrice": 49900,
+    "rating": 4.6,
+    "reviewCount": 458,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/IPhone_SE_Product_RED_Front.jpg/960px-IPhone_SE_Product_RED_Front.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Back_of_the_iPhone_SE_%283rd_generation%29.jpg/960px-Back_of_the_iPhone_SE_%283rd_generation%29.jpg"
@@ -237,6 +259,8 @@
     "description": "6.1-inch Liquid Retina smartphone featuring Face ID, A12 Bionic processor, Smart HDR portrait imaging, and anodized aluminum frame.",
     "price": 31900,
     "originalPrice": 47900,
+    "rating": 4,
+    "reviewCount": 1473,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/IPhone_XR.jpg/960px-IPhone_XR.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Back_view_of_iPhone_XR_white.jpg/960px-Back_view_of_iPhone_XR_white.jpg"
@@ -258,6 +282,8 @@
     "description": "Titanium Android flagship equipped with Snapdragon 8 Gen 3 for Galaxy, integrated S Pen, Corning Gorilla Armor anti-reflective glass, and a 200MP quad-telephoto camera.",
     "price": 121999,
     "originalPrice": 129999,
+    "rating": 4.7,
+    "reviewCount": 793,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/SAMSUNG_Galaxy_S24_Ultra.jpg/960px-SAMSUNG_Galaxy_S24_Ultra.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/SAMSUNG_Galaxy_S24_Ultra_%286%29.jpg/960px-SAMSUNG_Galaxy_S24_Ultra_%286%29.jpg"
@@ -280,6 +306,8 @@
     "description": "Compact 6.2-inch Armor Aluminum flagship featuring a 2600-nit LTPO AMOLED display, Galaxy AI live translation tools, and seven generations of OS upgrades.",
     "price": 74999,
     "originalPrice": 79999,
+    "rating": 4.1,
+    "reviewCount": 561,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Samsung_Galaxy_S24_%28webtekno%29_008.png/960px-Samsung_Galaxy_S24_%28webtekno%29_008.png"
     ],
@@ -301,6 +329,8 @@
     "description": "High-capacity S Pen flagship featuring a 200MP Adaptive Pixel sensor, 10x optical periscope zoom, and custom Snapdragon 8 Gen 2 for Galaxy silicon.",
     "price": 99999,
     "originalPrice": 134999,
+    "rating": 4.6,
+    "reviewCount": 736,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png"
@@ -322,6 +352,8 @@
     "description": "Pocket-sized Snapdragon 8 Gen 2 flagship with Gorilla Glass Victus 2 protection, 120Hz AMOLED panel, and Nightography triple cameras.",
     "price": 49999,
     "originalPrice": 74999,
+    "rating": 3.4,
+    "reviewCount": 1061,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Galaxy_S23.png/960px-Galaxy_S23.png"
     ],
@@ -342,6 +374,8 @@
     "description": "Sleek contour-less S-series flagship integrating the Note-series S Pen slot, 108MP main sensor, and 100x Space Zoom capability.",
     "price": 84999,
     "originalPrice": 109999,
+    "rating": 4.2,
+    "reviewCount": 98,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Back_of_the_Samsung_Galaxy_S22_Ultra.jpg/960px-Back_of_the_Samsung_Galaxy_S22_Ultra.jpg"
     ],
@@ -362,6 +396,8 @@
     "description": "Compact 6.1-inch glass and Armor Aluminum smartphone with 120Hz adaptive AMOLED display and 50MP Dual Pixel autofocus camera.",
     "price": 44999,
     "originalPrice": 72999,
+    "rating": 3,
+    "reviewCount": 1807,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Back_of_the_Samsung_Galaxy_S22.jpg/960px-Back_of_the_Samsung_Galaxy_S22.jpg"
     ],
@@ -382,6 +418,8 @@
     "description": "Contour-cut metal camera housing flagship with dual telephoto zoom lenses, 108MP sensor, and WQHD+ 120Hz Dynamic AMOLED display.",
     "price": 64999,
     "originalPrice": 105999,
+    "rating": 4.2,
+    "reviewCount": 1774,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/SAMSUNG_Galaxy_S21_Ultra%281%29.jpg/960px-SAMSUNG_Galaxy_S21_Ultra%281%29.jpg"
     ],
@@ -402,6 +440,8 @@
     "description": "Zero-gap Flex Hinge book-style foldable unfolding into a 7.6-inch Dynamic AMOLED 2X workspace powered by Snapdragon 8 Gen 2 for Galaxy.",
     "price": 134999,
     "originalPrice": 154999,
+    "rating": 4.4,
+    "reviewCount": 1326,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Samsung_Galaxy_Fold_5.jpg/960px-Samsung_Galaxy_Fold_5.jpg"
     ],
@@ -422,6 +462,8 @@
     "description": "Multitasking foldable smartphone featuring PC-style taskbar navigation, Armor Aluminum frame, and under-display inner selfie camera.",
     "price": 114999,
     "originalPrice": 154999,
+    "rating": 4.6,
+    "reviewCount": 703,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Front_of_the_Samsung_Galaxy_Z_Fold_4.jpg/960px-Front_of_the_Samsung_Galaxy_Z_Fold_4.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Samsung_Galaxy_Z_Fold_4.jpg/960px-Samsung_Galaxy_Z_Fold_4.jpg"
@@ -443,6 +485,8 @@
     "description": "Compact clamshell foldable featuring FlexCam hands-free angle capture, 1.9-inch Super AMOLED cover screen, and IPX8 water resistance.",
     "price": 64999,
     "originalPrice": 89999,
+    "rating": 4.4,
+    "reviewCount": 1038,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Front_of_the_Samsung_Galaxy_Z_Flip_4.jpg/960px-Front_of_the_Samsung_Galaxy_Z_Flip_4.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Samsung_Galaxy_Z_Flip_4.jpg/960px-Samsung_Galaxy_Z_Flip_4.jpg"
@@ -464,6 +508,8 @@
     "description": "Glass-backed 5G mid-range smartphone with 120Hz Super AMOLED display, 50MP OIS primary camera, and microSD storage expansion.",
     "price": 33999,
     "originalPrice": 38999,
+    "rating": 4.4,
+    "reviewCount": 1063,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Back_of_the_Samsung_Galaxy_A54_5G.jpg/960px-Back_of_the_Samsung_Galaxy_A54_5G.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Samsung_Galaxy_A54_5G_2023.jpg/960px-Samsung_Galaxy_A54_5G_2023.jpg"
@@ -486,6 +532,8 @@
     "description": "Compact 6.2-inch Actua OLED smartphone powered by Google Tensor G3 with Best Take, Audio Magic Eraser, and seven years of OS and security updates.",
     "price": 58999,
     "originalPrice": 75999,
+    "rating": 4.9,
+    "reviewCount": 351,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Google_Pixel_8_Rose_front.jpg/960px-Google_Pixel_8_Rose_front.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Google_Pixel_8_Rose_rear.jpg/960px-Google_Pixel_8_Rose_rear.jpg"
@@ -508,6 +556,8 @@
     "description": "Recycled aluminum camera-bar smartphone featuring Tensor G2 silicon, Super Res Zoom up to 8x, and Cinematic Blur video.",
     "price": 41999,
     "originalPrice": 59999,
+    "rating": 4.6,
+    "reviewCount": 59,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Google_Pixel_7_20230416_HOF00365_RAW-Export.png/960px-Google_Pixel_7_20230416_HOF00365_RAW-Export.png"
     ],
@@ -528,6 +578,8 @@
     "description": "Distinctive two-tone Pixel debuting Google's custom Tensor chip, Magic Eraser photo cleanup, and a large 50MP 1/1.31-inch main sensor.",
     "price": 34999,
     "originalPrice": 49999,
+    "rating": 3,
+    "reviewCount": 1218,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Google_Pixel_6_Sorta_Seafoam_front.jpg/960px-Google_Pixel_6_Sorta_Seafoam_front.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Google_Pixel_6_Sorta_Seafoam_rear.jpg/960px-Google_Pixel_6_Sorta_Seafoam_rear.jpg"
@@ -549,6 +601,8 @@
     "description": "Notch-free 90Hz Fluid AMOLED flagship featuring a motorized pop-up selfie camera, UFS 3.0 storage, and 30W Warp Charge.",
     "price": 39999,
     "originalPrice": 52999,
+    "rating": 4.4,
+    "reviewCount": 1593,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/OnePlus_7_Pro.jpg/960px-OnePlus_7_Pro.jpg"
     ],
@@ -569,6 +623,8 @@
     "description": "Value-focused 120Hz Super AMOLED smartphone equipped with a 64MP/108MP-class quad camera array, dual stereo speakers, and 33W fast charging.",
     "price": 16999,
     "originalPrice": 19999,
+    "rating": 3.9,
+    "reviewCount": 826,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Xiaomi_Redmi_Note_10_Pro.jpg/960px-Xiaomi_Redmi_Note_10_Pro.jpg"
     ],
@@ -589,6 +645,8 @@
     "description": "Transparent-back smartphone featuring the signature LED Glyph Interface, symmetrical bezel 120Hz OLED screen, and dual 50MP rear cameras.",
     "price": 29999,
     "originalPrice": 35999,
+    "rating": 3.7,
+    "reviewCount": 1621,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Nothing_Phone.jpg/960px-Nothing_Phone.jpg"
     ],
@@ -609,6 +667,8 @@
     "description": "Compact MIL-STD-810H durable 5G phone with Pantone-validated pOLED LTPO display, 3x telephoto lens, and 68W TurboPower + 15W wireless charging.",
     "price": 23999,
     "originalPrice": 29999,
+    "rating": 4.7,
+    "reviewCount": 1787,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Motorola_Edge_50_Neo.jpg/960px-Motorola_Edge_50_Neo.jpg"
     ],
@@ -629,6 +689,8 @@
     "description": "16.2-inch Liquid Retina XDR mini-LED workstation powered by Apple M1 Pro silicon with MagSafe 3, three Thunderbolt 4 ports, HDMI, and SDXC card reader.",
     "price": 219900,
     "originalPrice": 239900,
+    "rating": 4.3,
+    "reviewCount": 878,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia.jpg/960px-MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia.jpg"
     ],
@@ -649,6 +711,8 @@
     "description": "Compact 14.2-inch pro notebook featuring 1600-nit peak XDR contrast, six-speaker spatial audio, studio-quality mics, and full pro port selection.",
     "price": 179900,
     "originalPrice": 194900,
+    "rating": 4.5,
+    "reviewCount": 855,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Apple_Macbook_Pro_14%22_2021_-_Back_cover.png/960px-Apple_Macbook_Pro_14%22_2021_-_Back_cover.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png/960px-Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png"
@@ -670,6 +734,8 @@
     "description": "15.4-inch Retina aluminum notebook equipped with quad Thunderbolt 3 ports, Force Touch trackpad, and Radeon Pro discrete graphics.",
     "price": 129900,
     "originalPrice": 179900,
+    "rating": 4.8,
+    "reviewCount": 698,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Apple_MacBook_Pro_15%22_%282017%29.jpg/960px-Apple_MacBook_Pro_15%22_%282017%29.jpg"
     ],
@@ -690,6 +756,8 @@
     "description": "Fanless 11.3mm Starlight aluminum ultraportable driven by the Apple M2 chip with MagSafe 3 charging, 1080p FaceTime HD camera, and 18-hour battery.",
     "price": 92900,
     "originalPrice": 99900,
+    "rating": 4.4,
+    "reviewCount": 483,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/M2_Macbook_Air_Starlight_model.jpg/960px-M2_Macbook_Air_Starlight_model.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/MacBook_Air_%28A2681%29_rear.jpg/960px-MacBook_Air_%28A2681%29_rear.jpg"
@@ -711,6 +779,8 @@
     "description": "Iconic wedge-design silent MacBook powered by Apple M1 silicon, featuring Retina P3 color display, Touch ID, and fanless all-day efficiency.",
     "price": 74900,
     "originalPrice": 89900,
+    "rating": 4.9,
+    "reviewCount": 578,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Macbook_Air_2020_%28M1%29.jpg/960px-Macbook_Air_2020_%28M1%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/MacBook_M1.jpg/960px-MacBook_M1.jpg"
@@ -732,6 +802,8 @@
     "description": "Precision-machined aluminum and carbon-fiber palm rest ultrabook featuring a virtually borderless InfinityEdge display and Thunderbolt connectivity.",
     "price": 114990,
     "originalPrice": 129990,
+    "rating": 5,
+    "reviewCount": 1554,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dell_XPS_13_%282018%29.png/960px-Dell_XPS_13_%282018%29.png"
     ],
@@ -752,6 +824,8 @@
     "description": "15.6-inch CNC aluminum creator laptop combining a color-accurate InfinityEdge panel with discrete NVIDIA GTX/RTX acceleration and full-size SD slot.",
     "price": 159990,
     "originalPrice": 179990,
+    "rating": 4.8,
+    "reviewCount": 1292,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_XPS_15_%282015%29.png/960px-Dell_XPS_15_%282015%29.png"
     ],
@@ -772,6 +846,8 @@
     "description": "ISV-certified 15.6-inch mobile workstation engineered for CAD, 3D modeling, and enterprise engineering with dual-fan thermal exhaust.",
     "price": 94990,
     "originalPrice": 124990,
+    "rating": 4.2,
+    "reviewCount": 1385,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dell_Precision_7510.jpg/960px-Dell_Precision_7510.jpg"
     ],
@@ -792,6 +868,8 @@
     "description": "Classic magnesium-alloy 14.1-inch enterprise laptop featuring modular optical bay, TrackStick + touchpad dual pointing, and smart-card security.",
     "price": 32990,
     "originalPrice": 44990,
+    "rating": 4.9,
+    "reviewCount": 382,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Dell_Latitude_E6400%2C_model_no._PP27L-3173.jpg/960px-Dell_Latitude_E6400%2C_model_no._PP27L-3173.jpg"
     ],
@@ -811,6 +889,8 @@
     "description": "1.09kg carbon-fiber weave enterprise ultrabook featuring the legendary ThinkPad keyboard, quad-speaker Dolby Atmos array, and MIL-STD-810G durability.",
     "price": 124990,
     "originalPrice": 149990,
+    "rating": 3.1,
+    "reviewCount": 1436,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/ThinkPad_X1_Carbon_gen7_%280%29.jpg/960px-ThinkPad_X1_Carbon_gen7_%280%29.jpg"
     ],
@@ -831,6 +911,8 @@
     "description": "14-inch corporate workhorse featuring ThinkShutter physical webcam cover, Thunderbolt 3, full-size RJ45 Ethernet, and rapid USB-C charging.",
     "price": 82990,
     "originalPrice": 99990,
+    "rating": 3.1,
+    "reviewCount": 703,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Lenovo_ThinkPad_T490.jpg/960px-Lenovo_ThinkPad_T490.jpg"
     ],
@@ -851,6 +933,8 @@
     "description": "Serviceable 14-inch ThinkPad known for roll-cage chassis durability, ThinkLight keyboard illumination, and modular UltraBay expandability.",
     "price": 28990,
     "originalPrice": 39990,
+    "rating": 3,
+    "reviewCount": 822,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Lenovo_ThinkPad_T430.jpg/960px-Lenovo_ThinkPad_T430.jpg"
     ],
@@ -871,6 +955,8 @@
     "description": "Ultra-slim watchband-hinge 2-in-1 convertible laptop featuring a 3200x1800 QHD+ touchscreen and four flexible stand/tent/tablet modes.",
     "price": 74990,
     "originalPrice": 99990,
+    "rating": 4.6,
+    "reviewCount": 137,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Lenovo_YOGA_3_Pro_%2814922206083%29.jpg/960px-Lenovo_YOGA_3_Pro_%2814922206083%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lenovo_YOGA_3_Pro_%2815356226748%29.jpg/960px-Lenovo_YOGA_3_Pro_%2815356226748%29.jpg"
@@ -892,6 +978,8 @@
     "description": "15.6-inch dedicated gaming laptop equipped with crimson backlit keyboard, Harman Dolby Audio speakers, and dual-fan rear thermal vents.",
     "price": 69990,
     "originalPrice": 84990,
+    "rating": 4.6,
+    "reviewCount": 1448,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Lenovo_Legion_Y520_%281%29.jpg/960px-Lenovo_Legion_Y520_%281%29.jpg"
     ],
@@ -912,6 +1000,8 @@
     "description": "Practical 15.6-inch everyday home and student laptop offering a full-size AccuType keyboard with numeric keypad and lightweight chassis.",
     "price": 27990,
     "originalPrice": 33990,
+    "rating": 4.5,
+    "reviewCount": 241,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg/960px-Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg"
     ],
@@ -932,6 +1022,8 @@
     "description": "Gem-cut CNC aluminum 2-in-1 convertible laptop featuring 360-degree geared hinge, Bang & Olufsen quad speakers, and Thunderbolt 3 ports.",
     "price": 129990,
     "originalPrice": 144990,
+    "rating": 4.5,
+    "reviewCount": 1906,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Hp_Spectre_x360.jpg/960px-Hp_Spectre_x360.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Hp_Spectre_x360_13t.jpg/960px-Hp_Spectre_x360_13t.jpg"
@@ -954,6 +1046,8 @@
     "description": "14-inch aluminum business notebook engineered with HP Sure View privacy options, dual Thunderbolt 4 ports, and quiet whisper-keys.",
     "price": 98990,
     "originalPrice": 115990,
+    "rating": 4.5,
+    "reviewCount": 1443,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/HP_EliteBook_840_G8.png/960px-HP_EliteBook_840_G8.png"
     ],
@@ -974,6 +1068,8 @@
     "description": "Fanless magnetic detachable hybrid combining an aluminum tablet display with a full-size island-style keyboard dock and Beats Audio.",
     "price": 62990,
     "originalPrice": 74990,
+    "rating": 4.7,
+    "reviewCount": 1414,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/HP_Envy_X2_%28edit%29.jpg/960px-HP_Envy_X2_%28edit%29.jpg"
     ],
@@ -993,6 +1089,8 @@
     "description": "Dual-screen productivity laptop pairing a 14-inch FHD NanoEdge main panel with a full-width 12.6-inch ScreenPad Plus touchscreen above the keyboard.",
     "price": 119990,
     "originalPrice": 134990,
+    "rating": 3.8,
+    "reviewCount": 867,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/ASUS_ZenBook_Duo_UX481FL.jpg/960px-ASUS_ZenBook_Duo_UX481FL.jpg"
     ],
@@ -1013,6 +1111,8 @@
     "description": "Ultra-thin Ceraluminum-lid OLED ultrabook featuring 3K Lumina OLED color precision, Harman Kardon audio, and full-width USB4 connectivity.",
     "price": 124990,
     "originalPrice": 139990,
+    "rating": 4.5,
+    "reviewCount": 901,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Asus_ZenBook_20240811_HOF4954_RAW-Export_ALPHA.png/960px-Asus_ZenBook_20240811_HOF4954_RAW-Export_ALPHA.png"
     ],
@@ -1033,6 +1133,8 @@
     "description": "All-AMD high-refresh esports laptop powered by Ryzen 9 5900HX and Radeon RX 6800M graphics with liquid metal cooling and per-key RGB.",
     "price": 134990,
     "originalPrice": 154990,
+    "rating": 4.1,
+    "reviewCount": 128,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/ASUS_ROG_Strix_G15_%28G513QY-HQ012T%29-top_keyboard_WASD_PNr%C2%B00888.jpg/960px-ASUS_ROG_Strix_G15_%28G513QY-HQ012T%29-top_keyboard_WASD_PNr%C2%B00888.jpg"
     ],
@@ -1053,6 +1155,8 @@
     "description": "CNC-milled 14-inch ultraportable gaming and creator powerhouse featuring a 3K 120Hz ROG Nebula OLED panel and Slash Lighting lid strip.",
     "price": 149990,
     "originalPrice": 164990,
+    "rating": 4.3,
+    "reviewCount": 1409,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/ASUS_ROG_Zephyrus_2026-08-15_G14.jpg/960px-ASUS_ROG_Zephyrus_2026-08-15_G14.jpg"
     ],
@@ -1073,6 +1177,8 @@
     "description": "15.6-inch metallic-lid performance laptop pairing a high-brightness OLED display with ergonomic ErgoSense typing and fast PCIe 4.0 storage.",
     "price": 84990,
     "originalPrice": 96990,
+    "rating": 3.9,
+    "reviewCount": 442,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Asus_vivobook_S15_i9.jpg/960px-Asus_vivobook_S15_i9.jpg"
     ],
@@ -1093,6 +1199,8 @@
     "description": "Slim four-sided NanoEdge everyday notebook with ErgoLift hinge angle, full numeric keypad, and fast SSD storage for work and study.",
     "price": 46990,
     "originalPrice": 56990,
+    "rating": 4.4,
+    "reviewCount": 617,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Asus_Vivobook_15.jpg/960px-Asus_Vivobook_15.jpg"
     ],
@@ -1113,6 +1221,8 @@
     "description": "Sub-1kg magnesium-lithium ultrabook featuring a 92% screen-to-body ratio Gorilla Glass touchscreen and dual Thunderbolt 3 ports.",
     "price": 99990,
     "originalPrice": 119990,
+    "rating": 3.1,
+    "reviewCount": 1302,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Acer_Swift_7_20201101a.jpg/960px-Acer_Swift_7_20201101a.jpg"
     ],
@@ -1133,6 +1243,8 @@
     "description": "Copilot+ anodized aluminum laptop powered by Snapdragon X Elite/Plus with PixelSense Flow 120Hz HDR touchscreen and haptic touchpad.",
     "price": 116990,
     "originalPrice": 124990,
+    "rating": 4.4,
+    "reviewCount": 1489,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Microsoft_Surface_Laptop_7.jpg/960px-Microsoft_Surface_Laptop_7.jpg"
     ],
@@ -1153,6 +1265,8 @@
     "description": "Dynamic Woven Hinge workstation that transitions smoothly from laptop to stage and flat studio canvas for Surface Slim Pen 2 sketching.",
     "price": 159990,
     "originalPrice": 179990,
+    "rating": 4.2,
+    "reviewCount": 1744,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Surface_Laptop_Studio_-_1.jpg/960px-Surface_Laptop_Studio_-_1.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Surface_Laptop_Studio_-_3.jpg/960px-Surface_Laptop_Studio_-_3.jpg"
@@ -1174,6 +1288,8 @@
     "description": "Modular, repairable 13.5-inch 3:2 ultraportable with user-swappable Expansion Card ports, matte 2256x1504 display, and upgradeable mainboard.",
     "price": 109990,
     "originalPrice": 119990,
+    "rating": 4.6,
+    "reviewCount": 1455,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Framework_Laptop_-_the_Design_Museum.jpg/960px-Framework_Laptop_-_the_Design_Museum.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg/960px-Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg"
@@ -1195,6 +1311,8 @@
     "description": "Featherlight 16-inch magnesium-alloy laptop packing Intel Core Ultra processing, a 144Hz WQXGA anti-glare display, and MIL-STD-810H durability.",
     "price": 144990,
     "originalPrice": 162990,
+    "rating": 3.1,
+    "reviewCount": 1592,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/LG_gram_Pro_16_%282024%29_16Z90SPG_%282%29.jpg/960px-LG_gram_Pro_16_%282024%29_16Z90SPG_%282%29.jpg"
     ],
@@ -1215,6 +1333,8 @@
     "description": "Ultra-slim 360-degree convertible notebook featuring a vibrant Super AMOLED touchscreen, AKG Dolby Atmos sound, and bundled S Pen.",
     "price": 124990,
     "originalPrice": 139990,
+    "rating": 4.9,
+    "reviewCount": 480,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg/960px-20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg"
     ],
@@ -1235,6 +1355,8 @@
     "description": "All-screen Liquid Retina 11-inch pro tablet featuring ProMotion 120Hz refresh rate, Face ID, Thunderbolt/USB-C connectivity, and magnetic Apple Pencil support.",
     "price": 81900,
     "originalPrice": 89900,
+    "rating": 4.6,
+    "reviewCount": 1101,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Apple_iPad_Pro_11.jpg/960px-Apple_iPad_Pro_11.jpg"
     ],
@@ -1255,6 +1377,8 @@
     "description": "Thin aluminum tablet offering P3 wide-color Liquid Retina clarity, Touch ID security, and Apple Pencil compatibility for study and digital art.",
     "price": 59900,
     "originalPrice": 64900,
+    "rating": 4.3,
+    "reviewCount": 2216,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/IPad_Air.png/960px-IPad_Air.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/IPad_Air_Tasten.jpg/960px-IPad_Air_Tasten.jpg"
@@ -1276,6 +1400,8 @@
     "description": "All-screen 10.9-inch everyday iPad powered by the A14 Bionic chip with landscape 12MP Ultra Wide Center Stage camera and USB-C.",
     "price": 34900,
     "originalPrice": 39900,
+    "rating": 3.7,
+    "reviewCount": 909,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/About_iPad_%2810th_generation%29.jpg/960px-About_iPad_%2810th_generation%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/IPad_10th_Generation_2024.jpg/960px-IPad_10th_Generation_2024.jpg"
@@ -1297,6 +1423,8 @@
     "description": "Compact one-handed 8.3-inch Liquid Retina tablet crafted for reading, field notes, and mobile gaming in a pocketable aluminum body.",
     "price": 49900,
     "originalPrice": 54900,
+    "rating": 4,
+    "reviewCount": 202,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/IPad_Mini.png/960px-IPad_Mini.png"
     ],
@@ -1316,6 +1444,8 @@
     "description": "Massive 14.6-inch Super AMOLED 120Hz canvas driven by Snapdragon 8 Gen 1, featuring ultra-slim 5.5mm Armor Aluminum build and low-latency S Pen.",
     "price": 108999,
     "originalPrice": 122999,
+    "rating": 5,
+    "reviewCount": 1540,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Samsung_Galaxy_Tab_S8_Ultra.jpg/960px-Samsung_Galaxy_Tab_S8_Ultra.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Samsung_Galaxy_Tab_S8_Ultra_-_Rear_Side.jpg/960px-Samsung_Galaxy_Tab_S8_Ultra_-_Rear_Side.jpg"
@@ -1337,6 +1467,8 @@
     "description": "11-inch 120Hz LTPS TFT productivity tablet with Samsung DeX desktop mode, AKG quad Dolby Atmos speakers, and bundled S Pen.",
     "price": 58999,
     "originalPrice": 66999,
+    "rating": 4.8,
+    "reviewCount": 1550,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Samsung_Galaxy_Tab_S8.jpg/960px-Samsung_Galaxy_Tab_S8.jpg"
     ],
@@ -1357,6 +1489,8 @@
     "description": "12.4-inch WQXGA+ Super AMOLED 120Hz media and sketching tablet with Snapdragon 865+, magnetic S Pen groove, and 10,090mAh battery.",
     "price": 69999,
     "originalPrice": 79999,
+    "rating": 4.3,
+    "reviewCount": 1321,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/2/27/Samsung_Galaxy_Tab_S7%2B.png"
     ],
@@ -1377,6 +1511,8 @@
     "description": "Ultra-thin 5.5mm 400g aluminum tablet with a crisp 10.5-inch WQXGA Super AMOLED screen and quad AKG speakers.",
     "price": 35999,
     "originalPrice": 39999,
+    "rating": 4.3,
+    "reviewCount": 1376,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/8/80/Samsung_Galaxy_Tab_S5e.jpg"
     ],
@@ -1396,6 +1532,8 @@
     "description": "10.1-inch WUXGA family and student tablet equipped with an integrated S Pen stylus slot and expandable microSD storage.",
     "price": 22999,
     "originalPrice": 26999,
+    "rating": 4.4,
+    "reviewCount": 217,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Samsung_Galaxy_Tab_A_%282016%29_with_S_Pen.png/960px-Samsung_Galaxy_Tab_A_%282016%29_with_S_Pen.png"
     ],
@@ -1415,6 +1553,8 @@
     "description": "13-inch PixelSense Flow 120Hz 2-in-1 Windows tablet with built-in kickstand, dual Thunderbolt 4 ports, and 12th Gen Intel Core power.",
     "price": 112990,
     "originalPrice": 124990,
+    "rating": 4.7,
+    "reviewCount": 1591,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Surface_Pro_9_in_Sapphire_colour.jpg/960px-Surface_Pro_9_in_Sapphire_colour.jpg"
     ],
@@ -1435,6 +1575,8 @@
     "description": "Magnesium-body 12.3-inch PixelSense 2-in-1 Windows tablet featuring a 165-degree kickstand and quiet fanless Core i5 architecture.",
     "price": 69990,
     "originalPrice": 84990,
+    "rating": 3.9,
+    "reviewCount": 1232,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/MS_Surface_Pro_6.jpg/960px-MS_Surface_Pro_6.jpg"
     ],
@@ -1455,6 +1597,8 @@
     "description": "Lightweight 544g 10.5-inch PixelSense Windows tablet built for portable classroom notes, web apps, and Surface Pen sketching.",
     "price": 42990,
     "originalPrice": 47990,
+    "rating": 3.5,
+    "reviewCount": 1617,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/MS_Surface_Go_3.png/960px-MS_Surface_Go_3.png"
     ],
@@ -1475,6 +1619,8 @@
     "description": "10.95-inch porcelain-coated aluminum tablet powered by Google Tensor G2 with quad-speaker audio and built-in Chromecast casting.",
     "price": 44999,
     "originalPrice": 49999,
+    "rating": 3.8,
+    "reviewCount": 718,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream.jpg/960px-Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream_2.jpg/960px-Google_Pixel_Tablet%2C_shown_in_Shibuya_Stream_2.jpg"
@@ -1496,6 +1642,8 @@
     "description": "12.3-inch 3000x2000 Molecular Display ChromeOS tablet with dual front-firing speakers and dual USB-C ports.",
     "price": 49999,
     "originalPrice": 64999,
+    "rating": 3.2,
+    "reviewCount": 369,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Google_Pixel_Slate.jpg/960px-Google_Pixel_Slate.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Google_Pixel_Slate_%28closed%29.jpg/960px-Google_Pixel_Slate_%28closed%29.jpg"
@@ -1516,6 +1664,8 @@
     "description": "12.4-inch 3K 144Hz 3:2 metal unibody tablet powered by Snapdragon 8 Gen 2 with 120W HyperCharge and six Dolby Atmos speakers.",
     "price": 49999,
     "originalPrice": 56999,
+    "rating": 4.3,
+    "reviewCount": 870,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Xiaomi_Pad_6S_Pro.jpg/960px-Xiaomi_Pad_6S_Pro.jpg"
     ],
@@ -1536,6 +1686,8 @@
     "description": "2.8K 144Hz Dolby Vision aluminum tablet powered by Snapdragon 870 with quad Dolby Atmos speakers and USB 3.2 Gen 1 display output.",
     "price": 26999,
     "originalPrice": 39999,
+    "rating": 3.6,
+    "reviewCount": 81,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Xiaomi_Pad_6_display.jpg/960px-Xiaomi_Pad_6_display.jpg"
     ],
@@ -1555,6 +1707,8 @@
     "description": "5.9mm ultra-thin 120Hz OLED tablet featuring six-speaker Huawei Sound tuning and magnetic stylus productivity.",
     "price": 48999,
     "originalPrice": 54999,
+    "rating": 4.1,
+    "reviewCount": 106,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/An_11-inch_HUAWEI_MatePad_Pro.jpg/960px-An_11-inch_HUAWEI_MatePad_Pro.jpg"
     ],
@@ -1574,6 +1728,8 @@
     "description": "Compact 8-inch HD reading and streaming tablet with strengthened aluminosilicate glass, USB-C charging, and 13-hour battery life.",
     "price": 9999,
     "originalPrice": 11999,
+    "rating": 4.6,
+    "reviewCount": 1593,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg/960px-Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg"
     ],
@@ -1593,6 +1749,8 @@
     "description": "Glare-free 300 ppi E-Ink e-reader featuring adjustable warm light, IPX8 waterproofing, and weeks of battery endurance on USB-C.",
     "price": 14999,
     "originalPrice": 16999,
+    "rating": 4.2,
+    "reviewCount": 1332,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/2023_Amazon_Kindle_Paperwhite_%281%29.jpg/960px-2023_Amazon_Kindle_Paperwhite_%281%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/2023_Amazon_Kindle_Paperwhite_%282%29.jpg/960px-2023_Amazon_Kindle_Paperwhite_%282%29.jpg"
@@ -1613,6 +1771,8 @@
     "description": "4.7mm distraction-free E-Ink digital notebook designed to replicate paper friction for handwritten notes, PDF markup, and reading.",
     "price": 39999,
     "originalPrice": 43999,
+    "rating": 4.3,
+    "reviewCount": 284,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Remarkable_2_with_standard_marker.jpg/960px-Remarkable_2_with_standard_marker.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/ReMarkable_tablet_with_pen.jpg/960px-ReMarkable_tablet_with_pen.jpg"
@@ -1634,6 +1794,8 @@
     "description": "Over-ear wireless headphones featuring Sony's HD Noise Cancelling Processor QN1, 40mm LCP drivers, LDAC Hi-Res audio, and 30-hour USB-C battery life.",
     "price": 19990,
     "originalPrice": 29990,
+    "rating": 4.4,
+    "reviewCount": 1054,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg"
@@ -1655,6 +1817,8 @@
     "description": "Industry-standard foldable closed-back studio headphones with 40mm neodymium drivers, coiled OFC cable, and rugged studio reliability.",
     "price": 8990,
     "originalPrice": 10990,
+    "rating": 3.5,
+    "reviewCount": 282,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Sony_MDR-7506_7615.jpg/960px-Sony_MDR-7506_7615.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Sony_MDR-7506_Stowed_7617.jpg/960px-Sony_MDR-7506_Stowed_7617.jpg"
@@ -1676,6 +1840,8 @@
     "description": "Classic Japanese broadcast and mastering reference headphones offering uncolored vocal midrange and crisp transient response.",
     "price": 16990,
     "originalPrice": 19990,
+    "rating": 4.5,
+    "reviewCount": 495,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/SONY_MDR-CD900ST.jpg/960px-SONY_MDR-CD900ST.jpg"
     ],
@@ -1695,6 +1861,8 @@
     "description": "Apple H2-powered active noise cancelling earbuds featuring Adaptive Audio, Conversation Awareness, Personalized Spatial Audio, and MagSafe charging case.",
     "price": 24900,
     "originalPrice": 26900,
+    "rating": 4.3,
+    "reviewCount": 1527,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/AirPods_Pro_%282nd_generation%29.jpg/960px-AirPods_Pro_%282nd_generation%29.jpg"
     ],
@@ -1714,6 +1882,8 @@
     "category": "Headphones & Earbuds",
     "description": "Anodized aluminum over-ear headphones featuring custom 40mm dynamic drivers, breathable knit-mesh canopy, Digital Crown control, and Spatial Audio.",
     "price": 59900,
+    "rating": 4.8,
+    "reviewCount": 1593,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Apple_AirPods_Max_3.jpg/960px-Apple_AirPods_Max_3.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Apple_airpods_max_with_case.jpg/960px-Apple_airpods_max_with_case.jpg"
@@ -1735,6 +1905,8 @@
     "description": "Effortless open-fit true wireless earbuds powered by the Apple H1 chip with automatic ear detection and 24+ hour pocket charging case.",
     "price": 12900,
     "originalPrice": 14900,
+    "rating": 4.7,
+    "reviewCount": 982,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/AirPods_%28cropped%29.jpg/960px-AirPods_%28cropped%29.jpg"
     ],
@@ -1754,6 +1926,8 @@
     "description": "In-ear flagship noise cancelling earbuds featuring CustomTune ear calibration and Bose Immersive Audio spatial sound.",
     "price": 25900,
     "originalPrice": 28900,
+    "rating": 4.6,
+    "reviewCount": 1155,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bose_QuietComfort_Ultra_Earbuds_-_3.jpg/960px-Bose_QuietComfort_Ultra_Earbuds_-_3.jpg"
     ],
@@ -1774,6 +1948,8 @@
     "description": "Tailored ANC earbuds adapting noise cancellation and frequency response uniquely to each ear canal with stability bands.",
     "price": 21900,
     "originalPrice": 25900,
+    "rating": 3.9,
+    "reviewCount": 426,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Bose_QuietComfort_Earbuds_II.jpg/960px-Bose_QuietComfort_Earbuds_II.jpg"
     ],
@@ -1793,6 +1969,8 @@
     "description": "Lightweight wired acoustic noise cancelling travel headphones delivering plush earcup comfort and clear inline mic controls.",
     "price": 14900,
     "originalPrice": 25200,
+    "rating": 4.8,
+    "reviewCount": 733,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg"
@@ -1813,6 +1991,8 @@
     "description": "Flagship German-engineered open-back audiophile headphones featuring 56mm Ring Radiator transducers and absorber technology for expansive soundstage.",
     "price": 139990,
     "originalPrice": 159990,
+    "rating": 3,
+    "reviewCount": 1467,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Sennheiser_HD800S.jpg/960px-Sennheiser_HD800S.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sennheiser_HD800S_%28alternate_view%29.jpg/960px-Sennheiser_HD800S_%28alternate_view%29.jpg"
@@ -1834,6 +2014,8 @@
     "description": "Timeless open-back studio reference headphones praised by engineers and audiophiles for neutral midrange transparency.",
     "price": 29990,
     "originalPrice": 34990,
+    "rating": 3.3,
+    "reviewCount": 824,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/6/60/Hd600_klein.jpg"
     ],
@@ -1853,6 +2035,8 @@
     "description": "Rugged split-headband closed-back on-ear monitor headphones capable of handling high sound pressure levels in loud environments.",
     "price": 11990,
     "originalPrice": 14990,
+    "rating": 4.7,
+    "reviewCount": 1461,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Sennheiser_hd-25_headphones.jpg/960px-Sennheiser_hd-25_headphones.jpg"
     ],
@@ -1872,6 +2056,8 @@
     "description": "Stainless steel slider and supple leather over-ear headphones delivering rich acoustic punch and low-impedance mobile compatibility.",
     "price": 17990,
     "originalPrice": 24990,
+    "rating": 4.5,
+    "reviewCount": 520,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Momentum1_0.jpg/960px-Momentum1_0.jpg"
     ],
@@ -1891,6 +2077,8 @@
     "description": "Acclaimed 45mm large-aperture closed-back studio monitor headphones with 90-degree swiveling earcups for single-ear monitoring.",
     "price": 12490,
     "originalPrice": 15990,
+    "rating": 4.5,
+    "reviewCount": 277,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Audio_Technica_ATH-M50_Headphones.jpg/960px-Audio_Technica_ATH-M50_Headphones.jpg"
     ],
@@ -1910,6 +2098,8 @@
     "description": "True wireless ANC earbuds featuring custom acoustic venting, seamless one-touch iOS and Android pairing, and up to 36 hours total playback.",
     "price": 16900,
     "originalPrice": 18900,
+    "rating": 4.7,
+    "reviewCount": 1404,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Beats_Studio_Buds_Plus_-_2.jpg/960px-Beats_Studio_Buds_Plus_-_2.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Beats_Studio_Buds_Plus_-_6.jpg/960px-Beats_Studio_Buds_Plus_-_6.jpg"
@@ -1930,6 +2120,8 @@
     "description": "Foldable compact on-ear wireless headphones engineered for energetic bass response and comfortable portable commuting.",
     "price": 15900,
     "originalPrice": 19900,
+    "rating": 4.6,
+    "reviewCount": 1301,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Beats_Solo-2784.jpg/960px-Beats_Solo-2784.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Beats_Solo-2785.jpg/960px-Beats_Solo-2785.jpg"
@@ -1949,6 +2141,8 @@
     "description": "24-bit Hi-Fi two-way speaker earbuds featuring intelligent 360 Audio, Voice Detect transparency, and IPX7 water resistance.",
     "price": 14999,
     "originalPrice": 17999,
+    "rating": 3.8,
+    "reviewCount": 1432,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Samsung_Galaxy_Buds_FE_and_Samsung_Galaxy_Buds2_Pro.jpg/960px-Samsung_Galaxy_Buds_FE_and_Samsung_Galaxy_Buds2_Pro.jpg"
     ],
@@ -1968,6 +2162,8 @@
     "description": "AKG-tuned dual-driver wireless earbuds celebrated for an exceptional 11-hour single-charge battery life and three-mic call clarity.",
     "price": 6999,
     "originalPrice": 11990,
+    "rating": 3.8,
+    "reviewCount": 635,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/SAMSUNG_Galaxy_Buds%2B_%282%29.jpg/960px-SAMSUNG_Galaxy_Buds%2B_%282%29.jpg"
     ],
@@ -1987,6 +2183,8 @@
     "description": "Open-type bean-shaped wireless earbuds housing a 12mm AKG speaker with bass duct and ergonomic tip-free fit.",
     "price": 7499,
     "originalPrice": 14990,
+    "rating": 3.7,
+    "reviewCount": 154,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Samsung_Galaxy_Buds_Live.jpg/960px-Samsung_Galaxy_Buds_Live.jpg"
     ],
@@ -2006,6 +2204,8 @@
     "description": "Over-ear Bluetooth headphones delivering JBL's 50mm PureBass performance, ShareMe dual-headphone audio streaming, and 18-hour playback.",
     "price": 7999,
     "originalPrice": 11999,
+    "rating": 4.2,
+    "reviewCount": 279,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/JBL_Synchros_E50BT.jpg/960px-JBL_Synchros_E50BT.jpg"
     ],
@@ -2025,6 +2225,8 @@
     "description": "Classic vinyl-wrapped Marshall studio headphones featuring removable F.T.F. treble-damping filters and collapsible brass hinges.",
     "price": 12999,
     "originalPrice": 16999,
+    "rating": 3.8,
+    "reviewCount": 136,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Marshall_Monitor_Headphone_-_5._details_%282013-05-08_08.38.08_by_Dave_Kobrehel%29.jpg/960px-Marshall_Monitor_Headphone_-_5._details_%282013-05-08_08.38.08_by_Dave_Kobrehel%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Marshall_Monitor_Headphone_-_6._with_a_pouch_%282013-05-08_08.42.13_by_Dave_Kobrehel%29.jpg/960px-Marshall_Monitor_Headphone_-_6._with_a_pouch_%282013-05-08_08.42.13_by_Dave_Kobrehel%29.jpg"
@@ -2045,6 +2247,8 @@
     "description": "German-made closed-back studio tracking headphones with plush velour earpads, spring-steel headband, and detailed bass extension.",
     "price": 14490,
     "originalPrice": 17990,
+    "rating": 4.4,
+    "reviewCount": 1469,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Beyerdynamic_DT_770_PRO_80_Ohm_-01.JPG/960px-Beyerdynamic_DT_770_PRO_80_Ohm_-01.JPG",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Beyerdynamic_DT_770_PRO_Headphones.jpg/960px-Beyerdynamic_DT_770_PRO_Headphones.jpg"
@@ -2065,6 +2269,8 @@
     "description": "Open-back studio mixing headphones engineered for spatial transparency, analytical high-frequency detail, and long-session velour comfort.",
     "price": 14990,
     "originalPrice": 18490,
+    "rating": 4.3,
+    "reviewCount": 1112,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Beyerdynamic_DT_990.jpg/960px-Beyerdynamic_DT_990.jpg"
     ],
@@ -2084,6 +2290,8 @@
     "description": "Flat-wire voice coil reference headphones with Varimotion two-layer diaphragms and genuine leather self-adjusting headband.",
     "price": 19990,
     "originalPrice": 24990,
+    "rating": 4.1,
+    "reviewCount": 1635,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/AKG_K701_headphones.jpg/960px-AKG_K701_headphones.jpg"
     ],
@@ -2103,6 +2311,8 @@
     "description": "Semi-open studio monitoring headphones utilizing 30mm XXL Varimotion transducers and detachable mini-XLR cable.",
     "price": 6490,
     "originalPrice": 8490,
+    "rating": 3.8,
+    "reviewCount": 658,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/AKG_K240_headphones.jpg/960px-AKG_K240_headphones.jpg"
     ],
@@ -2122,6 +2332,8 @@
     "description": "Collapsible closed-back reference headphones featuring 40mm neodymium drivers tailored for vocal accuracy and studio isolation.",
     "price": 13990,
     "originalPrice": 16990,
+    "rating": 4.1,
+    "reviewCount": 31,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Shure_SRH840_Iso.jpg/960px-Shure_SRH840_Iso.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Folded_Shure_SRH840.jpg/960px-Folded_Shure_SRH840.jpg"
@@ -2142,6 +2354,8 @@
     "description": "Custom 11mm speaker ANC earbuds featuring Silent Seal noise cancellation, Bluetooth multipoint switching, and hands-free Google Assistant.",
     "price": 17990,
     "originalPrice": 19990,
+    "rating": 3.9,
+    "reviewCount": 1576,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Pixel_Buds_Pro%2C_orange.jpg/960px-Pixel_Buds_Pro%2C_orange.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Pixel_Buds_Pro_%26_2017%2C_open_cases.jpg/960px-Pixel_Buds_Pro_%26_2017%2C_open_cases.jpg"
@@ -2162,6 +2376,8 @@
     "description": "Transparent-stem true wireless earbuds featuring 11.6mm Teenage Engineering tuned drivers and up to 40dB active noise cancellation.",
     "price": 6999,
     "originalPrice": 8999,
+    "rating": 4.4,
+    "reviewCount": 1135,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Nothing_ear_%281%29_earphones_%28black%29.jpg/960px-Nothing_ear_%281%29_earphones_%28black%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Nothing_ear_%281%29_accessories.jpg/960px-Nothing_ear_%281%29_accessories.jpg"
@@ -2183,6 +2399,8 @@
     "description": "MIL-STD-810H ruggedized workout earbuds featuring IP68 dust/waterproofing, ShakeGrip liquid silicone coating, and Adaptive Hybrid ANC.",
     "price": 17999,
     "originalPrice": 19999,
+    "rating": 4.8,
+    "reviewCount": 280,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Jabra_Elite_8_Active_-_3.jpg/960px-Jabra_Elite_8_Active_-_3.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Jabra_Elite_8_Active_-_4.jpg/960px-Jabra_Elite_8_Active_-_4.jpg"
@@ -2203,6 +2421,8 @@
     "description": "Over-ear LDAC wireless headphones with adaptive voice-frequency noise reduction, 40-hour ANC battery, and wear-detection auto pause.",
     "price": 7999,
     "originalPrice": 9999,
+    "rating": 4.3,
+    "reviewCount": 1228,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Anker_Soundcore_Space_One.jpg/960px-Anker_Soundcore_Space_One.jpg"
     ],
@@ -2221,6 +2441,8 @@
     "category": "Smartwatches",
     "description": "49mm Grade 5 titanium adventure and dive watch powered by S9 SiP with a 3000-nit sapphire display, dual-frequency GPS, and 36-hour battery.",
     "price": 89900,
+    "rating": 4.6,
+    "reviewCount": 419,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Apple_Watch_Ultra_2.jpg/960px-Apple_Watch_Ultra_2.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Apple_Watch_Ultra_-_3.jpg/960px-Apple_Watch_Ultra_-_3.jpg"
@@ -2242,6 +2464,8 @@
     "description": "Midnight aluminum smartwatch featuring wrist temperature sensing, Crash Detection, ECG, Blood Oxygen monitoring, and edge-to-edge Retina OLED.",
     "price": 41900,
     "originalPrice": 45900,
+    "rating": 3.9,
+    "reviewCount": 296,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg/960px-Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Apple_Watch_Series_8.jpg/960px-Apple_Watch_Series_8.jpg"
@@ -2262,6 +2486,8 @@
     "description": "Crack-resistant front crystal smartwatch featuring a narrow-border Always-On Retina display and 33% faster USB-C magnetic charging.",
     "price": 36900,
     "originalPrice": 41900,
+    "rating": 4.3,
+    "reviewCount": 513,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Apple_Watch_Series_7%3B_January_2022_%2801%29.jpg/960px-Apple_Watch_Series_7%3B_January_2022_%2801%29.jpg"
     ],
@@ -2281,6 +2507,8 @@
     "description": "Lightweight Midnight aluminum Apple Watch combining the S8 SiP chip, Crash Detection, heart-rate alerts, and swimproof fitness tracking.",
     "price": 24900,
     "originalPrice": 29900,
+    "rating": 4.6,
+    "reviewCount": 1378,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg/960px-Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Watch_SE_%282nd_generation%29.jpg/960px-Watch_SE_%282nd_generation%29.jpg"
@@ -2301,6 +2529,8 @@
     "description": "Space Gray aluminum smartwatch introducing electrical heart rate sensing (ECG), fall detection, and haptic Digital Crown feedback.",
     "price": 19900,
     "originalPrice": 40900,
+    "rating": 3.5,
+    "reviewCount": 303,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Apple_Watch_Series_4_40mm_space_gray_Aluminum.jpg/960px-Apple_Watch_Series_4_40mm_space_gray_Aluminum.jpg"
     ],
@@ -2319,6 +2549,8 @@
     "description": "Stainless steel Wear OS smartwatch featuring the signature rotating physical bezel, sapphire crystal glass, and BIA body composition sensing.",
     "price": 32999,
     "originalPrice": 36999,
+    "rating": 4.7,
+    "reviewCount": 729,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Samsung_Galaxy_Watch_6_Classic_01.jpg/960px-Samsung_Galaxy_Watch_6_Classic_01.jpg"
     ],
@@ -2338,6 +2570,8 @@
     "description": "Slim Armor Aluminum Wear OS smartwatch with expanded Super AMOLED edge display, personalized heart rate zones, and sleep coaching.",
     "price": 24999,
     "originalPrice": 29999,
+    "rating": 4.6,
+    "reviewCount": 517,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Samsung_Galaxy_Watch_6.jpg/960px-Samsung_Galaxy_Watch_6.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Samsung_Galaxy_Watch_6_3.jpg/960px-Samsung_Galaxy_Watch_6_3.jpg"
@@ -2358,6 +2592,8 @@
     "description": "Sapphire-glass fitness watch equipped with Samsung BioActive 3-in-1 health sensor, infrared temperature sensor, and fast wireless charging.",
     "price": 21999,
     "originalPrice": 27999,
+    "rating": 4.1,
+    "reviewCount": 880,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/SAMSUNG_Galaxy_Watch_%289%29.jpg/960px-SAMSUNG_Galaxy_Watch_%289%29.jpg"
     ],
@@ -2376,6 +2612,8 @@
     "description": "Sleek Wear OS watch introducing 15-second skeletal muscle and body fat measurement alongside Google Maps and Play Store apps.",
     "price": 13999,
     "originalPrice": 23999,
+    "rating": 3.1,
+    "reviewCount": 855,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Samsung_Galaxy_Watch_4.jpg/960px-Samsung_Galaxy_Watch_4.jpg"
     ],
@@ -2395,6 +2633,8 @@
     "description": "Rugged 46mm stainless steel circular smartwatch featuring a tactile rotating bezel, Gorilla Glass SR+, and built-in barometer/altimeter.",
     "price": 15999,
     "originalPrice": 28500,
+    "rating": 3.4,
+    "reviewCount": 1331,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Samsung_Gear_3_Frontier_%2832550534130%29.jpg/960px-Samsung_Gear_3_Frontier_%2832550534130%29.jpg"
     ],
@@ -2414,6 +2654,8 @@
     "description": "Domed circular Wear OS smartwatch featuring multi-path Fitbit heart rate sensing, cEDA stress tracking, and Qualcomm SW5100 speed.",
     "price": 34900,
     "originalPrice": 39900,
+    "rating": 4.4,
+    "reviewCount": 1364,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Google_Pixel_Watch_2%2C_shown_in_Shibuya_Stream.jpg/960px-Google_Pixel_Watch_2%2C_shown_in_Shibuya_Stream.jpg"
     ],
@@ -2433,6 +2675,8 @@
     "description": "Minimalist 3D Corning Gorilla Glass 5 smartwatch pairing Google Assistant and Wallet with continuous Fitbit heart-rate tracking.",
     "price": 24900,
     "originalPrice": 34900,
+    "rating": 3.3,
+    "reviewCount": 789,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Google_Pixel_Watch_-_1_%28cropped%29.jpg/960px-Google_Pixel_Watch_-_1_%28cropped%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Google_Pixel_Watch_-_2.jpg/960px-Google_Pixel_Watch_-_2.jpg"
@@ -2452,6 +2696,8 @@
     "description": "51mm multisport GPS expedition watch with Power Glass solar charging lens, preloaded Topo maps, Pulse Ox, and 21-day battery endurance.",
     "price": 64990,
     "originalPrice": 89990,
+    "rating": 4.3,
+    "reviewCount": 1628,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Garmin_Fenix_6x_Pro_Solar.jpg/960px-Garmin_Fenix_6x_Pro_Solar.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/GarminFenix6X.jpg/960px-GarminFenix6X.jpg"
@@ -2473,6 +2719,8 @@
     "description": "Lightweight AMOLED GPS running and triathlon watch featuring Training Readiness, wrist-based running power, and multi-band SatIQ GNSS.",
     "price": 47990,
     "originalPrice": 50490,
+    "rating": 4.7,
+    "reviewCount": 929,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Forerunner_265.jpg/960px-Forerunner_265.jpg"
     ],
@@ -2493,6 +2741,8 @@
     "description": "45mm AMOLED health & wellness smartwatch featuring Body Battery insights, sleep coaching, wheelchair mode, and wrist speaker/mic calling.",
     "price": 46990,
     "originalPrice": 50490,
+    "rating": 4.8,
+    "reviewCount": 1438,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Garmin_Venu_3_%28a%29.JPG/960px-Garmin_Venu_3_%28a%29.JPG",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Garmin_Venu_3_%28b%29.JPG/960px-Garmin_Venu_3_%28b%29.JPG"
@@ -2513,6 +2763,8 @@
     "description": "Rugged MIL-STD-810 GPS outdoor watch capable of unlimited battery life in smartwatch mode with ample sunlight exposure.",
     "price": 38990,
     "originalPrice": 46990,
+    "rating": 3.5,
+    "reviewCount": 1201,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Garmin_Instinct_2_Solar_Smartwatch_Fitness_tracker_activity.png/960px-Garmin_Instinct_2_Solar_Smartwatch_Fitness_tracker_activity.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Garmin_Instinct_2s.jpg/960px-Garmin_Instinct_2s.jpg"
@@ -2533,6 +2785,8 @@
     "description": "Featherweight 37g beginner-friendly GPS running watch featuring PacePro pacing guidance, daily suggested workouts, and 2-week battery.",
     "price": 19490,
     "originalPrice": 22490,
+    "rating": 3.2,
+    "reviewCount": 1430,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Garmin_Forerunner_55.jpg/960px-Garmin_Forerunner_55.jpg"
     ],
@@ -2552,6 +2806,8 @@
     "description": "Hybrid analog sapphire-glass smartwatch integrating medical-grade 30-second ECG, continuous TempTech24/7 temperature, and 30-day battery.",
     "price": 32990,
     "originalPrice": 34990,
+    "rating": 3.9,
+    "reviewCount": 777,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Withings_ScanWatch_2_black.jpg/960px-Withings_ScanWatch_2_black.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Withings_ScanWatch_2_white.jpg/960px-Withings_ScanWatch_2_white.jpg"
@@ -2572,6 +2828,8 @@
     "description": "Snapdragon W5+ Gen 1 Wear OS watch featuring a dual-layer AMOLED + ultra-low-power FSTN display and rotating crown navigation.",
     "price": 27999,
     "originalPrice": 34999,
+    "rating": 4.8,
+    "reviewCount": 1750,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Mobvoi_Ticwatch_Pro_5%2C_Sandstone.png/960px-Mobvoi_Ticwatch_Pro_5%2C_Sandstone.png"
     ],
@@ -2591,6 +2849,8 @@
     "description": "Compact 0.95-inch color AMOLED fitness tracker offering 5ATM swim tracking, 24/7 heart-rate monitoring, and 20-day battery endurance.",
     "price": 2299,
     "originalPrice": 2499,
+    "rating": 4.1,
+    "reviewCount": 1186,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Mi_Band_4.jpg/960px-Mi_Band_4.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Mi_Band_4_default_face.jpg/960px-Mi_Band_4_default_face.jpg"
@@ -2611,6 +2871,8 @@
     "description": "45MP full-frame CMOS mirrorless camera offering internal 8K RAW video, 20fps electronic shutter, Dual Pixel CMOS AF II, and up to 8-stop in-body stabilization.",
     "price": 319990,
     "originalPrice": 339995,
+    "rating": 4.8,
+    "reviewCount": 956,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Canon_EOS_R5.jpg/960px-Canon_EOS_R5.jpg"
     ],
@@ -2631,6 +2893,8 @@
     "description": "20.1MP low-light full-frame hybrid camera featuring Dual Pixel CMOS AF II, 20fps silent burst shooting, and oversampled 4K 60p 10-bit video.",
     "price": 189990,
     "originalPrice": 215995,
+    "rating": 4.8,
+    "reviewCount": 190,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Canon_EOS_R6_16.jpg/960px-Canon_EOS_R6_16.jpg"
     ],
@@ -2650,6 +2914,8 @@
     "description": "30.3MP full-frame RF-mount mirrorless camera featuring a magnesium alloy weather-sealed body, vari-angle LCD, and multi-function touch bar.",
     "price": 124990,
     "originalPrice": 159990,
+    "rating": 4,
+    "reviewCount": 139,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Canon_EOS_R.jpg/960px-Canon_EOS_R.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Canon_EOS_R_07_sep_2018a.jpg/960px-Canon_EOS_R_07_sep_2018a.jpg"
@@ -2670,6 +2936,8 @@
     "description": "30.4MP full-frame professional DSLR offering 61-point AF, Dual Pixel RAW capture, weather-sealed magnesium body, and DCI 4K video.",
     "price": 209990,
     "originalPrice": 245990,
+    "rating": 4.8,
+    "reviewCount": 1852,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Canon_EOS_5D_Mark_IV_%28Front%29%2C_1803241116%2C_ako.jpg/960px-Canon_EOS_5D_Mark_IV_%28Front%29%2C_1803241116%2C_ako.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Canon_EOS_5D_Mark_IV_%28Rear%29%2C_1803241121%2C_ako.jpg/960px-Canon_EOS_5D_Mark_IV_%28Rear%29%2C_1803241121%2C_ako.jpg"
@@ -2690,6 +2958,8 @@
     "description": "32.5MP APS-C DSLR engineered for wildlife and action with 10fps optical viewfinder shooting and uncropped 4K 30p video.",
     "price": 98990,
     "originalPrice": 109990,
+    "rating": 4.3,
+    "reviewCount": 1145,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Canon_EOS_90D_Body_Front_View.jpg/960px-Canon_EOS_90D_Body_Front_View.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Canon_EOS_90D_Body_Rare_View.jpg/960px-Canon_EOS_90D_Body_Rare_View.jpg"
@@ -2710,6 +2980,8 @@
     "description": "Flagship L-series ultra-fast prime lens engineered for Canon RF mount with ring-type USM autofocus and creamy circular bokeh.",
     "price": 199990,
     "originalPrice": 219995,
+    "rating": 4.9,
+    "reviewCount": 658,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Canon_RF_50mm_F1.2L_USM.jpg/960px-Canon_RF_50mm_F1.2L_USM.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Canon_RF_50mm_F1.2L_USM%2C_with_lens_hood.jpg/960px-Canon_RF_50mm_F1.2L_USM%2C_with_lens_hood.jpg"
@@ -2731,6 +3003,8 @@
     "description": "45.7MP stacked FX mirrorless flagship featuring blackout-free viewfinder, internal 8K 60p N-RAW video, and EXPEED 7 subject detection.",
     "price": 319990,
     "originalPrice": 343995,
+    "rating": 5,
+    "reviewCount": 174,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Nikon_Z8_%2852956802197%29.jpg/960px-Nikon_Z8_%2852956802197%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Nikon_Z_8_27_may_2023b.jpg/960px-Nikon_Z_8_27_may_2023b.jpg"
@@ -2751,6 +3025,8 @@
     "description": "45.7MP high-resolution FX mirrorless camera powered by dual EXPEED 6 processors with 10fps burst and dual CFexpress/SD card slots.",
     "price": 234990,
     "originalPrice": 259990,
+    "rating": 3.7,
+    "reviewCount": 1312,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg/960px-Nikon_Z_7II_with_Nikkor_Z_24-70mm_F4_S_-_by_Henry_S%C3%B6derlund_%2850723434183%29.jpg"
     ],
@@ -2770,6 +3046,8 @@
     "description": "24.5MP BSI full-frame mirrorless all-rounder offering 273-point Hybrid AF, full-pixel readout 4K UHD video, and weather-sealed magnesium build.",
     "price": 139990,
     "originalPrice": 169990,
+    "rating": 4.1,
+    "reviewCount": 579,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Nikon_Z6_Top.jpg/960px-Nikon_Z6_Top.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Nikon_Z6_Rear_Display_and_Controls.jpg/960px-Nikon_Z6_Rear_Display_and_Controls.jpg"
@@ -2790,6 +3068,8 @@
     "description": "Compact 20.9MP DX-format mirrorless camera combining ergonomic deep grip, tilting vlogging monitor, and 11fps continuous shooting.",
     "price": 69990,
     "originalPrice": 85990,
+    "rating": 3.9,
+    "reviewCount": 377,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nikon_Z_50_0.jpg/960px-Nikon_Z_50_0.jpg"
     ],
@@ -2809,6 +3089,8 @@
     "description": "45.7MP FX-format DSLR powerhouse combining ultra-high resolution with 7fps burst (9fps with grip), 153-point AF, and illuminated buttons.",
     "price": 214990,
     "originalPrice": 254990,
+    "rating": 4.8,
+    "reviewCount": 612,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/20171009_D850_front.jpg/960px-20171009_D850_front.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/20171009_D850_rear.jpg/960px-20171009_D850_rear.jpg"
@@ -2829,6 +3111,8 @@
     "description": "24.2MP Exmor R full-frame hybrid camera featuring 693-point phase-detection AF, 10fps silent shooting, and 5-axis in-body stabilization.",
     "price": 189990,
     "originalPrice": 229990,
+    "rating": 4.6,
+    "reviewCount": 2037,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg"
@@ -2849,6 +3133,8 @@
     "description": "24.2MP APS-C interchangeable-lens vlog camera featuring Product Showcase AF, directional 3-capsule mic with windscreen, and vari-angle LCD.",
     "price": 61990,
     "originalPrice": 69990,
+    "rating": 3.4,
+    "reviewCount": 584,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Sony_ZV-E10_with_Sony_E_16-50mm_F3.5-5.6_OSS_PZ_-_by_Henry_S%C3%B6derlund_%2851375243603%29.jpg/960px-Sony_ZV-E10_with_Sony_E_16-50mm_F3.5-5.6_OSS_PZ_-_by_Henry_S%C3%B6derlund_%2851375243603%29.jpg"
     ],
@@ -2868,6 +3154,8 @@
     "description": "Pocket 1-inch sensor creator camera with an 18-50mm f/1.8-4 wide zoom lens, Cinematic Vlog mode, and intelligent 3-capsule microphone.",
     "price": 72990,
     "originalPrice": 79990,
+    "rating": 4,
+    "reviewCount": 641,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sony_ZV-1_II_by_Henry_S%C3%B6derlund.jpg/960px-Sony_ZV-1_II_by_Henry_S%C3%B6derlund.jpg"
     ],
@@ -2887,6 +3175,8 @@
     "description": "40.2MP X-Trans CMOS 5 HR APS-C camera featuring classic shutter/ISO/exposure dials, 7-stop IBIS, and 19 signature Film Simulations.",
     "price": 159990,
     "originalPrice": 169990,
+    "rating": 3.8,
+    "reviewCount": 1550,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Fujifilm_X-T5.jpg/960px-Fujifilm_X-T5.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Fujifilm_X-T5_4_nov_2022a.jpg/960px-Fujifilm_X-T5_4_nov_2022a.jpg"
@@ -2907,6 +3197,8 @@
     "description": "26.1MP X-Trans CMOS 4 hybrid mirrorless featuring a vari-angle touchscreen, 15fps mechanical shutter, and 6.5-stop in-body stabilization.",
     "price": 174990,
     "originalPrice": 199990,
+    "rating": 3.7,
+    "reviewCount": 647,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fujifilm_X-T4_with_Fujinon_XF_16-55mm_F2.8_R_LM_WR_%2849905559928%29.jpg/960px-Fujifilm_X-T4_with_Fujinon_XF_16-55mm_F2.8_R_LM_WR_%2849905559928%29.jpg"
     ],
@@ -2926,6 +3218,8 @@
     "description": "Waterproof GP2-powered action camera capturing 5.3K 60fps and 4K 120fps video with HyperSmooth 4.0 horizon leveling and front color LCD.",
     "price": 29990,
     "originalPrice": 44990,
+    "rating": 4,
+    "reviewCount": 1750,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/GoPro_Hero_10_Black_with_battery_door_open.jpg/960px-GoPro_Hero_10_Black_with_battery_door_open.jpg"
     ],
@@ -2945,6 +3239,8 @@
     "description": "Next-gen 1/1.3-inch sensor action camera with 13.5 stops of dynamic range, dual OLED touchscreens, 20m waterproofing, and 4-hour battery.",
     "price": 36990,
     "originalPrice": 41990,
+    "rating": 4.6,
+    "reviewCount": 773,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/DJI_Osmo_Action_5_Pro_01.jpg/960px-DJI_Osmo_Action_5_Pro_01.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/DJI_Osmo_Action_5_Pro_02.jpg/960px-DJI_Osmo_Action_5_Pro_02.jpg"
@@ -2965,6 +3261,8 @@
     "description": "German-crafted 24MP full-frame fixed-lens compact camera pairing a bright Summilux 28mm f/1.7 ASPH lens with macro focusing ring.",
     "price": 329990,
     "originalPrice": 375000,
+    "rating": 4.2,
+    "reviewCount": 748,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Leica_Q-IMG_9924.JPG/960px-Leica_Q-IMG_9924.JPG",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Leica_Q_with_hood_01.jpg/960px-Leica_Q_with_hood_01.jpg"
@@ -2985,6 +3283,8 @@
     "description": "Weather-sealed Micro Four Thirds flagship featuring 60fps silent electronic burst, 5.5-stop 5-axis IBIS, and Pro Capture buffer.",
     "price": 94990,
     "originalPrice": 129990,
+    "rating": 3.3,
+    "reviewCount": 598,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Olympus_OM-D_E-M1_Mark_II_Geh%C3%A4use-20240116-RM-122742.jpg/960px-Olympus_OM-D_E-M1_Mark_II_Geh%C3%A4use-20240116-RM-122742.jpg"
     ],
@@ -3003,6 +3303,8 @@
     "category": "Monitors",
     "description": "27-inch 5K Retina aluminum reference display featuring 600 nits brightness, P3 wide color, 12MP Center Stage webcam, and six-speaker Spatial Audio.",
     "price": 159900,
+    "rating": 5,
+    "reviewCount": 2253,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Apple_Studio_Display_2024.jpg/960px-Apple_Studio_Display_2024.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Apple_Studio_Display_7671.jpg/960px-Apple_Studio_Display_7671.jpg"
@@ -3022,6 +3324,8 @@
     "category": "Monitors",
     "description": "32-inch 6K Retina XDR reference monitor engineered for HDR grading with 1600 nits peak brightness, 1,000,000:1 contrast, and 10-bit color.",
     "price": 449900,
+    "rating": 3.5,
+    "reviewCount": 1112,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Apple_Pro_Display_XDR_and_Mac_Pro_%282019_model%29_-_1.jpg/960px-Apple_Pro_Display_XDR_and_Mac_Pro_%282019_model%29_-_1.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Apple_Pro_Display_XDR_rear.jpg/960px-Apple_Pro_Display_XDR_rear.jpg"
@@ -3042,6 +3346,8 @@
     "description": "Iconic aluminum and edge-to-edge glass 24-inch LED-backlit IPS display with integrated iSight webcam, speakers, and Mini DisplayPort.",
     "price": 34990,
     "originalPrice": 54900,
+    "rating": 3.4,
+    "reviewCount": 65,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Apple_LED_Cinema_Display_24_inch_monitor.jpg/960px-Apple_LED_Cinema_Display_24_inch_monitor.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Apple_LED_Cinema_Display_24_inch_monitor_rear.jpg/960px-Apple_LED_Cinema_Display_24_inch_monitor_rear.jpg"
@@ -3062,6 +3368,8 @@
     "description": "27-inch 5K IPS creator display offering 99% DCI-P3 color gamut, 500 nits brightness, and single-cable 94W Thunderbolt 3 connectivity.",
     "price": 109990,
     "originalPrice": 124990,
+    "rating": 4.9,
+    "reviewCount": 1834,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/LG_UltraFine_5K_Display.jpg/960px-LG_UltraFine_5K_Display.jpg"
     ],
@@ -3081,6 +3389,8 @@
     "description": "21:9 aspect ratio panoramic IPS monitor crafted for multi-window timelines, financial dashboards, and distraction-free split coding.",
     "price": 36990,
     "originalPrice": 44990,
+    "rating": 4.1,
+    "reviewCount": 247,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/LG_UltraWide_monitors.jpg/960px-LG_UltraWide_monitors.jpg"
     ],
@@ -3100,6 +3410,8 @@
     "description": "High-refresh Nano IPS esports display featuring 1ms GtG response time, Adaptive-Sync compatibility, and narrow three-side bezels.",
     "price": 26990,
     "originalPrice": 34990,
+    "rating": 4.2,
+    "reviewCount": 658,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/LG_%EC%9A%B8%ED%8A%B8%EB%9D%BC%EA%B8%B0%EC%96%B4_%EC%95%9E%EC%84%B8%EC%9B%8C_%EA%B2%8C%EC%9D%B4%EB%B0%8D_%EB%AA%A8%EB%8B%88%ED%84%B0_%EC%88%98%EC%9A%94_%EC%9E%A1%EB%8A%94%EB%8B%A4_-_50396067637.jpg/960px-LG_%EC%9A%B8%ED%8A%B8%EB%9D%BC%EA%B8%B0%EC%96%B4_%EC%95%9E%EC%84%B8%EC%9B%8C_%EA%B2%8C%EC%9D%B4%EB%B0%8D_%EB%AA%A8%EB%8B%88%ED%84%B0_%EC%88%98%EC%9A%94_%EC%9E%A1%EB%8A%94%EB%8B%A4_-_50396067637.jpg"
     ],
@@ -3119,6 +3431,8 @@
     "description": "24-inch 16:10 WUXGA ergonomics-first UltraSharp display with full height, swivel, and portrait-rotation pivot stand plus card reader.",
     "price": 21990,
     "originalPrice": 34990,
+    "rating": 3,
+    "reviewCount": 471,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Dell_2405FPW%2C_Tiger_screen_rotation_-_Flickr_-_Glenn_Gutierrez.jpg/960px-Dell_2405FPW%2C_Tiger_screen_rotation_-_Flickr_-_Glenn_Gutierrez.jpg"
     ],
@@ -3138,6 +3452,8 @@
     "description": "Factory-calibrated Dell UltraSharp IPS monitor engineered for crisp text legibility, narrow borders, and comfortable dual-screen setups.",
     "price": 32990,
     "originalPrice": 39990,
+    "rating": 3.2,
+    "reviewCount": 1098,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/3x_Dell_Ultrasharps.jpg/960px-3x_Dell_Ultrasharps.jpg"
     ],
@@ -3157,6 +3473,8 @@
     "description": "24-inch P-IPS professional graphics monitor covering 98% Adobe RGB with QuickFit virtual scale overlay and hardware 12-bit LUT.",
     "price": 34990,
     "originalPrice": 44990,
+    "rating": 4,
+    "reviewCount": 579,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Asus_ProArt_PA246Q_monitor_2.JPG/960px-Asus_ProArt_PA246Q_monitor_2.JPG",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Asus_ProArt_PA246Q_monitor_3.JPG/960px-Asus_ProArt_PA246Q_monitor_3.JPG"
@@ -3177,6 +3495,8 @@
     "description": "31.5-inch 1800R curved WQHD 144Hz HDR gaming monitor featuring Aura Sync rear lighting and DisplayHDR 400 certification.",
     "price": 42990,
     "originalPrice": 52990,
+    "rating": 3.8,
+    "reviewCount": 455,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/ASUS_ROG_Strix_XG32VQR_monitor.jpg/960px-ASUS_ROG_Strix_XG32VQR_monitor.jpg"
     ],
@@ -3196,6 +3516,8 @@
     "description": "27-inch 2560x1440 PLS wide-viewing-angle workstation display delivering 100% sRGB fidelity and ergonomic pivot adjustment.",
     "price": 24990,
     "originalPrice": 32990,
+    "rating": 3.9,
+    "reviewCount": 1530,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/ASUS_PB278Q_%28PXL_20250914_223256075%29.jpg/960px-ASUS_PB278Q_%28PXL_20250914_223256075%29.jpg"
     ],
@@ -3215,6 +3537,8 @@
     "description": "23.8-inch ultra-slim NearEdgeless QHD IPS monitor delivering 1440p sharpness and minimal desk footprint.",
     "price": 23990,
     "originalPrice": 28990,
+    "rating": 3.9,
+    "reviewCount": 773,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/ThinkVision_X24q-10.jpg/960px-ThinkVision_X24q-10.jpg"
     ],
@@ -3234,6 +3558,8 @@
     "description": "Portable 13.3-inch AH-IPS Gorilla Glass touch monitor designed for dual-screen travel presentations and pen annotation.",
     "price": 19990,
     "originalPrice": 26990,
+    "rating": 3.9,
+    "reviewCount": 512,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lenovo_ThinkVision_LT1423p_Wireless_Touch_Monitor_017_%2813970843995%29.jpg/960px-Lenovo_ThinkVision_LT1423p_Wireless_Touch_Monitor_017_%2813970843995%29.jpg"
     ],
@@ -3253,6 +3579,8 @@
     "description": "34-inch 1800R curved UWQHD 144Hz gaming display featuring SteelSeries GameSense front RGB bar and integrated camera cradle.",
     "price": 54990,
     "originalPrice": 69990,
+    "rating": 4.1,
+    "reviewCount": 511,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/MSI_Optix_MPG341CQR_20190601.jpg/960px-MSI_Optix_MPG341CQR_20190601.jpg"
     ],
@@ -3272,6 +3600,8 @@
     "description": "27-inch 4K QD-OLED high-refresh display delivering infinite OLED contrast, 0.03ms response, and vibrant HDR color volume.",
     "price": 78990,
     "originalPrice": 89990,
+    "rating": 4,
+    "reviewCount": 1380,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Forza_Motorsport_on_MAG_272UP_QD-OLED_X24_at_MSI_booth_20251220.jpg/960px-Forza_Motorsport_on_MAG_272UP_QD-OLED_X24_at_MSI_booth_20251220.jpg"
     ],
@@ -3291,6 +3621,8 @@
     "description": "27-inch 10-bit IPS tactical gaming monitor featuring 95% DCI-P3 coverage, ANC mic jack, and OSD Sidekick hardware controls.",
     "price": 35990,
     "originalPrice": 44990,
+    "rating": 4,
+    "reviewCount": 665,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gigabyte_AORUS_AD27QD_20190601.jpg/960px-Gigabyte_AORUS_AD27QD_20190601.jpg"
     ],
@@ -3310,6 +3642,8 @@
     "description": "Three-sided frameless 27-inch Full HD IPS monitor with Low Blue Mode and Flicker-Free eye protection for home and office desks.",
     "price": 12490,
     "originalPrice": 15990,
+    "rating": 4.5,
+    "reviewCount": 552,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/AOC_27B2H_LCD_MONITOR.jpg/960px-AOC_27B2H_LCD_MONITOR.jpg"
     ],
@@ -3329,6 +3663,8 @@
     "description": "27-inch QHD hardware-calibrating studio monitor with built-in self-calibration swing sensor, 99% Adobe RGB, and shading hood.",
     "price": 129990,
     "originalPrice": 149990,
+    "rating": 4.5,
+    "reviewCount": 797,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Monitor-Eizo-CG277-BK-27inches-01.jpg/960px-Monitor-Eizo-CG277-BK-27inches-01.jpg"
     ],
@@ -3348,6 +3684,8 @@
     "description": "24-inch 2ms Full HD TN monitor featuring Game Mode contrast presets and dual integrated 2W speakers.",
     "price": 11990,
     "originalPrice": 15990,
+    "rating": 3.5,
+    "reviewCount": 1748,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/4/4a/ViewSonic_VX2452mh_monitor_next_to_stand.jpg"
     ],
@@ -3367,6 +3705,8 @@
     "description": "23.5-inch high-contrast VA gaming monitor featuring 5000:1 native contrast ratio and 240Hz Turbo motion blur reduction.",
     "price": 32990,
     "originalPrice": 42990,
+    "rating": 4.7,
+    "reviewCount": 376,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png/960px-EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png"
     ],
@@ -3386,6 +3726,8 @@
     "description": "PlayStation 5 and PC wireless controller featuring immersive dual-actuator haptic feedback, dynamic adaptive triggers, and built-in mic array.",
     "price": 5990,
     "originalPrice": 6390,
+    "rating": 4.4,
+    "reviewCount": 1123,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Playstation_DualSense_Controller.png/960px-Playstation_DualSense_Controller.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/KontrolerDualSense.jpg/960px-KontrolerDualSense.jpg"
@@ -3406,6 +3748,8 @@
     "description": "Iridescent Chroma Pearl edition DualSense controller shifting subtly across warm white and pink tones with full haptic feedback.",
     "price": 6490,
     "originalPrice": 6849,
+    "rating": 3.8,
+    "reviewCount": 802,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/DualSense_Controller_Chroma_Pearl.jpg/960px-DualSense_Controller_Chroma_Pearl.jpg"
     ],
@@ -3424,6 +3768,8 @@
     "description": "Ergonomic PlayStation 4 and PC gamepad featuring an integrated capacitive touchpad, light bar, six-axis motion sensors, and Share button.",
     "price": 4690,
     "originalPrice": 5290,
+    "rating": 3.2,
+    "reviewCount": 835,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/DualShock_4.jpg/960px-DualShock_4.jpg"
     ],
@@ -3442,6 +3788,8 @@
     "description": "Sculpted Xbox Series X|S & PC controller featuring textured grip triggers, hybrid D-pad, dedicated Share button, and USB-C + Bluetooth.",
     "price": 5390,
     "originalPrice": 5890,
+    "rating": 4.3,
+    "reviewCount": 1832,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Xbox_Series_Controller_Carbon_Black.jpg/960px-Xbox_Series_Controller_Carbon_Black.jpg"
     ],
@@ -3460,6 +3808,8 @@
     "description": "Full-size wireless controller featuring HD Rumble, gyro motion aiming, built-in amiibo NFC reader, and 40-hour rechargeable battery.",
     "price": 6499,
     "originalPrice": 7499,
+    "rating": 3,
+    "reviewCount": 237,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/960px-Nintendo-Switch-Pro-Controller-FL.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Nintendo-Switch-Pro-Controller-BR.jpg/960px-Nintendo-Switch-Pro-Controller-BR.jpg"
@@ -3479,6 +3829,8 @@
     "description": "60g featherweight esports wireless mouse combining HERO 2 sensor precision, LIGHTFORCE hybrid optical-mechanical switches, and USB-C charging.",
     "price": 13995,
     "originalPrice": 16995,
+    "rating": 4.9,
+    "reviewCount": 1457,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logitech_Pro_X_Superlight_2_sample_20231216.jpg/960px-Logitech_Pro_X_Superlight_2_sample_20231216.jpg"
     ],
@@ -3498,6 +3850,8 @@
     "description": "Tournament-compact tenkeyless mechanical gaming keyboard featuring detachable micro-USB cable and customizable LIGHTSYNC RGB.",
     "price": 10995,
     "originalPrice": 12995,
+    "rating": 3.3,
+    "reviewCount": 1247,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Logitech_G_PRO_TKL_gaming_keyboard_-_English_%28United_States%29_layout.jpg/960px-Logitech_G_PRO_TKL_gaming_keyboard_-_English_%28United_States%29_layout.jpg"
     ],
@@ -3516,6 +3870,8 @@
     "description": "11-button precision gaming mouse featuring tunable internal weights, dual-mode hyper-fast scroll wheel, and thumb sniper DPI shift.",
     "price": 3995,
     "originalPrice": 4995,
+    "rating": 4.5,
+    "reviewCount": 626,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logitech-g502_%2813971828117%29.jpg"
     ],
@@ -3534,6 +3890,8 @@
     "description": "Ambidextrous flagship wireless gaming mouse with HERO sensor, hyper-fast metal scroll wheel, and optional POWERPLAY wireless charging.",
     "price": 11995,
     "originalPrice": 14995,
+    "rating": 4,
+    "reviewCount": 501,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg/960px-2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg"
     ],
@@ -3552,6 +3910,8 @@
     "description": "Sculpted ergonomic right-handed wireless mouse featuring rubberized side grips, 10g optional weight, and 1ms LIGHTSPEED wireless.",
     "price": 7995,
     "originalPrice": 9995,
+    "rating": 4.9,
+    "reviewCount": 1297,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Logitech%28G703%29_mouse.jpg/960px-Logitech%28G703%29_mouse.jpg"
     ],
@@ -3570,6 +3930,8 @@
     "description": "Dual-motor helical-geared force feedback sim racing wheel wrapped in hand-stitched leather with stainless steel 3-pedal floor unit.",
     "price": 31995,
     "originalPrice": 36995,
+    "rating": 3.3,
+    "reviewCount": 154,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Logitech_G29_steering_wheel.jpg/960px-Logitech_G29_steering_wheel.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Logitech_G29_and_G920_Pedals.jpg/960px-Logitech_G29_and_G920_Pedals.jpg"
@@ -3589,6 +3951,8 @@
     "description": "Classic ergonomic right-handed esports mouse equipped with 16,000 DPI 5G optical sensor, 50M-click mechanical switches, and Chroma RGB.",
     "price": 3999,
     "originalPrice": 5499,
+    "rating": 3,
+    "reviewCount": 29,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg/960px-Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Razer_DeathAdder_Elite-top_PNr%C2%B00466.jpg/960px-Razer_DeathAdder_Elite-top_PNr%C2%B00466.jpg"
@@ -3608,6 +3972,8 @@
     "description": "Full-size mechanical gaming keyboard featuring tactile Razer Green switches, five dedicated macro keys, and audio/USB pass-through.",
     "price": 11999,
     "originalPrice": 14999,
+    "rating": 4.2,
+    "reviewCount": 810,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Razer_Blackwidow_Chroma_1_2017-01-01.jpg/960px-Razer_Blackwidow_Chroma_1_2017-01-01.jpg"
     ],
@@ -3626,6 +3992,8 @@
     "description": "MMO and MOBA ergonomic mouse featuring a 12-button mechanical thumb grid for instant spell, macro, and hotkey execution.",
     "price": 6999,
     "originalPrice": 8999,
+    "rating": 4.2,
+    "reviewCount": 895,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Razer_Naga_Classic.jpg/960px-Razer_Naga_Classic.jpg"
     ],
@@ -3644,6 +4012,8 @@
     "description": "Aircraft-grade aluminum gaming keyboard featuring an integrated OLED Smart Display, clickable metal roller, and magnetic wrist rest.",
     "price": 9999,
     "originalPrice": 12499,
+    "rating": 3.8,
+    "reviewCount": 1338,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/SteelSeries_Apex_5.jpg/960px-SteelSeries_Apex_5.jpg"
     ],
@@ -3662,6 +4032,8 @@
     "description": "Low-latency esports optical mouse engineered for claw and palm grip stability with zero hardware acceleration.",
     "price": 3999,
     "originalPrice": 4999,
+    "rating": 4.6,
+    "reviewCount": 291,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Rival_Mouse_by_SteelSeries%2C_FACEIT_%282018%2C_Cropped%29.jpg/960px-Rival_Mouse_by_SteelSeries%2C_FACEIT_%282018%2C_Cropped%29.jpg"
     ],
@@ -3680,6 +4052,8 @@
     "description": "Tenkeyless brushed anodized aluminum keyboard equipped with genuine Cherry MX mechanical switches and per-key RGB backlighting.",
     "price": 10999,
     "originalPrice": 13499,
+    "rating": 4.5,
+    "reviewCount": 342,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Corsair_K65_1_2017-01-01.jpg/960px-Corsair_K65_1_2017-01-01.jpg"
     ],
@@ -3698,6 +4072,8 @@
     "description": "Portable x86 handheld gaming PC powered by custom AMD Zen 2 + RDNA 2 APU with dual trackpads, gyro aiming, and SteamOS 3.",
     "price": 46990,
     "originalPrice": 52990,
+    "rating": 4.4,
+    "reviewCount": 1552,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Steam_Deck_%28front%29.png/960px-Steam_Deck_%28front%29.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg/960px-Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
@@ -3718,6 +4094,8 @@
     "description": "Windows 11 portable gaming handheld powered by AMD Ryzen Z1 Extreme featuring a 120Hz VRR 500-nit Full HD touchscreen.",
     "price": 54990,
     "originalPrice": 69990,
+    "rating": 3.7,
+    "reviewCount": 1476,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png/960px-ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png"
     ],
@@ -3737,6 +4115,8 @@
     "description": "Tactile studio controller combining 8 customizable LCD keys, a dynamic touch strip, and 4 rotary push-dials for audio and live workflows.",
     "price": 18999,
     "originalPrice": 21999,
+    "rating": 4.3,
+    "reviewCount": 1826,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Elgato_Stream_Deck_%2B.jpg/960px-Elgato_Stream_Deck_%2B.jpg"
     ],
@@ -3755,6 +4135,8 @@
     "description": "Brushless industrial servomotor force-feedback racing wheel with hand-stitched leather rim, magnetic paddles, and T3PA 3-pedal set.",
     "price": 44990,
     "originalPrice": 49990,
+    "rating": 4.1,
+    "reviewCount": 1205,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Thrustmaster_TX_Racing_Wheel_Leather_edition_-_front.jpg/960px-Thrustmaster_TX_Racing_Wheel_Leather_edition_-_front.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Thrustmaster_TX_Racing_Wheel_Leather_edition_-_closeup.jpg/960px-Thrustmaster_TX_Racing_Wheel_Leather_edition_-_closeup.jpg"
@@ -3775,6 +4157,8 @@
     "description": "Standalone VR and full-color passthrough mixed-reality headset powered by Snapdragon XR2 Gen 2 with ultra-slim pancake lenses.",
     "price": 49990,
     "originalPrice": 54990,
+    "rating": 4.1,
+    "reviewCount": 704,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Meta_Quest_3_front_View.jpg/960px-Meta_Quest_3_front_View.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Meta_Quest_3_display_unit.jpg/960px-Meta_Quest_3_display_unit.jpg"
@@ -3795,6 +4179,8 @@
     "description": "Accessible Snapdragon XR2 Gen 2 standalone mixed-reality headset with full-color passthrough and Touch Plus controllers.",
     "price": 32990,
     "originalPrice": 36990,
+    "rating": 4.6,
+    "reviewCount": 715,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Meta_Quest_3S_Display_Unit.jpg/960px-Meta_Quest_3S_Display_Unit.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Meta_Quest_3s_with_controllers.jpg/960px-Meta_Quest_3s_with_controllers.jpg"
@@ -3815,6 +4201,8 @@
     "description": "Dedicated 8-inch 1080p 60Hz PlayStation 5 Remote Play handheld integrating full DualSense adaptive triggers and haptics over Wi-Fi.",
     "price": 18990,
     "originalPrice": 19990,
+    "rating": 4.7,
+    "reviewCount": 194,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/PlayStation_Portal.jpg/960px-PlayStation_Portal.jpg"
     ],
@@ -3833,6 +4221,8 @@
     "description": "Hall-effect joystick and trigger wireless PC/Android controller featuring 1000Hz polling rate and extra L4/R4 fast bumpers.",
     "price": 2999,
     "originalPrice": 3499,
+    "rating": 4.4,
+    "reviewCount": 1859,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/8BitDo_Ultimate_2C_Wireless_Controller_Wukong.jpg/960px-8BitDo_Ultimate_2C_Wireless_Controller_Wukong.jpg"
     ],
@@ -3850,6 +4240,8 @@
     "category": "Speakers",
     "description": "Acoustically transparent mesh smart speaker with a 4-inch high-excursion woofer, five beamforming tweeters, room sensing, and Spatial Audio.",
     "price": 32900,
+    "rating": 4.7,
+    "reviewCount": 151,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/HomePod_2024.jpg/960px-HomePod_2024.jpg"
     ],
@@ -3868,6 +4260,8 @@
     "description": "Compact 3.3-inch spherical smart speaker engineered with an acoustic waveguide for 360-degree computational audio and Thread smart-home hub.",
     "price": 9900,
     "originalPrice": 10900,
+    "rating": 3.7,
+    "reviewCount": 1287,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/HomePod_mini_%28Orange%29.jpg/960px-HomePod_mini_%28Orange%29.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Apple_HomePod_mini.jpg/960px-Apple_HomePod_mini.jpg"
@@ -3887,6 +4281,8 @@
     "description": "Humidity-resistant compact Wi-Fi speaker powered by two Class-D amplifiers with Trueplay room tuning and Apple AirPlay 2.",
     "price": 17999,
     "originalPrice": 19999,
+    "rating": 4.9,
+    "reviewCount": 435,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Sonos_One_SL_Speaker.jpg/960px-Sonos_One_SL_Speaker.jpg"
     ],
@@ -3905,6 +4301,8 @@
     "description": "Six-driver studio-grade Wi-Fi speaker featuring three mid-woofers, three tweeters, touch controls, and 3.5mm analog line-in.",
     "price": 49999,
     "originalPrice": 54999,
+    "rating": 3.6,
+    "reviewCount": 287,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Sonos_PLAY5_Wireless_speaker.jpeg/960px-Sonos_PLAY5_Wireless_speaker.jpeg"
     ],
@@ -3923,6 +4321,8 @@
     "description": "Compact humidity-resistant Wi-Fi speaker delivering deep low-end punch from two custom-tuned Class-D drivers.",
     "price": 15999,
     "originalPrice": 18999,
+    "rating": 4.3,
+    "reviewCount": 1528,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Sonos_PLAY_1_wireless_speaker.jpg/960px-Sonos_PLAY_1_wireless_speaker.jpg"
     ],
@@ -3941,6 +4341,8 @@
     "description": "Massive 3-way acoustic party speaker featuring an integrated metal handle, built-in subwoofer, IP67 waterproofing, and 24-hour battery.",
     "price": 39999,
     "originalPrice": 49999,
+    "rating": 5,
+    "reviewCount": 1830,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/JBL_Boombox3.jpg/960px-JBL_Boombox3.jpg"
     ],
@@ -3960,6 +4362,8 @@
     "description": "High-output IPX7 waterproof outdoor speaker delivering signature monstrous JBL bass and a built-in USB powerbank.",
     "price": 31999,
     "originalPrice": 39999,
+    "rating": 3.6,
+    "reviewCount": 1766,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/JBL_Boombox_2_1v2.jpg/960px-JBL_Boombox_2_1v2.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/JBL_Boombox_2_2v2.jpg/960px-JBL_Boombox_2_2v2.jpg"
@@ -3979,6 +4383,8 @@
     "description": "360-degree transparent LED lightshow Bluetooth speaker pairing an up-firing woofer and bottom passive radiator with IP67 durability.",
     "price": 22999,
     "originalPrice": 26999,
+    "rating": 3.7,
+    "reviewCount": 771,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/JBL_Pulse_5_Portable_Bluetooth_Speaker.jpg/960px-JBL_Pulse_5_Portable_Bluetooth_Speaker.jpg"
     ],
@@ -3998,6 +4404,8 @@
     "description": "Rugged fabric IPX7 speaker housing a 7500mAh battery for 20-hour music playback and simultaneous USB smartphone charging.",
     "price": 11999,
     "originalPrice": 15999,
+    "rating": 3.9,
+    "reviewCount": 1310,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/JBL_Charge_4_1v2.jpg/960px-JBL_Charge_4_1v2.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/JBL_Charge_4_2v2.jpg/960px-JBL_Charge_4_2v2.jpg"
@@ -4018,6 +4426,8 @@
     "description": "All-purpose stereo cylinder speaker offering dual external passive bass radiators, IPX7 immersion proofing, and 12-hour runtime.",
     "price": 7499,
     "originalPrice": 9999,
+    "rating": 3.7,
+    "reviewCount": 689,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/JBL_Flip_4.jpg/960px-JBL_Flip_4.jpg"
     ],
@@ -4037,6 +4447,8 @@
     "description": "Pocket carabiner outdoor speaker featuring a wide-opening clip, 7W JBL Pro Sound, Auracast multi-speaker pairing, and IP67 rating.",
     "price": 4999,
     "originalPrice": 6999,
+    "rating": 3.7,
+    "reviewCount": 188,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/JBL_Clip_5_Gray.jpg/960px-JBL_Clip_5_Gray.jpg"
     ],
@@ -4056,6 +4468,8 @@
     "description": "Powder-coated steel grille and silicone outdoor speaker with PositionIQ orientation sensing and IP67 floatable waterproofing.",
     "price": 14900,
     "originalPrice": 15900,
+    "rating": 4.2,
+    "reviewCount": 199,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Bose_SoundLink_Flex_Speaker.jpg/960px-Bose_SoundLink_Flex_Speaker.jpg"
     ],
@@ -4075,6 +4489,8 @@
     "description": "Pocket-sized tear-resistant silicone strap speaker delivering crisp balanced acoustics and IP67 waterproof durability.",
     "price": 10900,
     "originalPrice": 11900,
+    "rating": 4.5,
+    "reviewCount": 748,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Bose_SoundLink_Micro.jpg/960px-Bose_SoundLink_Micro.jpg"
     ],
@@ -4094,6 +4510,8 @@
     "description": "Anodized single-piece aluminum Bluetooth speaker famous for full-bodied low frequencies from dual passive radiators.",
     "price": 16900,
     "originalPrice": 19900,
+    "rating": 3.4,
+    "reviewCount": 1105,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BOSE_SoundLink_mini.jpg/960px-BOSE_SoundLink_mini.jpg"
     ],
@@ -4112,6 +4530,8 @@
     "description": "Two custom drivers pointing in opposite directions bounce wall-to-wall stereo sound alongside a front color LCD album display.",
     "price": 38900,
     "originalPrice": 44900,
+    "rating": 4.5,
+    "reviewCount": 73,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Bose_Home_Speaker_500.jpg/960px-Bose_Home_Speaker_500.jpg"
     ],
@@ -4130,6 +4550,8 @@
     "description": "Compact anodized aluminum smart speaker radiating 360-degree bass-rich sound with six physical top preset buttons.",
     "price": 25900,
     "originalPrice": 29900,
+    "rating": 4.1,
+    "reviewCount": 956,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Bose_Home_Speaker_300.jpg/960px-Bose_Home_Speaker_300.jpg"
     ],
@@ -4148,6 +4570,8 @@
     "description": "Recycled acoustic-fabric smart speaker pairing a 75mm woofer and 19mm tweeter with ambient-noise-aware EQ tuning.",
     "price": 7999,
     "originalPrice": 9999,
+    "rating": 4.7,
+    "reviewCount": 1415,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Nest_Audio.jpg/960px-Google_Nest_Audio.jpg"
     ],
@@ -4166,6 +4590,8 @@
     "description": "Far-field 7-microphone Alexa smart speaker featuring dedicated 2.5-inch woofer and 0.6-inch tweeter with Dolby audio.",
     "price": 6999,
     "originalPrice": 9999,
+    "rating": 4.7,
+    "reviewCount": 642,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Echo_2nd_gen.jpg/960px-Amazon_Echo_2nd_gen.jpg"
     ],
@@ -4184,6 +4610,8 @@
     "description": "THX-certified 505W RMS 5.1 surround speaker system featuring a 10-inch long-throw subwoofer and digital SoundTouch control pod.",
     "price": 29995,
     "originalPrice": 36995,
+    "rating": 3.7,
+    "reviewCount": 153,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Logitech_Z-5500_surround_speakers.jpg/960px-Logitech_Z-5500_surround_speakers.jpg"
     ],
@@ -4202,6 +4630,8 @@
     "description": "Pocket IP67 waterproof and dustproof outdoor speaker that floats on water with up to 20-hour single-charge battery life.",
     "price": 2499,
     "originalPrice": 3299,
+    "rating": 4.8,
+    "reviewCount": 408,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Anker_Soundcore_Select_4_Go.jpg/960px-Anker_Soundcore_Select_4_Go.jpg"
     ],
@@ -4221,6 +4651,8 @@
     "description": "Ergonomic flagship productivity mouse featuring an 8000 DPI Darkfield glass-tracking sensor, Quiet Click switches, and MagSpeed scroll wheel.",
     "price": 9495,
     "originalPrice": 10995,
+    "rating": 5,
+    "reviewCount": 930,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Logitech_MX_Master_3S_HS05.jpg/960px-Logitech_MX_Master_3S_HS05.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Logitech_MX_Master_3S_HS03.jpg/960px-Logitech_MX_Master_3S_HS03.jpg"
@@ -4241,6 +4673,8 @@
     "description": "Precision metal-plate wireless keyboard with spherically dished Perfect Stroke keys, hand-proximity backlighting, and multi-OS layout.",
     "price": 10495,
     "originalPrice": 12495,
+    "rating": 4.5,
+    "reviewCount": 1819,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg/960px-Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg"
     ],
@@ -4260,6 +4694,8 @@
     "description": "1080p USB-C desktop webcam featuring RightLight 2 auto-light correction, integrated privacy shutter, and noise-reducing mic.",
     "price": 5495,
     "originalPrice": 6995,
+    "rating": 4.1,
+    "reviewCount": 1427,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Logitech_Brio_301_webcam_HS1.jpg/960px-Logitech_Brio_301_webcam_HS1.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Logitech_Brio_301_webcam_HS2.jpg/960px-Logitech_Brio_301_webcam_HS2.jpg"
@@ -4280,6 +4716,8 @@
     "description": "Full HD glass-lens streaming webcam capable of smooth 720p 60fps capture, stereo mics, and standard tripod mounting.",
     "price": 8495,
     "originalPrice": 10495,
+    "rating": 3.2,
+    "reviewCount": 490,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Webcam_%28Logitech_c922%29.jpg/960px-Webcam_%28Logitech_c922%29.jpg"
     ],
@@ -4299,6 +4737,8 @@
     "description": "Compact anodized aluminum wireless scissor-switch keyboard delivering crisp low-profile typing and month-long battery life.",
     "price": 9500,
     "originalPrice": 9900,
+    "rating": 4.6,
+    "reviewCount": 1552,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Apple_Magic_Keyboard_-_US.jpg/960px-Apple_Magic_Keyboard_-_US.jpg"
     ],
@@ -4317,6 +4757,8 @@
     "description": "Seamless Multi-Touch wireless mouse supporting intuitive swipe and scroll gestures across macOS workspaces.",
     "price": 7500,
     "originalPrice": 7900,
+    "rating": 3.7,
+    "reviewCount": 1577,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg/960px-Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg"
     ],
@@ -4335,6 +4777,8 @@
     "description": "Edge-to-edge Force Touch glass trackpad sensing subtle pressure differences for timeline scrubbing, drawing, and Multi-Touch gestures.",
     "price": 12500,
     "originalPrice": 13500,
+    "rating": 3.7,
+    "reviewCount": 1840,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Magic_Trackpad_2.jpg/960px-Magic_Trackpad_2.jpg"
     ],
@@ -4353,6 +4797,8 @@
     "description": "IP65 water/dust-resistant ruggedized USB 3.2 Gen 2 portable NVMe SSD sustaining up to 1050MB/s read speeds in elastomer armor.",
     "price": 32999,
     "originalPrice": 39999,
+    "rating": 5,
+    "reviewCount": 1851,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg"
@@ -4373,6 +4819,8 @@
     "description": "PCIe 4.0 x4 internal NVMe M.2 2280 solid-state drive delivering up to 7,000 MB/s sequential read speeds for workstations and PS5.",
     "price": 9499,
     "originalPrice": 12999,
+    "rating": 4.3,
+    "reviewCount": 1628,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg/960px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
     ],
@@ -4392,6 +4840,8 @@
     "description": "Pocket-sized forged silicon-cased NVMe portable drive featuring a built-in carabiner loop and IP65 water and dust resistance.",
     "price": 9999,
     "originalPrice": 13500,
+    "rating": 3.7,
+    "reviewCount": 153,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/SanDisk_Extreme_Portable_SSD_1_TB_-_front_view.jpg/960px-SanDisk_Extreme_Portable_SSD_1_TB_-_front_view.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg/960px-SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg"
@@ -4412,6 +4862,8 @@
     "description": "Full-size CNC machined aluminum custom mechanical keyboard featuring double-gasket mount, hot-swappable PCB, and QMK/VIA firmware.",
     "price": 17999,
     "originalPrice": 19999,
+    "rating": 3.6,
+    "reviewCount": 972,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Keychron-q6-whacky-ozzy_%2852978547316%29.jpg/960px-Keychron-q6-whacky-ozzy_%2852978547316%29.jpg"
     ],
@@ -4431,6 +4883,8 @@
     "description": "Ultra-slim 18mm aircraft-aluminum wireless Bluetooth mechanical keyboard with low-profile blue switches and Mac/Windows keycaps.",
     "price": 7499,
     "originalPrice": 8999,
+    "rating": 4.8,
+    "reviewCount": 573,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Keychron_K1_v2_TKL_blue_switches.jpg/960px-Keychron_K1_v2_TKL_blue_switches.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Keychron_K1_v2_TKL_side_view.jpg/960px-Keychron_K1_v2_TKL_side_view.jpg"
@@ -4450,6 +4904,8 @@
     "description": "Minimalist 60% UNIX-layout Topre electrostatic capacitive keyboard combining silenced 45g tactile switches with 4-device Bluetooth.",
     "price": 26990,
     "originalPrice": 29990,
+    "rating": 4.6,
+    "reviewCount": 1750,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/HHKB_Pro_Hybrid_Type-S.jpg/960px-HHKB_Pro_Hybrid_Type-S.jpg"
     ],
@@ -4468,6 +4924,8 @@
     "description": "Professional creative drawing tablet pairing the battery-free 8192-level Pro Pen 2 with ExpressKeys, Touch Ring, and Bluetooth.",
     "price": 29990,
     "originalPrice": 34990,
+    "rating": 4.1,
+    "reviewCount": 807,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Wacom_Intuos_Pro.jpg/960px-Wacom_Intuos_Pro.jpg"
     ],
@@ -4486,6 +4944,8 @@
     "description": "Slim 8.8mm beginner creative pen tablet featuring 4096 pressure levels, built-in pen tray, and four customizable ExpressKeys.",
     "price": 7990,
     "originalPrice": 9990,
+    "rating": 4.8,
+    "reviewCount": 1161,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Wacom_Intuos_S.jpg/960px-Wacom_Intuos_S.jpg"
     ],
@@ -4504,6 +4964,8 @@
     "description": "Hardware two-factor and passkey security token supporting FIDO2/WebAuthn, PIV, and OpenPGP over USB-C and tap-to-authenticate NFC.",
     "price": 5999,
     "originalPrice": 6999,
+    "rating": 4.6,
+    "reviewCount": 948,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/YubiKey_5C_NFC.jpg/960px-YubiKey_5C_NFC.jpg"
     ],
@@ -4522,6 +4984,8 @@
     "description": "Compact 5-port desktop USB charging hub featuring PowerIQ and VoltageBoost adaptive charging across phones, tablets, and accessories.",
     "price": 2999,
     "originalPrice": 3799,
+    "rating": 4.9,
+    "reviewCount": 779,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg/960px-Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg/960px-Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg"
@@ -4541,6 +5005,8 @@
     "description": "Plug-and-play USB 3.0 textured portable external hard drive offering effortless drag-and-drop backup for Windows and Mac.",
     "price": 6299,
     "originalPrice": 7499,
+    "rating": 3.5,
+    "reviewCount": 950,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Seagate_SRD0NF1_portable_hard_drive_HS1.jpg/960px-Seagate_SRD0NF1_portable_hard_drive_HS1.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Seagate_SRD0NF1_portable_hard_drive_HS2.jpg/960px-Seagate_SRD0NF1_portable_hard_drive_HS2.jpg"
@@ -4560,6 +5026,8 @@
     "description": "Compact external portable USB 3.0 hard drive featuring 256-bit AES hardware encryption and automatic backup software support.",
     "price": 5499,
     "originalPrice": 6799,
+    "rating": 3.5,
+    "reviewCount": 1821,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg/960px-WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg"
     ],
@@ -4578,6 +5046,8 @@
     "description": "2.5-inch Micron 3D NAND SATA III internal SSD featuring Dynamic Write Acceleration and power-loss immunity protection.",
     "price": 4499,
     "originalPrice": 6499,
+    "rating": 3.5,
+    "reviewCount": 1648,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Crucial_SSD_MX300_525GB-8478.jpg/960px-Crucial_SSD_MX300_525GB-8478.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Crucial_SSD_MX300_525GB-8479.jpg/960px-Crucial_SSD_MX300_525GB-8479.jpg"
@@ -4597,6 +5067,8 @@
     "description": "Single-sided M.2 2280 PCIe 4.0 x4 NVMe SSD tailored for thin laptops and compact SFF desktops requiring 2TB capacity.",
     "price": 10999,
     "originalPrice": 14999,
+    "rating": 4.8,
+    "reviewCount": 49,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2023_Dysk_SSD_Kingston_NV2_2TB.jpg/960px-2023_Dysk_SSD_Kingston_NV2_2TB.jpg"
     ],
@@ -4615,6 +5087,8 @@
     "description": "Tri-capsule studio USB condenser mic offering four pickup patterns (cardioid, bidirectional, omnidirectional, stereo) and zero-latency headphone monitor.",
     "price": 10995,
     "originalPrice": 12995,
+    "rating": 4.2,
+    "reviewCount": 896,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Blue_Yeti_Blackout_USB_microphone_%2851844234538%29.jpg/960px-Blue_Yeti_Blackout_USB_microphone_%2851844234538%29.jpg"
     ],
@@ -4633,6 +5107,8 @@
     "description": "Compact cardioid USB-C condenser microphone featuring a 360-degree swing mount, magnetic desk stand, and built-in pop filter.",
     "price": 8990,
     "originalPrice": 10490,
+    "rating": 4.5,
+    "reviewCount": 1803,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rode_NT-USB_Mini_microphone_001.jpg/960px-Rode_NT-USB_Mini_microphone_001.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Rode_NT-USB_Mini_microphone_002.jpg/960px-Rode_NT-USB_Mini_microphone_002.jpg"
@@ -4652,6 +5128,8 @@
     "description": "Ultra-low-latency USB 3.0 HDMI capture dongle turning mirrorless, DSLR, or action cameras into crisp 4K 30fps / 1080p 60fps webcams.",
     "price": 10999,
     "originalPrice": 12999,
+    "rating": 4.1,
+    "reviewCount": 1806,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Elgato_Cam_Link_-_top.jpg/960px-Elgato_Cam_Link_-_top.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Elgato_Cam_Link_-_back.jpg/960px-Elgato_Cam_Link_-_back.jpg"
@@ -4671,6 +5149,8 @@
     "description": "Dual-slot UHS-I USB-C memory card reader supporting simultaneous SD and microSD transfers up to 5Gbps on laptops and tablets.",
     "price": 1199,
     "originalPrice": 1599,
+    "rating": 4,
+    "reviewCount": 1496,
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/UGREEN_SD_Card_Reader.jpg/960px-UGREEN_SD_Card_Reader.jpg"
     ],

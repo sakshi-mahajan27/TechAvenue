@@ -1,13 +1,14 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import type {
-  ApiSuccess,
-  BrandsData,
-  CategoriesData,
-  ProductBatchData,
-  ProductCategory,
-  ProductDetailData,
-  ProductListData,
+import {
+  PRODUCT_SORT_OPTIONS,
+  type ApiSuccess,
+  type BrandsData,
+  type CategoriesData,
+  type ProductBatchData,
+  type ProductCategory,
+  type ProductDetailData,
+  type ProductListData,
 } from "@techavenue/shared";
 import { parseWithSchema } from "../middleware/validate.js";
 import * as productService from "../services/productService.js";
@@ -77,8 +78,8 @@ const productListQuerySchema = z
       .max(100, "Search query must be at most 100 characters")
       .optional(),
     sort: z
-      .enum(["price-asc", "price-desc"], {
-        message: "sort must be 'price-asc' or 'price-desc'",
+      .enum(PRODUCT_SORT_OPTIONS, {
+        message: `sort must be one of: ${PRODUCT_SORT_OPTIONS.join(", ")}`,
       })
       .optional(),
     featured: z

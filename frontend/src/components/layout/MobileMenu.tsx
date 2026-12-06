@@ -80,7 +80,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             onClick={onClose}
             className="font-heading text-xl font-bold tracking-tight text-primary"
           >
-            TechAvenue<span className="text-brand">.</span>
+            TechAvenue
           </Link>
           <button
             type="button"

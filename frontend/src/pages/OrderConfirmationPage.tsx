@@ -16,6 +16,7 @@ import { formatDate } from "../utils/formatDate";
 import { handleProductImageError } from "../utils/productImage";
 import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
+import { ProductLink } from "../components/product/ProductLink";
 
 interface OrderLocationState {
   order?: Order;
@@ -203,8 +204,8 @@ export function OrderConfirmationPage() {
                 className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <Link
-                    to={`/products/${encodeURIComponent(item.productId)}`}
+                  <ProductLink
+                    productId={item.productId}
                     className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-background p-1.5"
                   >
                     <img
@@ -213,14 +214,14 @@ export function OrderConfirmationPage() {
                       onError={handleProductImageError}
                       className="h-full w-full object-contain"
                     />
-                  </Link>
+                  </ProductLink>
                   <div className="min-w-0">
-                    <Link
-                      to={`/products/${encodeURIComponent(item.productId)}`}
+                    <ProductLink
+                      productId={item.productId}
                       className="block truncate font-heading text-sm font-semibold text-primary hover:text-brand sm:text-base"
                     >
                       {item.name}
-                    </Link>
+                    </ProductLink>
                     <p className="mt-0.5 text-xs text-secondary sm:text-sm">
                       {formatCurrency(item.unitPrice)} &times; {item.quantity}
                     </p>

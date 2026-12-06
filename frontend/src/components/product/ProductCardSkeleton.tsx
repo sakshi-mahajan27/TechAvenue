@@ -22,6 +22,7 @@ export function ProductCardSkeleton() {
       </div>
 
       <div className="mt-4 flex flex-col gap-3 border-t border-border pt-3">
+        <div className="h-3.5 w-28 rounded bg-muted/60" />
         <div className="h-5 w-24 rounded bg-muted/80" />
         <div className="h-8 w-full rounded-md bg-muted/70" />
       </div>

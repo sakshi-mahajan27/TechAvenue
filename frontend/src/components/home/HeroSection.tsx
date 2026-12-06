@@ -7,6 +7,7 @@ import {
   getPrimaryProductImage,
   handleProductImageError,
 } from "../../utils/productImage";
+import { ProductLink } from "../product/ProductLink";
 
 export interface HeroSectionProps {
   spotlightProduct?: Product;
@@ -24,9 +25,9 @@ export function HeroSection({ spotlightProduct }: HeroSectionProps) {
             </p>
 
             <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-primary sm:text-5xl lg:text-6xl">
-              Technology<span className="text-brand">.</span>
+              Technology
               <br />
-              Redefined<span className="text-brand">.</span>
+              Redefined
             </h1>
           </div>
 
@@ -66,8 +67,8 @@ export function HeroSection({ spotlightProduct }: HeroSectionProps) {
             style={{ animationDelay: "720ms" }}
           >
             {spotlightProduct ? (
-              <Link
-                to={`/products/${spotlightProduct.id}`}
+              <ProductLink
+                productId={spotlightProduct.id}
                 className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
               >
                 <div className="aspect-square w-full overflow-hidden rounded-lg border border-border bg-surface p-4">
@@ -96,11 +97,11 @@ export function HeroSection({ spotlightProduct }: HeroSectionProps) {
                     {formatCurrency(spotlightProduct.price)}
                   </p>
                 </div>
-              </Link>
+              </ProductLink>
             ) : (
               <div className="flex aspect-square flex-col items-center justify-center rounded-lg border border-border bg-surface p-8 text-center">
                 <p className="font-heading text-2xl font-bold text-primary">
-                  Noir &amp; Ruby<span className="text-brand">.</span>
+                  Noir &amp; Ruby
                 </p>
                 <p className="mt-2 text-sm text-secondary">
                   Precision electronics curated for modern workflows.
