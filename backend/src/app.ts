@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cookieParser from "cookie-parser";
+import type { ApiSuccess } from "@techavenue/shared";
 import { env } from "./config/env.js";
 import {
   loadOrdersFromFile,
@@ -31,6 +32,16 @@ export function createApp(): Express {
 
   app.use(express.json());
   app.use(cookieParser());
+
+  app.get(
+    "/api/health",
+    (_req: Request, res: Response<ApiSuccess<{ status: string }>>) => {
+      res.status(200).json({
+        success: true,
+        data: { status: "ok" },
+      });
+    }
+  );
 
   app.use("/api/auth", authRouter);
   app.use("/api/orders", orderRouter);
