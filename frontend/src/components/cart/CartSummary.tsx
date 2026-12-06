@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "../common/Button";
@@ -28,7 +27,7 @@ export function CartSummary({
   const isCheckoutDisabled = itemCount === 0 || isResolving;
 
   return (
-    <aside className="rounded-xl border border-border bg-surface p-5 sm:p-6 lg:sticky lg:top-6">
+    <aside className="rounded-xl border border-border bg-surface p-5 sm:p-6">
       <h2 className="font-heading text-lg font-bold text-primary">
         Order Summary
       </h2>
@@ -60,7 +59,10 @@ export function CartSummary({
         <span className="font-heading text-base font-semibold text-primary">
           Total
         </span>
-        <span className="font-heading text-xl font-bold text-primary">
+        <span
+          key={total}
+          className="animate-swap-in font-heading text-xl font-bold text-primary"
+        >
           {formatCurrency(total)}
         </span>
       </div>

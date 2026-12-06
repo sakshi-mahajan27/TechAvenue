@@ -1,0 +1,30 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { readThemeFromStorage, type ThemeMode } from "../../utils/storage";
+import type { RootState } from "../store";
+
+export interface ThemeState {
+  mode: ThemeMode;
+}
+
+const initialState: ThemeState = {
+  mode: readThemeFromStorage(),
+};
+
+const themeSlice = createSlice({
+  name: "theme",
+  initialState,
+  reducers: {
+    setTheme(state, action: PayloadAction<ThemeMode>) {
+      state.mode = action.payload;
+    },
+    toggleTheme(state) {
+      state.mode = state.mode === "dark" ? "light" : "dark";
+    },
+  },
+});
+
+export const { setTheme, toggleTheme } = themeSlice.actions;
+
+export const selectThemeMode = (state: RootState) => state.theme.mode;
+
+export default themeSlice.reducer;

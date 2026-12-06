@@ -17,7 +17,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-brand text-button-text hover:bg-brand-hover border border-transparent",
   secondary:
-    "bg-charcoal text-porcelain hover:bg-noir border border-transparent",
+    "bg-charcoal text-porcelain hover:bg-noir border border-transparent dark:border-border dark:hover:bg-muted",
   outline:
     "bg-surface text-primary border border-border hover:border-primary hover:bg-muted/40",
 };
@@ -46,7 +46,7 @@ export function Button({
       type={type}
       disabled={isDisabled}
       className={[
-        "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150",
+        "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 ease-out active:scale-[0.98] motion-reduce:transform-none",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:cursor-not-allowed disabled:opacity-55",
         VARIANT_CLASSES[variant],

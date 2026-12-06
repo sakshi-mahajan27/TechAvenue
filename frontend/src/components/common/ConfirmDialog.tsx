@@ -59,12 +59,12 @@ export function ConfirmDialog({
       aria-describedby={messageId}
     >
       <div
-        className="fixed inset-0 bg-noir/60 backdrop-blur-[1px]"
+        className="animate-fade-in fixed inset-0 bg-noir/60 backdrop-blur-[1px]"
         onClick={onCancel}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-xl">
+      <div className="animate-page-enter relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-error/10 text-error">

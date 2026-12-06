@@ -25,12 +25,15 @@ import productReducer, {
   loadProducts,
 } from "./slices/productSlice";
 import checkoutReducer, { resetCheckout } from "./slices/checkoutSlice";
+import themeReducer, { setTheme, toggleTheme } from "./slices/themeSlice";
 import { setUnauthorizedHandler } from "../services/api";
 import {
   mergeCartItems,
   readCartFromStorage,
   removeCartFromStorage,
   writeCartToStorage,
+  writeThemeToStorage,
+  type ThemeMode,
 } from "../utils/storage";
 
 const cartPersistenceMiddleware = createListenerMiddleware();
@@ -41,6 +44,7 @@ export const store = configureStore({
     products: productReducer,
     cart: cartReducer,
     checkout: checkoutReducer,
+    theme: themeReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(cartPersistenceMiddleware.middleware),
@@ -144,6 +148,25 @@ cartPersistenceMiddleware.startListening({
     const guestCart = readCartFromStorage(null);
     listenerApi.dispatch(setCartItems(guestCart));
     listenerApi.dispatch(resetCheckout());
+  },
+});
+
+function applyThemeToDocument(mode: ThemeMode): void {
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.toggle("dark", mode === "dark");
+  }
+}
+
+applyThemeToDocument(store.getState().theme.mode);
+
+// Persist theme changes outside reducers and sync root <html> dark class
+cartPersistenceMiddleware.startListening({
+  matcher: isAnyOf(setTheme, toggleTheme),
+  effect: (_action, listenerApi) => {
+    const state = listenerApi.getState() as RootState;
+    const mode = state.theme.mode;
+    applyThemeToDocument(mode);
+    writeThemeToStorage(mode);
   },
 });
 

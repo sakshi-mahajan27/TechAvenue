@@ -5,6 +5,7 @@ import type { Product } from "@techavenue/shared";
 import { Loader } from "../common/Loader";
 import { ErrorState } from "../common/ErrorState";
 import { ProductCard } from "../product/ProductCard";
+import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
 
 export interface FeaturedProductsProps {
   products: Product[];
@@ -20,14 +21,21 @@ export function FeaturedProducts({
   onRetry,
 }: FeaturedProductsProps) {
   const displayProducts = products.slice(0, 8);
+  const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
 
   return (
     <section
+      ref={ref}
       id="featured-products"
       className="border-t border-border bg-surface/50"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+        <div
+          className={[
+            "flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end",
+            isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
+          ].join(" ")}
+        >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
               Curated Selection
@@ -60,8 +68,19 @@ export function FeaturedProducts({
 
         {!isLoading && !error && (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {displayProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {displayProducts.map((product, index) => (
+              <div
+                key={product.id}
+                style={
+                  isRevealed ? { animationDelay: `${index * 220}ms` } : undefined
+                }
+                className={[
+                  "h-full",
+                  isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
+                ].join(" ")}
+              >
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
         )}

@@ -4,17 +4,23 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBagShopping,
   faBars,
+  faMoon,
+  faSun,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
-import { useAppSelector } from "../../store/hooks";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { selectAuthUser } from "../../store/slices/authSlice";
 import { selectCartItemCount } from "../../store/slices/cartSlice";
+import { selectThemeMode, toggleTheme } from "../../store/slices/themeSlice";
 import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dispatch = useAppDispatch();
   const user = useAppSelector(selectAuthUser);
   const cartItemCount = useAppSelector(selectCartItemCount);
+  const themeMode = useAppSelector(selectThemeMode);
+  const isDark = themeMode === "dark";
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
@@ -23,7 +29,10 @@ export function Navbar() {
     ].join(" ");
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header
+      style={{ viewTransitionName: "site-navbar" }}
+      className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm transition-colors duration-200"
+    >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <div className="flex items-center gap-10">
           <Link
@@ -43,21 +52,36 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-all duration-200 ease-out hover:border-primary hover:bg-muted/60 active:scale-95 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <FontAwesomeIcon
+              icon={isDark ? faSun : faMoon}
+              className="text-base transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none"
+              aria-hidden="true"
+            />
+          </button>
+
           <Link
             to="/cart"
-            className="inline-flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="group inline-flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <span className="relative inline-flex items-center justify-center">
               <FontAwesomeIcon
                 icon={faBagShopping}
-                className="text-lg"
+                className="text-lg transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none"
                 aria-hidden="true"
               />
               {cartItemCount > 0 && (
                 <span
+                  key={cartItemCount}
                   aria-label={`${cartItemCount} items in cart`}
-                  className="absolute -right-2 -top-2 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-button-text"
+                  className="animate-badge-pop absolute -right-2 -top-2 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-button-text"
                 >
                   {cartItemCount}
                 </span>
@@ -70,11 +94,11 @@ export function Navbar() {
             <>
               <Link
                 to="/profile"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="group inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors duration-200 hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <FontAwesomeIcon
                   icon={faUser}
-                  className="text-base text-accent"
+                  className="text-base text-accent transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none"
                   aria-hidden="true"
                 />
                 <span>{user.firstName}</span>
@@ -84,11 +108,11 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="group inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-primary transition-colors duration-200 hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <FontAwesomeIcon
                   icon={faUser}
-                  className="text-base"
+                  className="text-base transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none"
                   aria-hidden="true"
                 />
                 <span>Sign In</span>
@@ -96,7 +120,7 @@ export function Navbar() {
 
               <Link
                 to="/register"
-                className="inline-flex items-center rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                className="inline-flex items-center rounded-lg bg-brand px-4 py-1.5 text-sm font-medium text-button-text transition-all duration-200 ease-out hover:bg-brand-hover active:scale-[0.98] motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 Register
               </Link>
@@ -104,15 +128,30 @@ export function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={mobileMenuOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
-        >
-          <FontAwesomeIcon icon={faBars} className="text-xl" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <FontAwesomeIcon
+              icon={isDark ? faSun : faMoon}
+              className="text-lg"
+              aria-hidden="true"
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <FontAwesomeIcon icon={faBars} className="text-xl" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <MobileMenu

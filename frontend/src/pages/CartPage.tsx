@@ -194,7 +194,7 @@ export function CartPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             {isLoading && resolvedEntries.length === 0 && (
               <Loader message="Loading your cart..." />

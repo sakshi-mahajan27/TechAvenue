@@ -124,7 +124,7 @@ export function ProductDetailsPage() {
               src={getPrimaryProductImage(product.images)}
               alt={product.name}
               onError={handleProductImageError}
-              className="aspect-square w-full rounded-xl object-contain"
+              className="aspect-square w-full rounded-xl object-contain transition-transform duration-200 hover:scale-105"
             />
           </div>
         </div>

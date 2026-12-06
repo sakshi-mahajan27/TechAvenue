@@ -68,12 +68,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       aria-label="Mobile navigation"
     >
       <div
-        className="fixed inset-0 bg-noir/50"
+        className="animate-fade-in fixed inset-0 bg-noir/50"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <nav className="relative ml-auto flex h-full w-80 max-w-[85vw] flex-col border-l border-border bg-surface p-6 shadow-lg">
+      <nav className="animate-slide-in-right relative ml-auto flex h-full w-80 max-w-[85vw] flex-col border-l border-border bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <Link
             to="/"

@@ -30,7 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const productHref = `/products/${encodeURIComponent(product.id)}`;
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary sm:p-4">
+    <article className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-3.5 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-md motion-reduce:transform-none sm:p-4">
       <Link
         to={productHref}
         className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
@@ -41,7 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             loading="lazy"
             onError={handleProductImageError}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-contain transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transform-none"
           />
         </div>
 
@@ -55,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
 
-          <h3 className="mt-1.5 font-heading text-sm font-semibold text-primary group-hover:text-brand sm:text-base">
+          <h3 className="mt-1.5 font-heading text-sm font-semibold text-primary transition-colors duration-150 group-hover:text-brand sm:text-base">
             {product.name}
           </h3>
 
@@ -87,18 +87,20 @@ export function ProductCard({ product }: ProductCardProps) {
             onIncrement={() => dispatch(incrementQuantity(product.id))}
           />
         ) : (
-          <Button
-            variant="primary"
-            size="sm"
-            fullWidth
-            onClick={() =>
-              dispatch(addToCart({ productId: product.id, quantity: 1 }))
-            }
-            aria-label={`Add ${product.name} to cart`}
-          >
-            <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
-            <span>Add to Cart</span>
-          </Button>
+          <div className="animate-swap-in">
+            <Button
+              variant="primary"
+              size="sm"
+              fullWidth
+              onClick={() =>
+                dispatch(addToCart({ productId: product.id, quantity: 1 }))
+              }
+              aria-label={`Add ${product.name} to cart`}
+            >
+              <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
+              <span>Add to Cart</span>
+            </Button>
+          </div>
         )}
       </div>
     </article>

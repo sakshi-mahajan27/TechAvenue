@@ -18,13 +18,16 @@ export function Footer() {
   ];
 
   const linkClass =
-    "text-porcelain/80 transition-colors hover:text-porcelain";
+    "text-porcelain/80 transition-colors duration-200 hover:text-porcelain";
 
   const headingClass =
     "text-xs font-semibold uppercase tracking-[0.18em] text-porcelain/60";
 
   return (
-    <footer className="border-t border-border bg-noir text-porcelain">
+    <footer
+      style={{ viewTransitionName: "site-footer" }}
+      className="border-t border-border bg-noir text-porcelain"
+    >
       <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 

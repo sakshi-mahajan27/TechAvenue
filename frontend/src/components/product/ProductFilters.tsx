@@ -276,11 +276,11 @@ export function ProductFilters({
           aria-label="Filter products"
         >
           <div
-            className="fixed inset-0 bg-noir/50"
+            className="animate-fade-in fixed inset-0 bg-noir/50"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <div className="relative flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-surface p-6 shadow-lg">
+          <div className="animate-slide-in-left relative flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-surface p-6 shadow-lg">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-heading text-lg font-bold text-primary">
                 Filter Products

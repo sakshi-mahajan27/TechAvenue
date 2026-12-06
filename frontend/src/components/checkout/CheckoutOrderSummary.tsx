@@ -41,7 +41,7 @@ export function CheckoutOrderSummary({
   actions,
 }: CheckoutOrderSummaryProps) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 sm:p-6 lg:sticky lg:top-6">
+    <div className="rounded-xl border border-border bg-surface p-5 sm:p-6 lg:sticky lg:top-22">
       <h2 className="font-heading text-lg font-bold text-primary">
         Order Summary
       </h2>

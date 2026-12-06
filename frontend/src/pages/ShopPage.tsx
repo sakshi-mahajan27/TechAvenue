@@ -375,7 +375,7 @@ export function ShopPage() {
           onCloseMobile={() => setIsMobileFiltersOpen(false)}
         />
 
-        <div ref={listingTopRef} className="min-w-0 flex-1 scroll-mt-6">
+        <div ref={listingTopRef} className="min-w-0 flex-1 scroll-mt-20">
           {/* Search and Price Sort Toolbar */}
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-md">

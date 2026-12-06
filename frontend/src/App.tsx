@@ -1,8 +1,15 @@
-import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import {
+  Route,
+  Router,
+  Routes,
+  UNSAFE_createBrowserHistory,
+} from "react-router-dom";
 import { useAppDispatch } from "./store/hooks";
 import { restoreSession } from "./store/slices/authSlice";
 import { MainLayout } from "./components/layout/MainLayout";
+import { ScrollToTop } from "./components/common/ScrollToTop";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
 import { HomePage } from "./pages/HomePage";
 import { ShopPage } from "./pages/ShopPage";
@@ -15,6 +22,70 @@ import { OrderConfirmationPage } from "./pages/OrderConfirmationPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+
+function ViewTransitionRouter({ children }: { children: ReactNode }) {
+  const historyRef = useRef<ReturnType<
+    typeof UNSAFE_createBrowserHistory
+  > | null>(null);
+  if (historyRef.current === null) {
+    historyRef.current = UNSAFE_createBrowserHistory({
+      window,
+      v5Compat: true,
+    });
+  }
+
+  const history = historyRef.current;
+  const [state, setState] = useState({
+    action: history.action,
+    location: history.location,
+  });
+  const currentPathnameRef = useRef(state.location.pathname);
+
+  useLayoutEffect(() => {
+    return history.listen((nextState) => {
+      const nextPathname = nextState.location.pathname;
+      const isRouteChange = nextPathname !== currentPathnameRef.current;
+      currentPathnameRef.current = nextPathname;
+
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (
+        isRouteChange &&
+        !prefersReducedMotion &&
+        typeof document.startViewTransition === "function"
+      ) {
+        document.startViewTransition(
+          () =>
+            new Promise<void>((resolve) => {
+              queueMicrotask(() => {
+                flushSync(() => {
+                  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                  setState(nextState);
+                });
+                resolve();
+              });
+            })
+        );
+        return;
+      }
+
+      setState(nextState);
+    });
+  }, [history]);
+
+  return (
+    <Router
+      location={state.location}
+      navigationType={state.action}
+      navigator={history}
+    >
+      {children}
+    </Router>
+  );
+}
 
 export function App() {
   const dispatch = useAppDispatch();
@@ -24,7 +95,8 @@ export function App() {
   }, [dispatch]);
 
   return (
-    <BrowserRouter>
+    <ViewTransitionRouter>
+      <ScrollToTop />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -42,10 +114,10 @@ export function App() {
             <Route path="/profile" element={<ProfilePage />} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </ViewTransitionRouter>
   );
 }
 

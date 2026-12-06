@@ -124,3 +124,31 @@ export function mergeCartItems(
 ): CartItem[] {
   return normalizeCartItems([...primary, ...secondary]);
 }
+
+export type ThemeMode = "light" | "dark";
+export const THEME_STORAGE_KEY = "store:theme:v1";
+
+export function readThemeFromStorage(): ThemeMode {
+  if (!canUseLocalStorage()) {
+    return "light";
+  }
+
+  try {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return raw === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+export function writeThemeToStorage(mode: ThemeMode): void {
+  if (!canUseLocalStorage()) {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage quota or private browsing restrictions
+  }
+}

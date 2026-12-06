@@ -17,6 +17,7 @@ import {
 import type { ProductCategory } from "@techavenue/shared";
 import { Loader } from "../common/Loader";
 import { ErrorState } from "../common/ErrorState";
+import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
 
 const CATEGORY_ICONS: Record<ProductCategory, IconDefinition> = {
   Smartphones: faMobileScreen,
@@ -44,9 +45,19 @@ export function CategorySection({
   error,
   onRetry,
 }: CategorySectionProps) {
+  const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
+
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+    <section
+      ref={ref}
+      className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20"
+    >
+      <div
+        className={[
+          "flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end",
+          isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
+        ].join(" ")}
+      >
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Categories
@@ -78,34 +89,44 @@ export function CategorySection({
 
       {!isLoading && !error && (
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((category) => (
-            <Link
+          {categories.map((category, index) => (
+            <div
               key={category}
-              to={`/shop?category=${encodeURIComponent(category)}`}
-              className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              style={
+                isRevealed ? { animationDelay: `${index * 220}ms` } : undefined
+              }
+              className={[
+                "h-full",
+                isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
+              ].join(" ")}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-muted/60 text-primary transition-colors group-hover:bg-brand group-hover:text-button-text">
-                <FontAwesomeIcon
-                  icon={CATEGORY_ICONS[category]}
-                  className="text-base"
-                  aria-hidden="true"
-                />
-              </span>
-
-              <div className="mt-6">
-                <h3 className="font-heading text-base font-semibold text-primary">
-                  {category}
-                </h3>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-                  <span>Explore collection</span>
+              <Link
+                to={`/shop?category=${encodeURIComponent(category)}`}
+                className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:shadow-sm motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-muted/60 text-primary transition-colors duration-200 group-hover:bg-brand group-hover:text-button-text">
                   <FontAwesomeIcon
-                    icon={faArrowRight}
-                    className="text-[10px]"
+                    icon={CATEGORY_ICONS[category]}
+                    className="text-base"
                     aria-hidden="true"
                   />
-                </p>
-              </div>
-            </Link>
+                </span>
+
+                <div className="mt-6">
+                  <h3 className="font-heading text-base font-semibold text-primary">
+                    {category}
+                  </h3>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                    <span>Explore collection</span>
+                    <FontAwesomeIcon
+                      icon={faArrowRight}
+                      className="text-[10px]"
+                      aria-hidden="true"
+                    />
+                  </p>
+                </div>
+              </Link>
+            </div>
           ))}
         </div>
       )}

@@ -29,7 +29,7 @@ export function QuantityControl({
   return (
     <div
       className={[
-        "inline-flex items-center rounded-lg border border-transparent bg-brand text-button-text",
+        "animate-swap-in inline-flex items-center rounded-lg border border-transparent bg-brand text-button-text transition-colors duration-200",
         fullWidth ? "w-full justify-between" : "",
       ]
         .filter(Boolean)
@@ -42,7 +42,7 @@ export function QuantityControl({
         onClick={onDecrement}
         disabled={!canDecrement}
         aria-label="Decrease quantity"
-        className={`flex ${buttonSizeClass} items-center justify-center rounded-l-lg transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
+        className={`flex ${buttonSizeClass} items-center justify-center rounded-l-lg transition-all duration-150 ease-out hover:bg-brand-hover active:scale-95 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
       >
         <FontAwesomeIcon icon={faMinus} className="text-xs" aria-hidden="true" />
       </button>
@@ -59,7 +59,7 @@ export function QuantityControl({
         onClick={onIncrement}
         disabled={!canIncrement}
         aria-label="Increase quantity"
-        className={`flex ${buttonSizeClass} items-center justify-center rounded-r-lg transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
+        className={`flex ${buttonSizeClass} items-center justify-center rounded-r-lg transition-all duration-150 ease-out hover:bg-brand-hover active:scale-95 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
       >
         <FontAwesomeIcon icon={faPlus} className="text-xs" aria-hidden="true" />
       </button>
