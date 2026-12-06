@@ -1,5 +1,6 @@
-import { useEffect } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBagShopping,
@@ -11,7 +12,6 @@ import {
   faUserPlus,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { PRODUCT_CATEGORIES } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { logoutUser, selectAuthUser } from "../../store/slices/authSlice";
 import { selectCartItemCount } from "../../store/slices/cartSlice";
@@ -21,16 +21,71 @@ export interface MobileMenuProps {
   onClose: () => void;
 }
 
+const MENU_TRANSITION_MS = 250;
+
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const cartItemCount = useAppSelector(selectCartItemCount);
   const user = useAppSelector(selectAuthUser);
 
+  const [isRendered, setIsRendered] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(isOpen);
+  const previousRouteRef = useRef(`${location.pathname}${location.search}`);
+
   useEffect(() => {
-    if (!isOpen) {
+    const currentRoute = `${location.pathname}${location.search}`;
+    if (previousRouteRef.current !== currentRoute) {
+      previousRouteRef.current = currentRoute;
+      if (isOpen) {
+        onClose();
+      }
+    }
+  }, [location.pathname, location.search, isOpen, onClose]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsRendered(true);
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setIsVisible(true);
+        });
+      });
+
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        if (raf2) {
+          window.cancelAnimationFrame(raf2);
+        }
+      };
+    }
+
+    setIsVisible(false);
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const timerId = window.setTimeout(
+      () => {
+        setIsRendered(false);
+      },
+      prefersReducedMotion ? 10 : MENU_TRANSITION_MS
+    );
+
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isRendered) {
       return;
     }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -39,10 +94,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isRendered, onClose]);
 
-  if (!isOpen) {
+  if (!isRendered || typeof document === "undefined") {
     return null;
   }
 
@@ -60,40 +118,57 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         : "text-primary hover:bg-muted/60",
     ].join(" ");
 
-  return (
+  return createPortal(
     <div
+      id="mobile-navigation-drawer"
       className="fixed inset-0 z-50 md:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
     >
       <div
-        className="animate-fade-in fixed inset-0 bg-noir/50"
+        className={[
+          "fixed inset-0 bg-noir/50 transition-opacity duration-250 ease-out motion-reduce:transition-none",
+          isVisible ? "opacity-100" : "opacity-0",
+        ].join(" ")}
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <nav className="animate-slide-in-right relative ml-auto flex h-full w-80 max-w-[85vw] flex-col border-l border-border bg-surface p-6 shadow-lg">
-        <div className="flex items-center justify-between border-b border-border pb-4">
+      <nav
+        className={[
+          "relative ml-auto flex h-full w-80 max-w-[85vw] flex-col border-l border-border bg-surface p-6 shadow-lg transition-transform duration-250 ease-out motion-reduce:transition-none",
+          isVisible ? "translate-x-0" : "translate-x-full",
+        ].join(" ")}
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
           <Link
             to="/"
             onClick={onClose}
-            className="font-heading text-xl font-bold tracking-tight text-primary"
+            className="inline-flex min-w-0 items-center gap-2 font-heading text-xl font-bold tracking-tight text-primary"
           >
-            TechAvenue
+            <img
+              src="/images/logo.png"
+              alt=""
+              width={1638}
+              height={907}
+              aria-hidden="true"
+              className="h-6 w-auto shrink-0 object-contain"
+            />
+            <span className="truncate">TechAvenue</span>
           </Link>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-5 flex-1 space-y-6 overflow-y-auto">
-          <div className="space-y-1">
+        <div className="mt-5 flex min-h-0 flex-1 flex-col gap-6">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">
             <NavLink to="/" end className={navLinkClass} onClick={onClose}>
               <span className="inline-flex items-center gap-3">
                 <FontAwesomeIcon icon={faHouse} className="w-4 text-secondary" />
@@ -136,26 +211,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </NavLink>
           </div>
 
-          <div className="border-t border-border pt-4">
-            <p className="px-3.5 text-xs font-semibold uppercase tracking-wider text-secondary">
-              Categories
-            </p>
-            <ul className="mt-2 space-y-1">
-              {PRODUCT_CATEGORIES.slice(0, 6).map((category) => (
-                <li key={category}>
-                  <Link
-                    to={`/shop?category=${encodeURIComponent(category)}`}
-                    onClick={onClose}
-                    className="block rounded-lg px-3.5 py-2 text-sm text-secondary transition-colors hover:bg-muted/60 hover:text-primary"
-                  >
-                    {category}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-2 border-t border-border pt-4">
+          <div className="mt-auto shrink-0 space-y-2 border-t border-border pt-4">
             {user ? (
               <>
                 <Link
@@ -198,6 +254,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </div>
         </div>
       </nav>
-    </div>
+    </div>,
+    document.body
   );
 }

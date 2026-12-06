@@ -100,6 +100,30 @@ export function App() {
 
   useEffect(() => {
     void dispatch(restoreSession());
+
+    const initialLoader = document.getElementById("initial-loader");
+    if (!initialLoader) {
+      return;
+    }
+
+    let timeoutId: number | undefined;
+    const frameId = window.requestAnimationFrame(() => {
+      initialLoader.classList.add("is-fading-out");
+      const removeLoader = () => {
+        initialLoader.remove();
+      };
+      initialLoader.addEventListener("transitionend", removeLoader, {
+        once: true,
+      });
+      timeoutId = window.setTimeout(removeLoader, 400);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, [dispatch]);
 
   return (

@@ -33,11 +33,11 @@ export function Navbar() {
       style={{ viewTransitionName: "site-navbar" }}
       className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm transition-colors duration-200"
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
-        <div className="flex items-center gap-10">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-10">
+        <div className="flex min-w-0 items-center gap-6 lg:gap-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 rounded font-heading text-2xl font-bold tracking-tight text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="inline-flex min-w-0 items-center gap-2 rounded font-heading text-xl font-bold tracking-tight text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:gap-2.5 sm:text-2xl"
           >
             <img
               src="/images/logo.png"
@@ -45,9 +45,9 @@ export function Navbar() {
               width={1638}
               height={907}
               aria-hidden="true"
-              className="h-7 w-auto shrink-0 object-contain"
+              className="h-6 w-auto shrink-0 object-contain sm:h-7"
             />
-            <span>TechAvenue</span>
+            <span className="truncate">TechAvenue</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
@@ -60,7 +60,7 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <button
             type="button"
             onClick={() => dispatch(toggleTheme())}
@@ -136,16 +136,40 @@ export function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:hidden">
+          <Link
+            to="/cart"
+            aria-label={
+              cartItemCount > 0
+                ? `Shopping cart (${cartItemCount} items)`
+                : "Shopping cart"
+            }
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-10 sm:w-10"
+          >
+            <FontAwesomeIcon
+              icon={faBagShopping}
+              className="text-base sm:text-lg"
+              aria-hidden="true"
+            />
+            {cartItemCount > 0 && (
+              <span
+                key={cartItemCount}
+                className="animate-badge-pop absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-button-text"
+              >
+                {cartItemCount}
+              </span>
+            )}
+          </Link>
+
           <button
             type="button"
             onClick={() => dispatch(toggleTheme())}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-10 sm:w-10"
           >
             <FontAwesomeIcon
               icon={isDark ? faSun : faMoon}
-              className="text-lg"
+              className="text-base sm:text-lg"
               aria-hidden="true"
             />
           </button>
@@ -155,9 +179,14 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            aria-controls="mobile-navigation-drawer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors duration-200 hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-10 sm:w-10"
           >
-            <FontAwesomeIcon icon={faBars} className="text-xl" aria-hidden="true" />
+            <FontAwesomeIcon
+              icon={faBars}
+              className="text-lg sm:text-xl"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>

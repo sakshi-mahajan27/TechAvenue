@@ -20,6 +20,7 @@ export interface ProductState {
   selectedProduct: Product | null;
   listStatus: RequestStatus;
   listError: string | null;
+  currentListRequestId: string | null;
   metaStatus: RequestStatus;
   metaError: string | null;
   detailStatus: RequestStatus;
@@ -34,6 +35,7 @@ const initialState: ProductState = {
   selectedProduct: null,
   listStatus: "idle",
   listError: null,
+  currentListRequestId: null,
   metaStatus: "idle",
   metaError: null,
   detailStatus: "idle",
@@ -118,20 +120,29 @@ const productSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(loadProducts.pending, (state) => {
+      .addCase(loadProducts.pending, (state, action) => {
         state.listStatus = "loading";
         state.listError = null;
+        state.currentListRequestId = action.meta.requestId;
       })
       .addCase(loadProducts.fulfilled, (state, action) => {
+        if (state.currentListRequestId !== action.meta.requestId) {
+          return;
+        }
         state.listStatus = "succeeded";
+        state.currentListRequestId = null;
         state.items = action.payload.products;
         state.pagination = action.payload.pagination;
       })
       .addCase(loadProducts.rejected, (state, action) => {
-        if (action.meta.aborted) {
+        if (
+          action.meta.aborted ||
+          state.currentListRequestId !== action.meta.requestId
+        ) {
           return;
         }
         state.listStatus = "failed";
+        state.currentListRequestId = null;
         state.listError = action.payload ?? "Unable to load products.";
       })
       .addCase(loadCategories.pending, (state) => {
@@ -182,6 +193,8 @@ export const selectProductCategories = (state: RootState) =>
 export const selectProductBrands = (state: RootState) => state.products.brands;
 export const selectSelectedProduct = (state: RootState) =>
   state.products.selectedProduct;
+export const selectProductsListStatus = (state: RootState) =>
+  state.products.listStatus;
 export const selectProductsLoading = (state: RootState) =>
   state.products.listStatus === "loading";
 export const selectProductsError = (state: RootState) =>

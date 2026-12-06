@@ -20,7 +20,7 @@ import {
   selectProductPagination,
   selectProducts,
   selectProductsError,
-  selectProductsLoading,
+  selectProductsListStatus,
 } from "../store/slices/productSlice";
 import { ProductFilters } from "../components/product/ProductFilters";
 import { ProductGrid } from "../components/product/ProductGrid";
@@ -72,7 +72,8 @@ export function ShopPage() {
   const pagination = useAppSelector(selectProductPagination);
   const categories = useAppSelector(selectProductCategories);
   const brands = useAppSelector(selectProductBrands);
-  const isLoading = useAppSelector(selectProductsLoading);
+  const listStatus = useAppSelector(selectProductsListStatus);
+  const isLoading = listStatus === "loading" || listStatus === "idle";
   const error = useAppSelector(selectProductsError);
 
   useRestoreScroll(!isLoading);

@@ -16,12 +16,14 @@ import { orderRouter } from "./routes/orderRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { enforceSameOrigin, securityHeaders } from "./middleware/security.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export function createApp(): Express {
   const app = express();
+  app.disable("x-powered-by");
 
   if (env.isProduction) {
     app.set("trust proxy", 1);
@@ -31,8 +33,10 @@ export function createApp(): Express {
   loadUsersFromFile();
   loadOrdersFromFile();
 
-  app.use(express.json());
+  app.use(securityHeaders);
+  app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
+  app.use("/api", enforceSameOrigin);
 
   app.get(
     "/api/health",
@@ -66,6 +70,8 @@ export function createApp(): Express {
         }
         res.sendFile(indexHtmlPath);
       });
+
+      app.use(notFoundHandler);
     }
   }
 

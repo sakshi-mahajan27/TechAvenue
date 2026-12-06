@@ -18,8 +18,61 @@
         }
       } catch {}
     </script>
+    <style>
+      #initial-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fafafa;
+        opacity: 1;
+        transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      html.dark #initial-loader {
+        background-color: #080808;
+      }
+      #initial-loader.is-fading-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .initial-loader-logo {
+        width: clamp(84px, 18vw, 124px);
+        height: auto;
+        object-fit: contain;
+        user-select: none;
+        animation: initial-logo-pulse 2s ease-in-out infinite;
+      }
+      @keyframes initial-logo-pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.28;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #initial-loader {
+          transition-duration: 0.01ms !important;
+        }
+        .initial-loader-logo {
+          animation: none !important;
+          opacity: 1;
+        }
+      }
+    </style>
   </head>
   <body class="bg-background text-primary antialiased">
+    <div id="initial-loader" role="status" aria-label="Loading TechAvenue">
+      <img
+        src="/images/logo.png"
+        alt="TechAvenue"
+        width="1638"
+        height="907"
+        class="initial-loader-logo"
+      />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

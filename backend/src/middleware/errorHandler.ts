@@ -17,6 +17,18 @@ export function errorHandler(
     return;
   }
 
+  if (
+    err instanceof SyntaxError &&
+    "status" in err &&
+    (err as { status?: number }).status === 400
+  ) {
+    res.status(400).json({
+      success: false,
+      message: "Invalid JSON request body.",
+    });
+    return;
+  }
+
   const message =
     err instanceof Error && process.env.NODE_ENV !== "production"
       ? err.message

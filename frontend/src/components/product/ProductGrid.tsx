@@ -4,10 +4,9 @@ import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
 import { ErrorState } from "../common/ErrorState";
 import { Button } from "../common/Button";
+import { Loader } from "../common/Loader";
 import { ProductCard } from "./ProductCard";
-import { ProductCardSkeleton } from "./ProductCardSkeleton";
 
-const SKELETON_COUNT = 12;
 const STAGGER_DELAY_MS = 110;
 const MAX_STAGGER_DELAY_MS = 660;
 
@@ -28,48 +27,40 @@ export function ProductGrid({
   onRetry,
   onResetFilters,
 }: ProductGridProps) {
-  const [hasLoadedOnce, setHasLoadedOnce] = useState(
-    () => !isLoading && products.length > 0
-  );
   const [transitionCycle, setTransitionCycle] = useState(0);
-  const lastSettledSignatureRef = useRef<string | null>(null);
+  const wasLoadingRef = useRef(isLoading);
 
   const productsSignature = useMemo(
     () => products.map((product) => product.id).join(","),
     [products]
   );
+  const lastSignatureRef = useRef(productsSignature);
 
   useEffect(() => {
-    if (isLoading) {
+    const finishedLoading = wasLoadingRef.current && !isLoading;
+    wasLoadingRef.current = isLoading;
+
+    if (isLoading || error) {
       return;
     }
 
-    if (products.length > 0 || error !== null || hasActiveFilters) {
-      setHasLoadedOnce(true);
-    }
-
-    if (lastSettledSignatureRef.current !== productsSignature) {
-      lastSettledSignatureRef.current = productsSignature;
+    if (finishedLoading || lastSignatureRef.current !== productsSignature) {
+      lastSignatureRef.current = productsSignature;
       setTransitionCycle((cycle) => cycle + 1);
     }
-  }, [isLoading, products.length, error, hasActiveFilters, productsSignature]);
+  }, [isLoading, error, productsSignature]);
 
-  if (isLoading && !hasLoadedOnce) {
+  if (isLoading) {
     return (
-      <div
-        aria-label="Loading products"
-        className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6 xl:grid-cols-4"
-      >
-        {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-          <ProductCardSkeleton key={index} />
-        ))}
+      <div className="flex min-h-[420px] items-center justify-center">
+        <Loader message="Loading products..." />
       </div>
     );
   }
 
-  if (error && !isLoading) {
+  if (error) {
     return (
-      <div className="py-10">
+      <div className="flex min-h-[420px] items-center justify-center py-6">
         <ErrorState
           title="Unable to load products"
           message={error}
@@ -83,10 +74,7 @@ export function ProductGrid({
     return (
       <div
         key={`empty-${transitionCycle}`}
-        className={[
-          "flex flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-16 text-center transition-opacity duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
-          isLoading ? "pointer-events-none opacity-30" : "animate-shop-card-enter",
-        ].join(" ")}
+        className="animate-shop-card-enter flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-16 text-center"
       >
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/70 text-secondary">
           <FontAwesomeIcon
@@ -114,13 +102,7 @@ export function ProductGrid({
   }
 
   return (
-    <div
-      aria-busy={isLoading}
-      className={[
-        "grid grid-cols-2 gap-4 transition-opacity duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] md:grid-cols-3 lg:gap-6 xl:grid-cols-4",
-        isLoading ? "pointer-events-none opacity-25" : "opacity-100",
-      ].join(" ")}
-    >
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6 xl:grid-cols-4">
       {products.map((product, index) => {
         const delayMs = Math.min(
           index * STAGGER_DELAY_MS,
@@ -130,10 +112,8 @@ export function ProductGrid({
         return (
           <div
             key={`${transitionCycle}-${product.id}`}
-            style={
-              isLoading ? undefined : { animationDelay: `${delayMs}ms` }
-            }
-            className={`h-full${isLoading ? "" : " animate-shop-card-enter"}`}
+            style={{ animationDelay: `${delayMs}ms` }}
+            className="h-full animate-shop-card-enter"
           >
             <ProductCard product={product} />
           </div>
