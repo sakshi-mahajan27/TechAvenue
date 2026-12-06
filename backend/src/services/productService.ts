@@ -3,6 +3,7 @@ import {
   type Product,
   type ProductCategory,
   type ProductListData,
+  type ProductSortOption,
 } from "@techavenue/shared";
 import {
   findProductInMemory,
@@ -10,12 +11,18 @@ import {
 } from "../store/memoryStore.js";
 import { AppError } from "../utils/AppError.js";
 
+export const DEFAULT_PRODUCTS_PAGE_SIZE = 12;
+
 export interface ProductFilterOptions {
   category?: ProductCategory;
   brand?: string;
   minPrice?: number;
   maxPrice?: number;
+  search?: string;
+  sort?: ProductSortOption;
   featured?: boolean;
+  page?: number;
+  limit?: number;
 }
 
 const CATEGORY_LOOKUP = new Map<string, ProductCategory>(
@@ -30,6 +37,7 @@ export function resolveProductCategory(
 
 export function listProducts(filters: ProductFilterOptions): ProductListData {
   const allProducts = getLoadedProducts();
+  const normalizedSearch = filters.search?.trim().toLowerCase();
 
   const filtered = allProducts.filter((product) => {
     if (filters.category && product.category !== filters.category) {
@@ -50,18 +58,42 @@ export function listProducts(filters: ProductFilterOptions): ProductListData {
     if (filters.featured !== undefined && product.featured !== filters.featured) {
       return false;
     }
+    if (normalizedSearch) {
+      const matchesSearch =
+        product.name.toLowerCase().includes(normalizedSearch) ||
+        product.brand.toLowerCase().includes(normalizedSearch) ||
+        product.category.toLowerCase().includes(normalizedSearch) ||
+        product.description.toLowerCase().includes(normalizedSearch);
+      if (!matchesSearch) {
+        return false;
+      }
+    }
     return true;
   });
 
-  const totalProducts = filtered.length;
+  const sorted =
+    filters.sort === "price-asc"
+      ? [...filtered].sort((a, b) => a.price - b.price)
+      : filters.sort === "price-desc"
+        ? [...filtered].sort((a, b) => b.price - a.price)
+        : filtered;
+
+  const pageSize = filters.limit ?? DEFAULT_PRODUCTS_PAGE_SIZE;
+  const totalProducts = sorted.length;
+  const totalPages = totalProducts > 0 ? Math.ceil(totalProducts / pageSize) : 0;
+  const requestedPage = filters.page ?? 1;
+  const currentPage =
+    totalPages > 0 ? Math.min(Math.max(1, requestedPage), totalPages) : 1;
+  const startIndex = (currentPage - 1) * pageSize;
+  const paginatedProducts = sorted.slice(startIndex, startIndex + pageSize);
 
   return {
-    products: filtered,
+    products: paginatedProducts,
     pagination: {
-      currentPage: 1,
-      pageSize: totalProducts,
+      currentPage,
+      pageSize,
       totalProducts,
-      totalPages: totalProducts > 0 ? 1 : 0,
+      totalPages,
     },
   };
 }

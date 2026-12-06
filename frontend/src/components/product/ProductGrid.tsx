@@ -1,10 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
-import { Loader } from "../common/Loader";
 import { ErrorState } from "../common/ErrorState";
 import { Button } from "../common/Button";
 import { ProductCard } from "./ProductCard";
+import { ProductCardSkeleton } from "./ProductCardSkeleton";
+
+const SKELETON_COUNT = 12;
 
 export interface ProductGridProps {
   products: Product[];
@@ -24,7 +26,16 @@ export function ProductGrid({
   onResetFilters,
 }: ProductGridProps) {
   if (isLoading) {
-    return <Loader message="Loading products..." fullHeight />;
+    return (
+      <div
+        aria-label="Loading products"
+        className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6 xl:grid-cols-4"
+      >
+        {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+          <ProductCardSkeleton key={index} />
+        ))}
+      </div>
+    );
   }
 
   if (error) {
@@ -49,8 +60,8 @@ export function ProductGrid({
           No matching products found
         </h3>
         <p className="mt-2 max-w-md text-sm text-secondary">
-          Try adjusting your selected category, brand, or price range to view
-          more electronics.
+          Try adjusting your search query, selected category, brand, or price
+          range to view more electronics.
         </p>
         {hasActiveFilters && (
           <div className="mt-6">

@@ -7,6 +7,7 @@ import type {
   ProductCategory,
   ProductDetailData,
   ProductListData,
+  ProductSortOption,
 } from "@techavenue/shared";
 import { api } from "./api";
 
@@ -15,7 +16,11 @@ export interface ProductQueryParams {
   brand?: string;
   minPrice?: number;
   maxPrice?: number;
+  search?: string;
+  sort?: ProductSortOption;
   featured?: boolean;
+  page?: number;
+  limit?: number;
 }
 
 export async function fetchProducts(
@@ -36,8 +41,20 @@ export async function fetchProducts(
   if (filters.maxPrice !== undefined) {
     params.maxPrice = filters.maxPrice;
   }
+  if (filters.search) {
+    params.search = filters.search;
+  }
+  if (filters.sort) {
+    params.sort = filters.sort;
+  }
   if (filters.featured !== undefined) {
     params.featured = String(filters.featured);
+  }
+  if (filters.page !== undefined) {
+    params.page = filters.page;
+  }
+  if (filters.limit !== undefined) {
+    params.limit = filters.limit;
   }
 
   const response = await api.get<ApiSuccess<ProductListData>>("/products", {

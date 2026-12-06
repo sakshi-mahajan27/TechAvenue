@@ -44,18 +44,51 @@ const optionalPriceSchema = z
     return num;
   });
 
+const optionalPositiveIntSchema = (fieldLabel: string, max?: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${fieldLabel} cannot be empty`)
+    .transform((value, ctx): number => {
+      const num = Number(value);
+      if (!Number.isInteger(num) || num < 1 || (max !== undefined && num > max)) {
+        ctx.addIssue({
+          code: "custom",
+          message:
+            max !== undefined
+              ? `${fieldLabel} must be an integer between 1 and ${max}`
+              : `${fieldLabel} must be a positive integer`,
+        });
+        return z.NEVER;
+      }
+      return num;
+    });
+
 const productListQuerySchema = z
   .object({
     category: categoryStringSchema.optional(),
     brand: z.string().trim().min(1, "Brand cannot be empty").optional(),
     minPrice: optionalPriceSchema.optional(),
     maxPrice: optionalPriceSchema.optional(),
+    search: z
+      .string()
+      .trim()
+      .min(1, "Search query cannot be empty")
+      .max(100, "Search query must be at most 100 characters")
+      .optional(),
+    sort: z
+      .enum(["price-asc", "price-desc"], {
+        message: "sort must be 'price-asc' or 'price-desc'",
+      })
+      .optional(),
     featured: z
       .enum(["true", "false"], {
         message: "featured must be 'true' or 'false'",
       })
       .transform((val) => val === "true")
       .optional(),
+    page: optionalPositiveIntSchema("page").optional(),
+    limit: optionalPositiveIntSchema("limit", 100).optional(),
   })
   .strict()
   .refine(
