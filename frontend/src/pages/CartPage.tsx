@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faBagShopping } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { selectIsAuthenticated } from "../store/slices/authSlice";
 import {
+  clearCart,
   decrementQuantity,
   incrementQuantity,
   removeFromCart,
@@ -18,6 +20,8 @@ import {
 } from "../store/slices/cartSlice";
 import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
+import { Button } from "../components/common/Button";
+import { ConfirmDialog } from "../components/common/ConfirmDialog";
 import { CartItem } from "../components/cart/CartItem";
 import { CartSummary } from "../components/cart/CartSummary";
 
@@ -32,6 +36,8 @@ export function CartPage() {
   const isLoading = useAppSelector(selectCartLoading);
   const error = useAppSelector(selectCartError);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
+
+  const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
 
   const productIdsKey = useMemo(
     () =>
@@ -92,6 +98,12 @@ export function CartPage() {
     navigate("/checkout");
   };
 
+  const handleConfirmClearCart = () => {
+    dispatch(clearCart());
+    setIsClearConfirmOpen(false);
+    toast.success("Your cart has been cleared");
+  };
+
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
@@ -104,24 +116,69 @@ export function CartPage() {
           </h1>
         </div>
 
-        <Link
-          to="/shop"
-          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-        >
-          <FontAwesomeIcon
-            icon={faArrowLeft}
-            className="text-xs"
-            aria-hidden="true"
-          />
-          <span>Continue Shopping</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+          >
+            <FontAwesomeIcon
+              icon={faArrowLeft}
+              className="text-xs"
+              aria-hidden="true"
+            />
+            <span>Continue Shopping</span>
+          </Link>
+
+          {items.length > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsClearConfirmOpen(true)}
+              className="text-error hover:border-error hover:bg-error/10"
+            >
+              <FontAwesomeIcon icon={faTrashCan} aria-hidden="true" />
+              <span>Clear Cart</span>
+            </Button>
+          )}
+        </div>
       </div>
 
       {items.length === 0 ? (
         <div className="mx-auto mt-10 max-w-xl rounded-xl border border-border bg-surface px-6 py-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-secondary">
-            <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
-          </div>
+          <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            aria-hidden="true"
+            className="mx-auto h-24 w-24 text-secondary"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="52"
+              className="fill-background stroke-border"
+              strokeWidth="2"
+            />
+            <path
+              d="M36 44h52l-6 34H42l-6-34Z"
+              className="stroke-primary"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M48 44v-6a12 12 0 0 1 24 0v6"
+              className="stroke-primary"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <circle cx="80" cy="40" r="10" className="fill-brand/15 stroke-brand" strokeWidth="2" />
+            <path
+              d="M77 40h6M80 37v6"
+              className="stroke-brand"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+
           <h2 className="mt-4 font-heading text-xl font-bold text-primary">
             Your cart is empty
           </h2>
@@ -133,7 +190,7 @@ export function CartPage() {
             to="/shop"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
-            Browse Products
+            Continue Shopping
           </Link>
         </div>
       ) : (
@@ -187,6 +244,16 @@ export function CartPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        isOpen={isClearConfirmOpen}
+        title="Clear shopping cart?"
+        message="All items currently in your cart will be removed. You can add them back anytime from the shop."
+        confirmLabel="Clear Cart"
+        cancelLabel="Cancel"
+        onConfirm={handleConfirmClearCart}
+        onCancel={() => setIsClearConfirmOpen(false)}
+      />
     </div>
   );
 }

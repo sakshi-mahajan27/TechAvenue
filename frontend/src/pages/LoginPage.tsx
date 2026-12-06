@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCheckCircle,
@@ -69,6 +70,7 @@ export function LoginPage() {
   const onSubmit = async (values: LoginInput) => {
     const result = await dispatch(loginUser(values));
     if (loginUser.fulfilled.match(result)) {
+      toast.success("Welcome back");
       navigate(redirectTarget, { replace: true });
       return;
     }

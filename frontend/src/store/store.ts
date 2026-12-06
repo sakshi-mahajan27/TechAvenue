@@ -3,6 +3,7 @@ import {
   createListenerMiddleware,
   isAnyOf,
 } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
 import authReducer, {
   forceClearSession,
   loginUser,
@@ -19,8 +20,10 @@ import cartReducer, {
   resolveCartProducts,
   setCartItems,
 } from "./slices/cartSlice";
-import productReducer from "./slices/productSlice";
-import toastReducer, { showToast } from "./slices/toastSlice";
+import productReducer, {
+  loadProductById,
+  loadProducts,
+} from "./slices/productSlice";
 import { setUnauthorizedHandler } from "../services/api";
 import {
   mergeCartItems,
@@ -36,7 +39,6 @@ export const store = configureStore({
     auth: authReducer,
     products: productReducer,
     cart: cartReducer,
-    toast: toastReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(cartPersistenceMiddleware.middleware),
@@ -56,18 +58,53 @@ cartPersistenceMiddleware.startListening({
     resolveCartProducts.fulfilled
   ),
   effect: (action, listenerApi) => {
+    const prevState = listenerApi.getOriginalState() as RootState;
     const state = listenerApi.getState() as RootState;
     const userId = state.auth.user?.id ?? null;
     writeCartToStorage(state.cart.items, userId);
 
     if (addToCart.match(action) && action.payload.productId.trim()) {
-      listenerApi.dispatch(
-        showToast({
-          message: "Item added to cart successfully.",
-          variant: "success",
-        })
-      );
+      toast.success("Item added to cart successfully.");
+      return;
     }
+
+    if (removeFromCart.match(action)) {
+      toast.success("Item removed");
+      return;
+    }
+
+    if (
+      decrementQuantity.match(action) &&
+      prevState.cart.items.length > state.cart.items.length
+    ) {
+      toast.success("Item removed");
+    }
+  },
+});
+
+// Notify once when non-aborted catalog/cart API calls fail
+cartPersistenceMiddleware.startListening({
+  matcher: isAnyOf(
+    loadProducts.rejected,
+    loadProductById.rejected,
+    resolveCartProducts.rejected
+  ),
+  effect: (action) => {
+    if (
+      !loadProducts.rejected.match(action) &&
+      !loadProductById.rejected.match(action) &&
+      !resolveCartProducts.rejected.match(action)
+    ) {
+      return;
+    }
+    if (action.meta.aborted) {
+      return;
+    }
+    const message =
+      typeof action.payload === "string"
+        ? action.payload
+        : "Unable to complete request";
+    toast.error(message, { id: "api-fetch-error" });
   },
 });
 

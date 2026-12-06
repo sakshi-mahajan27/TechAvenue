@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import type { Order } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import {
@@ -33,9 +34,12 @@ export function ProfilePage() {
       if (signal?.aborted) {
         return;
       }
-      setOrdersError(
-        getApiErrorMessage(err, "Unable to load your order history.")
+      const message = getApiErrorMessage(
+        err,
+        "Unable to load your order history."
       );
+      setOrdersError(message);
+      toast.error(message, { id: "orders-fetch-error" });
     } finally {
       if (!signal?.aborted) {
         setIsLoadingOrders(false);

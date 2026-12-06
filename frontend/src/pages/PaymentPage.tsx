@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
@@ -23,7 +24,6 @@ import {
   selectCartPricing,
   selectCartResolvedProducts,
 } from "../store/slices/cartSlice";
-import { showToast } from "../store/slices/toastSlice";
 import * as orderService from "../services/orderService";
 import { getApiErrorMessage } from "../utils/errorHandler";
 import { formatCurrency } from "../utils/formatCurrency";
@@ -141,12 +141,9 @@ export function PaymentPage() {
 
   const handleSelectOption = (option: (typeof PAYMENT_OPTIONS)[number]) => {
     if (!option.enabled) {
-      dispatch(
-        showToast({
-          message: "Service is unavailable. Try another payment option.",
-          variant: "error",
-        })
-      );
+      toast.error("Service is unavailable. Try another payment option.", {
+        id: "payment-unavailable",
+      });
       return;
     }
 
@@ -181,17 +178,18 @@ export function PaymentPage() {
 
       orderPlacedRef.current = true;
       dispatch(clearCart());
+      toast.success("Your order has been placed");
       navigate(`/orders/${encodeURIComponent(order.id)}`, {
         replace: true,
         state: { order },
       });
     } catch (err) {
-      setSubmitError(
-        getApiErrorMessage(
-          err,
-          "Unable to place your order. Please try again."
-        )
+      const errorMessage = getApiErrorMessage(
+        err,
+        "Unable to place your order. Please try again."
       );
+      setSubmitError(errorMessage);
+      toast.error(errorMessage, { id: "order-place-error" });
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);

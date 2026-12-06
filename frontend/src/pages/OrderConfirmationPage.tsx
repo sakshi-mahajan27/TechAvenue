@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight,
@@ -49,9 +50,12 @@ export function OrderConfirmationPage() {
         if (signal?.aborted) {
           return;
         }
-        setError(
-          getApiErrorMessage(err, "Unable to load order confirmation details.")
+        const message = getApiErrorMessage(
+          err,
+          "Unable to load order confirmation details."
         );
+        setError(message);
+        toast.error(message, { id: "order-detail-error" });
       } finally {
         if (!signal?.aborted) {
           setIsLoading(false);
