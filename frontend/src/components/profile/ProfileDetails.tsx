@@ -1,10 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faRightFromBracket,
+  faUser,
   faCalendarDay,
   faEnvelope,
   faPhone,
-  faRightFromBracket,
-  faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@techavenue/shared";
 import { formatDate } from "../../utils/formatDate";
@@ -68,7 +68,7 @@ export function ProfileDetails({
         <div className="rounded-lg border border-border bg-background p-4">
           <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary">
             <FontAwesomeIcon
-              icon={faUser}
+              icon={faEnvelope}
               className="w-4 shrink-0 text-accent"
               aria-hidden="true"
             />
@@ -82,7 +82,7 @@ export function ProfileDetails({
         <div className="rounded-lg border border-border bg-background p-4">
           <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary">
             <FontAwesomeIcon
-              icon={faUser}
+              icon={faPhone}
               className="w-4 shrink-0 text-accent"
               aria-hidden="true"
             />
@@ -96,7 +96,7 @@ export function ProfileDetails({
         <div className="rounded-lg border border-border bg-background p-4">
           <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary">
             <FontAwesomeIcon
-              icon={faUser}
+              icon={faCalendarDay}
               className="w-4 shrink-0 text-accent"
               aria-hidden="true"
             />

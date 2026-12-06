@@ -14,7 +14,7 @@ export function ProductSpecifications({
   return (
     <section
       aria-labelledby="specifications-heading"
-      className="mt-12 border-t border-border pt-10"
+      className="mt-8 border-t border-border pt-8"
     >
       <h2
         id="specifications-heading"

@@ -29,6 +29,7 @@ export interface Order {
   address: Address;
   deliveryMethod: DeliveryMethod;
   subtotal: number;
+  tax: number;
   deliveryCharge: number;
   discount: number;
   total: number;

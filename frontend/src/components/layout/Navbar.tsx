@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBagShopping,
@@ -8,11 +8,13 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useAppSelector } from "../../store/hooks";
 import { selectAuthUser } from "../../store/slices/authSlice";
+import { selectCartItemCount } from "../../store/slices/cartSlice";
 import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const user = useAppSelector(selectAuthUser);
+  const cartItemCount = useAppSelector(selectCartItemCount);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
@@ -44,9 +46,23 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           <Link
             to="/cart"
-            className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="inline-flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
+            <span className="relative inline-flex items-center justify-center">
+              <FontAwesomeIcon
+                icon={faBagShopping}
+                className="text-lg"
+                aria-hidden="true"
+              />
+              {cartItemCount > 0 && (
+                <span
+                  aria-label={`${cartItemCount} items in cart`}
+                  className="absolute -right-2 -top-2 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-button-text"
+                >
+                  {cartItemCount}
+                </span>
+              )}
+            </span>
             <span>Cart</span>
           </Link>
 
@@ -58,7 +74,7 @@ export function Navbar() {
               >
                 <FontAwesomeIcon
                   icon={faUser}
-                  className="text-xs text-accent"
+                  className="text-base text-accent"
                   aria-hidden="true"
                 />
                 <span>{user.firstName}</span>
@@ -72,7 +88,7 @@ export function Navbar() {
               >
                 <FontAwesomeIcon
                   icon={faUser}
-                  className="text-xs"
+                  className="text-base"
                   aria-hidden="true"
                 />
                 <span>Sign In</span>
@@ -95,7 +111,7 @@ export function Navbar() {
           aria-expanded={mobileMenuOpen}
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
         >
-          <FontAwesomeIcon icon={faBars} aria-hidden="true" />
+          <FontAwesomeIcon icon={faBars} className="text-xl" aria-hidden="true" />
         </button>
       </div>
 

@@ -14,6 +14,7 @@ import {
 import { PRODUCT_CATEGORIES } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { logoutUser, selectAuthUser } from "../../store/slices/authSlice";
+import { selectCartItemCount } from "../../store/slices/cartSlice";
 
 export interface MobileMenuProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ export interface MobileMenuProps {
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const cartItemCount = useAppSelector(selectCartItemCount);
   const user = useAppSelector(selectAuthUser);
 
   useEffect(() => {
@@ -121,6 +123,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   className="w-4 text-secondary"
                 />
                 Cart
+                {cartItemCount > 0 && (
+                  <span className="inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-brand px-1.5 py-0.5 text-xs font-semibold leading-none text-button-text">
+                    {cartItemCount}
+                  </span>
+                )}
               </span>
               <FontAwesomeIcon
                 icon={faChevronRight}

@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faBagShopping,
+  faCheck,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { addToCart } from "../store/slices/cartSlice";
 import {
   clearSelectedProduct,
   loadProductById,
@@ -18,13 +20,26 @@ import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
 import { Button } from "../components/common/Button";
 import { QuantityControl } from "../components/common/QuantityControl";
-import { ProductGallery } from "../components/product/ProductGallery";
 import { ProductSpecifications } from "../components/product/ProductSpecifications";
 import { formatCurrency } from "../utils/formatCurrency";
+import {
+  getPrimaryProductImage,
+  handleProductImageError,
+} from "../utils/productImage";
 
 export function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const [quantity, setQuantity] = useState(1);
+  const [addedFeedback, setAddedFeedback] = useState(false);
+  const feedbackTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   const dispatch = useAppDispatch();
   const product = useAppSelector(selectSelectedProduct);
@@ -107,12 +122,19 @@ export function ProductDetailsPage() {
       </nav>
 
       {/* Main Details Layout */}
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-6">
-          <ProductGallery images={product.images} productName={product.name} />
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-surface p-4 sm:p-5 lg:mx-0">
+            <img
+              src={getPrimaryProductImage(product.images)}
+              alt={product.name}
+              onError={handleProductImageError}
+              className="aspect-square w-full rounded-xl object-contain"
+            />
+          </div>
         </div>
 
-        <div className="flex flex-col justify-start lg:col-span-6">
+        <div className="flex flex-col justify-start lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             {product.brand}
           </p>
@@ -143,7 +165,7 @@ export function ProductDetailsPage() {
             {product.description}
           </p>
 
-          {/* Quantity Controls + Prepared Add to Cart */}
+          {/* Quantity Controls + Add to Cart */}
           <div className="mt-8 space-y-3">
             <div className="flex flex-wrap items-center gap-4">
               <QuantityControl
@@ -154,20 +176,45 @@ export function ProductDetailsPage() {
               />
 
               <Button
-                variant="primary"
+                variant={addedFeedback ? "secondary" : "primary"}
                 size="lg"
-                disabled
+                onClick={() => {
+                  dispatch(addToCart({ productId: product.id, quantity }));
+                  setAddedFeedback(true);
+                  if (feedbackTimerRef.current !== null) {
+                    window.clearTimeout(feedbackTimerRef.current);
+                  }
+                  feedbackTimerRef.current = window.setTimeout(() => {
+                    setAddedFeedback(false);
+                    feedbackTimerRef.current = null;
+                  }, 2200);
+                }}
                 className="flex-1 sm:flex-none sm:min-w-[210px]"
               >
-                <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
-                <span>Add to Cart</span>
+                <FontAwesomeIcon
+                  icon={addedFeedback ? faCheck : faBagShopping}
+                  aria-hidden="true"
+                />
+                <span>{addedFeedback ? "Added to Cart" : "Add to Cart"}</span>
               </Button>
             </div>
+
+            {addedFeedback && (
+              <p className="text-sm text-secondary" role="status">
+                Added {quantity} {quantity === 1 ? "item" : "items"} to your cart.{" "}
+                <Link
+                  to="/cart"
+                  className="font-medium text-accent hover:underline"
+                >
+                  View Cart
+                </Link>
+              </p>
+            )}
           </div>
+
+          <ProductSpecifications specifications={product.specifications} />
         </div>
       </div>
-
-      <ProductSpecifications specifications={product.specifications} />
     </div>
   );
 }

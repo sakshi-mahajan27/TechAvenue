@@ -1,0 +1,197 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft, faBagShopping } from "@fortawesome/free-solid-svg-icons";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { selectIsAuthenticated } from "../store/slices/authSlice";
+import {
+  decrementQuantity,
+  incrementQuantity,
+  removeFromCart,
+  resolveCartProducts,
+  selectCartError,
+  selectCartItemCount,
+  selectCartItems,
+  selectCartLoading,
+  selectCartPricing,
+  selectCartResolvedProducts,
+} from "../store/slices/cartSlice";
+import { Loader } from "../components/common/Loader";
+import { ErrorState } from "../components/common/ErrorState";
+import { CartItem } from "../components/cart/CartItem";
+import { CartSummary } from "../components/cart/CartSummary";
+
+export function CartPage() {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const items = useAppSelector(selectCartItems);
+  const resolvedProducts = useAppSelector(selectCartResolvedProducts);
+  const itemCount = useAppSelector(selectCartItemCount);
+  const pricing = useAppSelector(selectCartPricing);
+  const isLoading = useAppSelector(selectCartLoading);
+  const error = useAppSelector(selectCartError);
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+
+  const [checkoutNotice, setCheckoutNotice] = useState<string | null>(null);
+
+  const productIdsKey = useMemo(
+    () =>
+      Array.from(new Set(items.map((item) => item.productId)))
+        .sort()
+        .join(","),
+    [items]
+  );
+
+  const fetchCartDetails = useCallback(() => {
+    if (!productIdsKey) {
+      return undefined;
+    }
+    return dispatch(resolveCartProducts(productIdsKey.split(",")));
+  }, [dispatch, productIdsKey]);
+
+  useEffect(() => {
+    const promise = fetchCartDetails();
+    return () => {
+      promise?.abort();
+    };
+  }, [fetchCartDetails]);
+
+  const resolvedEntries = useMemo(
+    () =>
+      items
+        .map((item) => ({
+          item,
+          product: resolvedProducts[item.productId],
+        }))
+        .filter(
+          (
+            entry
+          ): entry is {
+            item: (typeof items)[number];
+            product: NonNullable<typeof entry.product>;
+          } => Boolean(entry.product)
+        ),
+    [items, resolvedProducts]
+  );
+
+  const handleCheckout = () => {
+    if (itemCount === 0) {
+      return;
+    }
+
+    if (!isAuthenticated) {
+      navigate("/login", {
+        state: {
+          from: { pathname: "/cart" },
+          notice:
+            "Please sign in to proceed with checkout. Your cart items are saved.",
+        },
+      });
+      return;
+    }
+
+    setCheckoutNotice(
+      "Checkout flow will be enabled in the next phase. Your cart items are saved."
+    );
+  };
+
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            Your Selection
+          </p>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Shopping Cart
+          </h1>
+        </div>
+
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+        >
+          <FontAwesomeIcon
+            icon={faArrowLeft}
+            className="text-xs"
+            aria-hidden="true"
+          />
+          <span>Continue Shopping</span>
+        </Link>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="mx-auto mt-10 max-w-xl rounded-xl border border-border bg-surface px-6 py-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-secondary">
+            <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
+          </div>
+          <h2 className="mt-4 font-heading text-xl font-bold text-primary">
+            Your cart is empty
+          </h2>
+          <p className="mt-2 text-sm text-secondary">
+            Explore our hardware catalogue to add keyboards, mice, audio gear,
+            and accessories to your cart.
+          </p>
+          <Link
+            to="/shop"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-button-text transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            Browse Products
+          </Link>
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            {isLoading && resolvedEntries.length === 0 && (
+              <Loader message="Loading your cart..." />
+            )}
+
+            {!isLoading && error && resolvedEntries.length === 0 && (
+              <ErrorState
+                title="Could not load cart items"
+                message={error}
+                onRetry={() => {
+                  void fetchCartDetails();
+                }}
+              />
+            )}
+
+            {resolvedEntries.length > 0 && (
+              <div className="space-y-4">
+                {resolvedEntries.map(({ item, product }) => (
+                  <CartItem
+                    key={item.productId}
+                    product={product}
+                    quantity={item.quantity}
+                    onIncrement={() =>
+                      dispatch(incrementQuantity(item.productId))
+                    }
+                    onDecrement={() =>
+                      dispatch(decrementQuantity(item.productId))
+                    }
+                    onRemove={() => dispatch(removeFromCart(item.productId))}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-4">
+            <CartSummary
+              itemCount={itemCount}
+              subtotal={pricing.subtotal}
+              tax={pricing.tax}
+              deliveryCharge={pricing.deliveryCharge}
+              total={pricing.total}
+              isAuthenticated={isAuthenticated}
+              isResolving={isLoading}
+              checkoutNotice={checkoutNotice}
+              onCheckout={handleCheckout}
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
