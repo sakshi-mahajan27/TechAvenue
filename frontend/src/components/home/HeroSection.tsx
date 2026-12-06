@@ -1,19 +1,8 @@
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import type { Product } from "@techavenue/shared";
-import { formatCurrency } from "../../utils/formatCurrency";
-import {
-  getPrimaryProductImage,
-  handleProductImageError,
-} from "../../utils/productImage";
-import { ProductLink } from "../product/ProductLink";
 
-export interface HeroSectionProps {
-  spotlightProduct?: Product;
-}
-
-export function HeroSection({ spotlightProduct }: HeroSectionProps) {
+export function HeroSection() {
   return (
     <section className="border-b border-border bg-surface">
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-24">
@@ -63,51 +52,21 @@ export function HeroSection({ spotlightProduct }: HeroSectionProps) {
 
         <div className="lg:col-span-5">
           <div
-            className="animate-home-reveal rounded-xl border border-border bg-background p-6 sm:p-8"
+            className="animate-home-reveal mx-auto w-full max-w-sm sm:max-w-md lg:max-w-full"
             style={{ animationDelay: "720ms" }}
           >
-            {spotlightProduct ? (
-              <ProductLink
-                productId={spotlightProduct.id}
-                className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
-              >
-                <div className="aspect-square w-full overflow-hidden rounded-lg border border-border bg-surface p-4">
-                  <div
-                    className="animate-hero-image-reveal h-full w-full"
-                    style={{ animationDelay: "720ms" }}
-                  >
-                    <img
-                      src={getPrimaryProductImage(spotlightProduct.images)}
-                      alt={spotlightProduct.name}
-                      onError={handleProductImageError}
-                      className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none"
-                    />
-                  </div>
-                </div>
-                <div className="mt-5 flex items-end justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                      Spotlight · {spotlightProduct.brand}
-                    </p>
-                    <h2 className="mt-1 truncate font-heading text-lg font-semibold text-primary">
-                      {spotlightProduct.name}
-                    </h2>
-                  </div>
-                  <p className="shrink-0 font-heading text-lg font-bold text-primary">
-                    {formatCurrency(spotlightProduct.price)}
-                  </p>
-                </div>
-              </ProductLink>
-            ) : (
-              <div className="flex aspect-square flex-col items-center justify-center rounded-lg border border-border bg-surface p-8 text-center">
-                <p className="font-heading text-2xl font-bold text-primary">
-                  Noir &amp; Ruby
-                </p>
-                <p className="mt-2 text-sm text-secondary">
-                  Precision electronics curated for modern workflows.
-                </p>
-              </div>
-            )}
+            <div
+              className="hidden lg:block animate-hero-image-reveal"
+              style={{ animationDelay: "720ms" }}
+            >
+              <img
+                src="/images/homePage.png"
+                alt="TechAvenue electronics showcase"
+                width={1593}
+                height={1593}
+                className="h-auto w-full select-none object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>

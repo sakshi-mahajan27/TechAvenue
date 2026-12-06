@@ -57,6 +57,7 @@
     "rating": 4.8,
     "reviewCount": 787,
     "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Apple_iPhone_15.png/960px-Apple_iPhone_15.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Back_of_iPhone_15.jpg/960px-Back_of_iPhone_15.jpg"
     ],
     "specifications": {
@@ -332,7 +333,7 @@
     "rating": 4.6,
     "reviewCount": 736,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_20230416_HOF00318_RAW-Export_cens.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Samsung_S23_Ultra.jpg/960px-Samsung_S23_Ultra.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png/960px-Samsung_Galaxy_S23_Ultra%2C_512_GB%2C_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png"
     ],
     "specifications": {
@@ -399,6 +400,7 @@
     "rating": 3,
     "reviewCount": 1807,
     "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/SamsungGalaxyS22Series.png/960px-SamsungGalaxyS22Series.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Back_of_the_Samsung_Galaxy_S22.jpg/960px-Back_of_the_Samsung_Galaxy_S22.jpg"
     ],
     "specifications": {
@@ -714,7 +716,7 @@
     "rating": 4.5,
     "reviewCount": 855,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Apple_Macbook_Pro_14%22_2021_-_Back_cover.png/960px-Apple_Macbook_Pro_14%22_2021_-_Back_cover.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Apple_Macbook_Pro_14%22_2021_-_Keyboard.png/960px-Apple_Macbook_Pro_14%22_2021_-_Keyboard.png",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png/960px-Apple_Macbook_Pro_14%22_2021_-_Ports_on_the_left_side.png"
     ],
     "specifications": {
@@ -892,7 +894,7 @@
     "rating": 3.1,
     "reviewCount": 1436,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/ThinkPad_X1_Carbon_gen7_%280%29.jpg/960px-ThinkPad_X1_Carbon_gen7_%280%29.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/ThinkPad_Carbon_X1.jpg/960px-ThinkPad_Carbon_X1.jpg"
     ],
     "specifications": {
       "Display": "14-inch FHD/4K IPS Anti-Glare",
@@ -1003,7 +1005,7 @@
     "rating": 4.5,
     "reviewCount": 241,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg/960px-Lenovo_Ideapad_100-15IBY_-_cristaux_liquides_%285_dioptries%29.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Lenovo_IdeaPad_320.jpg/960px-Lenovo_IdeaPad_320.jpg"
     ],
     "specifications": {
       "Display": "15.6-inch HD LED",
@@ -1291,7 +1293,7 @@
     "rating": 4.6,
     "reviewCount": 1455,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Framework_Laptop_-_the_Design_Museum.jpg/960px-Framework_Laptop_-_the_Design_Museum.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Framework_laptop_AMD_13.jpg/960px-Framework_laptop_AMD_13.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg/960px-Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg"
     ],
     "specifications": {
@@ -4075,8 +4077,7 @@
     "rating": 4.4,
     "reviewCount": 1552,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Steam_Deck_%28front%29.png/960px-Steam_Deck_%28front%29.png",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg/960px-Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Steam_Deck_%28front%29.png/960px-Steam_Deck_%28front%29.png"
     ],
     "specifications": {
       "Display": "7-inch 1280x800 Touch",
@@ -4097,7 +4098,7 @@
     "rating": 3.7,
     "reviewCount": 1476,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png/960px-ASUS_ROG-Handheld-Leistungsanalyse_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_03.png"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/ROG_ALLY_-_11.jpg/960px-ROG_ALLY_-_11.jpg"
     ],
     "specifications": {
       "Display": "7-inch FHD 120Hz FreeSync Premium",
@@ -4182,7 +4183,6 @@
     "rating": 4.6,
     "reviewCount": 715,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Meta_Quest_3S_Display_Unit.jpg/960px-Meta_Quest_3S_Display_Unit.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Meta_Quest_3s_with_controllers.jpg/960px-Meta_Quest_3s_with_controllers.jpg"
     ],
     "specifications": {
@@ -4760,7 +4760,7 @@
     "rating": 3.7,
     "reviewCount": 1577,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg/960px-Bad_design_-_Apple_Magic_Mouse_2%2C_unusable_when_charging.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Magic_Mouse.jpg/960px-Magic_Mouse.jpg"
     ],
     "specifications": {
       "Surface": "Seamless Multi-Touch Shell",
@@ -4780,7 +4780,7 @@
     "rating": 3.7,
     "reviewCount": 1840,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Magic_Trackpad_2.jpg/960px-Magic_Trackpad_2.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Apple_Magic_Trackpad-3881.jpg/960px-Apple_Magic_Trackpad-3881.jpg"
     ],
     "specifications": {
       "Surface": "Force Touch Glass",
@@ -4800,7 +4800,7 @@
     "rating": 5,
     "reviewCount": 1851,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_REAR_SIDE.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg"
     ],
     "specifications": {
@@ -4822,6 +4822,7 @@
     "rating": 4.3,
     "reviewCount": 1628,
     "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg/960px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg/960px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
     ],
     "specifications": {

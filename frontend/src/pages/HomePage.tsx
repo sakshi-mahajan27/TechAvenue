@@ -90,13 +90,11 @@ export function HomePage() {
     void fetchFeaturedProducts();
   }, [fetchCategories, fetchFeaturedProducts]);
 
-  const spotlightProduct = featuredState.data[0];
-
   useRestoreScroll(!categoriesState.isLoading && !featuredState.isLoading);
 
   return (
     <>
-      <HeroSection spotlightProduct={spotlightProduct} />
+      <HeroSection />
 
       <CategorySection
         categories={categoriesState.data}
