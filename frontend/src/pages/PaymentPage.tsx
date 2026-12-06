@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,7 +12,11 @@ import {
   faMobileScreenButton,
   faMoneyBillWave,
 } from "@fortawesome/free-solid-svg-icons";
-import type { AddressInput, PaymentMethod } from "@techavenue/shared";
+import {
+  calculateOrderPricing,
+  DELIVERY_OPTION_META,
+  type PaymentMethod,
+} from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import {
   clearCart,
@@ -21,23 +25,21 @@ import {
   selectCartItemCount,
   selectCartItems,
   selectCartLoading,
-  selectCartPricing,
   selectCartResolvedProducts,
+  selectCartSubtotal,
 } from "../store/slices/cartSlice";
+import {
+  resetCheckout,
+  selectCheckoutAddress,
+  selectCheckoutAddressValidated,
+  selectCheckoutDeliveryConfirmed,
+  selectCheckoutDeliveryMethod,
+} from "../store/slices/checkoutSlice";
 import * as orderService from "../services/orderService";
 import { getApiErrorMessage } from "../utils/errorHandler";
-import { formatCurrency } from "../utils/formatCurrency";
-import {
-  getPrimaryProductImage,
-  handleProductImageError,
-} from "../utils/productImage";
 import { Button } from "../components/common/Button";
-import { Loader } from "../components/common/Loader";
-import { ErrorState } from "../components/common/ErrorState";
-
-interface PaymentLocationState {
-  address?: AddressInput;
-}
+import { CheckoutStepper } from "../components/checkout/CheckoutStepper";
+import { CheckoutOrderSummary } from "../components/checkout/CheckoutOrderSummary";
 
 const PAYMENT_OPTIONS = [
   {
@@ -73,15 +75,23 @@ const PAYMENT_OPTIONS = [
 export function PaymentPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
-  const address = (location.state as PaymentLocationState | null)?.address;
+
+  const address = useAppSelector(selectCheckoutAddress);
+  const addressValidated = useAppSelector(selectCheckoutAddressValidated);
+  const deliveryConfirmed = useAppSelector(selectCheckoutDeliveryConfirmed);
+  const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
 
   const items = useAppSelector(selectCartItems);
   const resolvedProducts = useAppSelector(selectCartResolvedProducts);
   const itemCount = useAppSelector(selectCartItemCount);
-  const pricing = useAppSelector(selectCartPricing);
+  const subtotal = useAppSelector(selectCartSubtotal);
   const isLoadingProducts = useAppSelector(selectCartLoading);
   const productsError = useAppSelector(selectCartError);
+
+  const pricing = useMemo(
+    () => calculateOrderPricing(subtotal, deliveryMethod),
+    [subtotal, deliveryMethod]
+  );
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(
     null
@@ -131,12 +141,16 @@ export function PaymentPage() {
     [items, resolvedProducts]
   );
 
-  if (!address && !orderPlacedRef.current) {
+  if (items.length === 0 && !orderPlacedRef.current) {
+    return <Navigate to="/cart" replace />;
+  }
+
+  if ((!addressValidated || !address) && !orderPlacedRef.current) {
     return <Navigate to="/checkout" replace />;
   }
 
-  if (items.length === 0 && !orderPlacedRef.current) {
-    return <Navigate to="/cart" replace />;
+  if (!deliveryConfirmed && !orderPlacedRef.current) {
+    return <Navigate to="/checkout/delivery" replace />;
   }
 
   const handleSelectOption = (option: (typeof PAYMENT_OPTIONS)[number]) => {
@@ -172,12 +186,13 @@ export function PaymentPage() {
           quantity: item.quantity,
         })),
         address,
-        deliveryMethod: "standard",
+        deliveryMethod,
         paymentMethod: "cod",
       });
 
       orderPlacedRef.current = true;
       dispatch(clearCart());
+      dispatch(resetCheckout());
       toast.success("Your order has been placed");
       navigate(`/orders/${encodeURIComponent(order.id)}`, {
         replace: true,
@@ -201,7 +216,7 @@ export function PaymentPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Checkout &middot; Step 2 of 2
+            Checkout &middot; Step 3 of 3
           </p>
           <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-primary sm:text-4xl">
             Payment Method
@@ -209,8 +224,7 @@ export function PaymentPage() {
         </div>
 
         <Link
-          to="/checkout"
-          state={{ address }}
+          to="/checkout/delivery"
           className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
         >
           <FontAwesomeIcon
@@ -218,9 +232,20 @@ export function PaymentPage() {
             className="text-xs"
             aria-hidden="true"
           />
-          <span>Back to Shipping Address</span>
+          <span>Back to Delivery Options</span>
         </Link>
       </div>
+
+      <CheckoutStepper
+        currentStep={3}
+        onStepSelect={(step) => {
+          if (step === 1) {
+            navigate("/checkout");
+          } else if (step === 2) {
+            navigate("/checkout/delivery");
+          }
+        }}
+      />
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
@@ -229,7 +254,9 @@ export function PaymentPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 className="font-heading text-base font-bold text-primary">
-                    Delivering To
+                    Delivering To &middot;{" "}
+                    {DELIVERY_OPTION_META[deliveryMethod].label} (
+                    {DELIVERY_OPTION_META[deliveryMethod].estimatedWindow})
                   </h2>
                   <p className="mt-1 text-sm font-medium text-primary">
                     {address.fullName} &middot; {address.phone}
@@ -242,13 +269,20 @@ export function PaymentPage() {
                   </p>
                 </div>
 
-                <Link
-                  to="/checkout"
-                  state={{ address }}
-                  className="shrink-0 text-sm font-medium text-accent hover:underline"
-                >
-                  Edit
-                </Link>
+                <div className="flex shrink-0 flex-col items-end gap-1 text-sm font-medium">
+                  <Link
+                    to="/checkout"
+                    className="text-accent hover:underline"
+                  >
+                    Edit Address
+                  </Link>
+                  <Link
+                    to="/checkout/delivery"
+                    className="text-accent hover:underline"
+                  >
+                    Change Delivery
+                  </Link>
+                </div>
               </div>
             </section>
           )}
@@ -275,7 +309,11 @@ export function PaymentPage() {
               </div>
             )}
 
-            <div className="mt-6 space-y-3" role="radiogroup" aria-label="Payment options">
+            <div
+              className="mt-6 space-y-3"
+              role="radiogroup"
+              aria-label="Payment options"
+            >
               {PAYMENT_OPTIONS.map((option) => {
                 const isSelected = option.id === selectedMethod;
                 return (
@@ -346,127 +384,55 @@ export function PaymentPage() {
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="rounded-xl border border-border bg-surface p-5 sm:p-6 lg:sticky lg:top-6">
-            <h2 className="font-heading text-lg font-bold text-primary">
-              Order Summary
-            </h2>
+          <CheckoutOrderSummary
+            entries={resolvedEntries}
+            itemCount={itemCount}
+            pricing={pricing}
+            deliveryMethod={deliveryMethod}
+            isLoadingProducts={isLoadingProducts}
+            productsError={productsError}
+            onRetryProducts={() => void fetchCartDetails()}
+            actions={
+              <>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  isLoading={isSubmitting}
+                  disabled={
+                    selectedMethod !== "cod" ||
+                    isSubmitting ||
+                    isLoadingProducts ||
+                    resolvedEntries.length === 0
+                  }
+                  onClick={() => void handlePlaceOrder()}
+                >
+                  <FontAwesomeIcon icon={faLock} aria-hidden="true" />
+                  <span>
+                    {isSubmitting ? "Placing Order..." : "Place Order"}
+                  </span>
+                </Button>
 
-            {isLoadingProducts && resolvedEntries.length === 0 && (
-              <div className="mt-4">
-                <Loader message="Verifying item prices..." />
-              </div>
-            )}
+                {selectedMethod !== "cod" && (
+                  <p className="text-center text-xs text-secondary">
+                    Select Cash on Delivery to confirm and place your order.
+                  </p>
+                )}
 
-            {!isLoadingProducts &&
-              productsError &&
-              resolvedEntries.length === 0 && (
-                <div className="mt-4">
-                  <ErrorState
-                    title="Could not load cart items"
-                    message={productsError}
-                    onRetry={() => {
-                      void fetchCartDetails();
-                    }}
-                  />
-                </div>
-              )}
-
-            {resolvedEntries.length > 0 && (
-              <ul className="mt-5 divide-y divide-border border-y border-border">
-                {resolvedEntries.map(({ item, product }) => (
-                  <li
-                    key={item.productId}
-                    className="flex items-center justify-between gap-4 py-3.5"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <img
-                        src={getPrimaryProductImage(product.images)}
-                        alt={product.name}
-                        onError={handleProductImageError}
-                        className="h-12 w-12 shrink-0 rounded-lg border border-border bg-background object-contain p-1"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-primary">
-                          {product.name}
-                        </p>
-                        <p className="text-xs text-secondary">
-                          Qty: {item.quantity} &times;{" "}
-                          {formatCurrency(product.price)}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 text-sm font-semibold text-primary">
-                      {formatCurrency(product.price * item.quantity)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <dl className="mt-5 space-y-3 border-b border-border pb-4 text-sm">
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">
-                  Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})
-                </dt>
-                <dd className="font-medium text-primary">
-                  {formatCurrency(pricing.subtotal)}
-                </dd>
-              </div>
-
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Tax (10%)</dt>
-                <dd className="font-medium text-primary">
-                  {formatCurrency(pricing.tax)}
-                </dd>
-              </div>
-
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Delivery (Standard)</dt>
-                <dd className="font-medium text-primary">
-                  {pricing.deliveryCharge === 0
-                    ? "Free"
-                    : formatCurrency(pricing.deliveryCharge)}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-4 flex items-baseline justify-between gap-4">
-              <span className="font-heading text-base font-semibold text-primary">
-                Total
-              </span>
-              <span className="font-heading text-xl font-bold text-primary">
-                {formatCurrency(pricing.total)}
-              </span>
-            </div>
-
-            <div className="mt-6 space-y-3">
-              <Button
-                type="button"
-                variant="primary"
-                size="lg"
-                fullWidth
-                isLoading={isSubmitting}
-                disabled={
-                  selectedMethod !== "cod" ||
-                  isSubmitting ||
-                  isLoadingProducts ||
-                  resolvedEntries.length === 0
-                }
-                onClick={() => void handlePlaceOrder()}
-              >
-                <FontAwesomeIcon icon={faLock} aria-hidden="true" />
-                <span>
-                  {isSubmitting ? "Placing Order..." : "Place Order"}
-                </span>
-              </Button>
-
-              {selectedMethod !== "cod" && (
-                <p className="text-center text-xs text-secondary">
-                  Select Cash on Delivery to confirm and place your order.
-                </p>
-              )}
-            </div>
-          </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="md"
+                  fullWidth
+                  onClick={() => navigate("/checkout/delivery")}
+                >
+                  <FontAwesomeIcon icon={faArrowLeft} aria-hidden="true" />
+                  <span>Back to Delivery Options</span>
+                </Button>
+              </>
+            }
+          />
         </aside>
       </div>
     </div>

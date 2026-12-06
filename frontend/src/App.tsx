@@ -9,6 +9,7 @@ import { ShopPage } from "./pages/ShopPage";
 import { ProductDetailsPage } from "./pages/ProductDetailsPage";
 import { CartPage } from "./pages/CartPage";
 import { CheckoutPage } from "./pages/CheckoutPage";
+import { DeliveryPage } from "./pages/DeliveryPage";
 import { PaymentPage } from "./pages/PaymentPage";
 import { OrderConfirmationPage } from "./pages/OrderConfirmationPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -35,6 +36,7 @@ export function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/checkout/delivery" element={<DeliveryPage />} />
             <Route path="/checkout/payment" element={<PaymentPage />} />
             <Route path="/orders/:id" element={<OrderConfirmationPage />} />
             <Route path="/profile" element={<ProfilePage />} />

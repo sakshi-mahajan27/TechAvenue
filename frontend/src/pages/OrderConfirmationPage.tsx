@@ -8,7 +8,7 @@ import {
   faLocationDot,
   faReceipt,
 } from "@fortawesome/free-solid-svg-icons";
-import type { Order } from "@techavenue/shared";
+import { DELIVERY_OPTION_META, type Order } from "@techavenue/shared";
 import * as orderService from "../services/orderService";
 import { getApiErrorMessage } from "../utils/errorHandler";
 import { formatCurrency } from "../utils/formatCurrency";
@@ -168,8 +168,9 @@ export function OrderConfirmationPage() {
 
           <div className="rounded-lg border border-border bg-background px-4 py-3">
             <dt className="text-xs text-secondary">Delivery Method</dt>
-            <dd className="mt-1 text-sm font-semibold capitalize text-primary">
-              {order.deliveryMethod} Delivery
+            <dd className="mt-1 text-sm font-semibold text-primary">
+              {DELIVERY_OPTION_META[order.deliveryMethod].label} (
+              {DELIVERY_OPTION_META[order.deliveryMethod].estimatedWindow})
             </dd>
           </div>
 

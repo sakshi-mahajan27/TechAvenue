@@ -83,13 +83,6 @@ export function CartSummary({
             <span>Sign in required at checkout. Your cart stays saved.</span>
           </p>
         )}
-
-        <Link
-          to="/shop"
-          className="inline-flex w-full items-center justify-center rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          Continue Shopping
-        </Link>
       </div>
     </aside>
   );

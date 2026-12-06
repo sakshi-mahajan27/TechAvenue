@@ -11,6 +11,7 @@ import {
   loadUsersFromFile,
 } from "./store/memoryStore.js";
 import { authRouter } from "./routes/authRoutes.js";
+import { locationRouter } from "./routes/locationRoutes.js";
 import { orderRouter } from "./routes/orderRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
@@ -44,6 +45,7 @@ export function createApp(): Express {
   );
 
   app.use("/api/auth", authRouter);
+  app.use("/api/location", locationRouter);
   app.use("/api/orders", orderRouter);
   app.use("/api/products", productRouter);
 

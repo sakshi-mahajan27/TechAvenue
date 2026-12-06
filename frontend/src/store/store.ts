@@ -24,6 +24,7 @@ import productReducer, {
   loadProductById,
   loadProducts,
 } from "./slices/productSlice";
+import checkoutReducer, { resetCheckout } from "./slices/checkoutSlice";
 import { setUnauthorizedHandler } from "../services/api";
 import {
   mergeCartItems,
@@ -39,6 +40,7 @@ export const store = configureStore({
     auth: authReducer,
     products: productReducer,
     cart: cartReducer,
+    checkout: checkoutReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(cartPersistenceMiddleware.middleware),
@@ -141,6 +143,7 @@ cartPersistenceMiddleware.startListening({
   effect: (_action, listenerApi) => {
     const guestCart = readCartFromStorage(null);
     listenerApi.dispatch(setCartItems(guestCart));
+    listenerApi.dispatch(resetCheckout());
   },
 });
 

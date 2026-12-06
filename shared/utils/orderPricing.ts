@@ -3,8 +3,24 @@ import type { DeliveryMethod } from "../types/order.js";
 export const TAX_RATE = 0.1;
 export const FREE_STANDARD_DELIVERY_THRESHOLD = 5000;
 export const DELIVERY_CHARGES: Record<DeliveryMethod, number> = {
-  standard: 49,
-  express: 149,
+  standard: 50,
+  express: 150,
+};
+
+export const DELIVERY_OPTION_META: Record<
+  DeliveryMethod,
+  { label: string; estimatedWindow: string; estimatedDays: number }
+> = {
+  standard: {
+    label: "Standard Delivery",
+    estimatedWindow: "5-7 days",
+    estimatedDays: 6,
+  },
+  express: {
+    label: "Express Delivery",
+    estimatedWindow: "2-3 days",
+    estimatedDays: 3,
+  },
 };
 
 export interface OrderPricingSummary {

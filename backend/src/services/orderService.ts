@@ -1,5 +1,7 @@
+import { randomBytes } from "node:crypto";
 import {
   calculateOrderPricing,
+  DELIVERY_OPTION_META,
   type Address,
   type CreateOrderInput,
   type DeliveryMethod,
@@ -17,22 +19,19 @@ import { AppError } from "../utils/AppError.js";
 import { generateId } from "../utils/generateId.js";
 
 const FALLBACK_IMAGE = "/images/fallback_image.jpg";
-const DELIVERY_DAYS_BY_METHOD: Record<DeliveryMethod, number> = {
-  standard: 5,
-  express: 2,
-};
 
-function buildUniqueOrderNumber(date: Date, orderId: string): string {
+function buildUniqueOrderNumber(date: Date): string {
   const yyyy = date.getUTCFullYear();
   const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
   const dd = String(date.getUTCDate()).padStart(2, "0");
-  const baseCode = `TA-${yyyy}${mm}${dd}-${orderId.slice(0, 6).toUpperCase()}`;
 
-  if (!findOrderByNumberInStore(baseCode)) {
-    return baseCode;
+  while (true) {
+    const suffix = randomBytes(4).toString("hex").toUpperCase();
+    const candidate = `ORD-${yyyy}${mm}${dd}-${suffix}`;
+    if (!findOrderByNumberInStore(candidate)) {
+      return candidate;
+    }
   }
-
-  return `TA-${yyyy}${mm}${dd}-${generateId().slice(0, 8).toUpperCase()}`;
 }
 
 function calculateEstimatedDeliveryDate(
@@ -41,7 +40,7 @@ function calculateEstimatedDeliveryDate(
 ): string {
   const estimated = new Date(createdAt.getTime());
   estimated.setUTCDate(
-    estimated.getUTCDate() + DELIVERY_DAYS_BY_METHOD[method]
+    estimated.getUTCDate() + DELIVERY_OPTION_META[method].estimatedDays
   );
   return estimated.toISOString();
 }
@@ -109,7 +108,7 @@ export function createOrder(userId: string, input: CreateOrderInput): Order {
 
   const order: Order = {
     id,
-    orderNumber: buildUniqueOrderNumber(createdAt, id),
+    orderNumber: buildUniqueOrderNumber(createdAt),
     userId,
     items: orderItems,
     address: normalizeAddress(input.address),
