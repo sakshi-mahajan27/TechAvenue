@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faBagShopping } from "@fortawesome/free-solid-svg-icons";
@@ -32,8 +32,6 @@ export function CartPage() {
   const isLoading = useAppSelector(selectCartLoading);
   const error = useAppSelector(selectCartError);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
-
-  const [checkoutNotice, setCheckoutNotice] = useState<string | null>(null);
 
   const productIdsKey = useMemo(
     () =>
@@ -83,7 +81,7 @@ export function CartPage() {
     if (!isAuthenticated) {
       navigate("/login", {
         state: {
-          from: { pathname: "/cart" },
+          from: { pathname: "/checkout" },
           notice:
             "Please sign in to proceed with checkout. Your cart items are saved.",
         },
@@ -91,9 +89,7 @@ export function CartPage() {
       return;
     }
 
-    setCheckoutNotice(
-      "Checkout flow will be enabled in the next phase. Your cart items are saved."
-    );
+    navigate("/checkout");
   };
 
   return (
@@ -186,7 +182,6 @@ export function CartPage() {
               total={pricing.total}
               isAuthenticated={isAuthenticated}
               isResolving={isLoading}
-              checkoutNotice={checkoutNotice}
               onCheckout={handleCheckout}
             />
           </div>

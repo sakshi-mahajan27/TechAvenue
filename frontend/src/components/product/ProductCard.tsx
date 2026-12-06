@@ -1,11 +1,16 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBagShopping, faCheck } from "@fortawesome/free-solid-svg-icons";
+import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
-import { useAppDispatch } from "../../store/hooks";
-import { addToCart } from "../../store/slices/cartSlice";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import {
+  addToCart,
+  decrementQuantity,
+  incrementQuantity,
+  selectCartItemQuantity,
+} from "../../store/slices/cartSlice";
 import { Button } from "../common/Button";
+import { QuantityControl } from "../common/QuantityControl";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
   getPrimaryProductImage,
@@ -18,28 +23,9 @@ export interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const dispatch = useAppDispatch();
-  const [justAdded, setJustAdded] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const handleAddToCart = () => {
-    dispatch(addToCart({ productId: product.id, quantity: 1 }));
-    setJustAdded(true);
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-    }
-    timerRef.current = window.setTimeout(() => {
-      setJustAdded(false);
-      timerRef.current = null;
-    }, 1400);
-  };
+  const cartQuantity = useAppSelector((state) =>
+    selectCartItemQuantity(state, product.id)
+  );
 
   const productHref = `/products/${encodeURIComponent(product.id)}`;
 
@@ -91,19 +77,29 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
-        <Button
-          variant={justAdded ? "secondary" : "primary"}
-          size="sm"
-          fullWidth
-          onClick={handleAddToCart}
-          aria-label={`Add ${product.name} to cart`}
-        >
-          <FontAwesomeIcon
-            icon={justAdded ? faCheck : faBagShopping}
-            aria-hidden="true"
+        {cartQuantity > 0 ? (
+          <QuantityControl
+            value={cartQuantity}
+            min={0}
+            size="sm"
+            fullWidth
+            onDecrement={() => dispatch(decrementQuantity(product.id))}
+            onIncrement={() => dispatch(incrementQuantity(product.id))}
           />
-          <span>{justAdded ? "Added" : "Add to Cart"}</span>
-        </Button>
+        ) : (
+          <Button
+            variant="primary"
+            size="sm"
+            fullWidth
+            onClick={() =>
+              dispatch(addToCart({ productId: product.id, quantity: 1 }))
+            }
+            aria-label={`Add ${product.name} to cart`}
+          >
+            <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
+            <span>Add to Cart</span>
+          </Button>
+        )}
       </div>
     </article>
   );

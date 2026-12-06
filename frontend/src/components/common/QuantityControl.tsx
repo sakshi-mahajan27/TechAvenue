@@ -8,6 +8,8 @@ export interface QuantityControlProps {
   onIncrement: () => void;
   onDecrement: () => void;
   disabled?: boolean;
+  fullWidth?: boolean;
+  size?: "sm" | "md";
 }
 
 export function QuantityControl({
@@ -17,13 +19,21 @@ export function QuantityControl({
   onIncrement,
   onDecrement,
   disabled = false,
+  fullWidth = false,
+  size = "md",
 }: QuantityControlProps) {
   const canDecrement = !disabled && value > min;
   const canIncrement = !disabled && (max === undefined || value < max);
+  const buttonSizeClass = size === "sm" ? "h-8 w-9" : "h-10 w-10";
 
   return (
     <div
-      className="inline-flex items-center rounded-lg border border-border bg-surface"
+      className={[
+        "inline-flex items-center rounded-lg border border-transparent bg-brand text-button-text",
+        fullWidth ? "w-full justify-between" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       role="group"
       aria-label="Quantity selector"
     >
@@ -32,14 +42,14 @@ export function QuantityControl({
         onClick={onDecrement}
         disabled={!canDecrement}
         aria-label="Decrease quantity"
-        className="flex h-10 w-10 items-center justify-center rounded-l-lg text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40"
+        className={`flex ${buttonSizeClass} items-center justify-center rounded-l-lg transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
       >
         <FontAwesomeIcon icon={faMinus} className="text-xs" aria-hidden="true" />
       </button>
 
       <span
         aria-live="polite"
-        className="min-w-[2.5rem] px-2 text-center text-sm font-semibold tabular-nums text-primary"
+        className="min-w-[2.5rem] px-2 text-center text-sm font-semibold tabular-nums "
       >
         {value}
       </span>
@@ -49,7 +59,7 @@ export function QuantityControl({
         onClick={onIncrement}
         disabled={!canIncrement}
         aria-label="Increase quantity"
-        className="flex h-10 w-10 items-center justify-center rounded-r-lg text-primary transition-colors hover:bg-muted/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40"
+        className={`flex ${buttonSizeClass} items-center justify-center rounded-r-lg transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40`}
       >
         <FontAwesomeIcon icon={faPlus} className="text-xs" aria-hidden="true" />
       </button>

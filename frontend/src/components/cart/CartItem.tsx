@@ -69,7 +69,7 @@ export function CartItem({
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-3 sm:flex-nowrap sm:justify-end sm:gap-6 sm:border-t-0 sm:pt-0">
         <QuantityControl
           value={quantity}
-          min={1}
+          min={0}
           onDecrement={onDecrement}
           onIncrement={onIncrement}
         />

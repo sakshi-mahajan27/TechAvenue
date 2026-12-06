@@ -11,7 +11,6 @@ export interface CartSummaryProps {
   total: number;
   isAuthenticated: boolean;
   isResolving?: boolean;
-  checkoutNotice?: string | null;
   onCheckout: () => void;
 }
 
@@ -23,7 +22,6 @@ export function CartSummary({
   total,
   isAuthenticated,
   isResolving = false,
-  checkoutNotice = null,
   onCheckout,
 }: CartSummaryProps) {
   const isCheckoutDisabled = itemCount === 0 || isResolving;
@@ -82,15 +80,6 @@ export function CartSummary({
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-secondary">
             <FontAwesomeIcon icon={faLock} aria-hidden="true" />
             <span>Sign in required at checkout. Your cart stays saved.</span>
-          </p>
-        )}
-
-        {checkoutNotice && (
-          <p
-            role="status"
-            className="rounded-lg border border-border bg-background px-3 py-2.5 text-xs text-primary"
-          >
-            {checkoutNotice}
           </p>
         )}
       </div>

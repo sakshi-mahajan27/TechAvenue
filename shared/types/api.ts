@@ -1,3 +1,5 @@
+import type { Order } from "./order.js";
+
 export interface ApiSuccess<T> {
   success: true;
   message?: string;
@@ -8,4 +10,12 @@ export interface ApiError {
   success: false;
   message: string;
   errors?: Record<string, string>;
+}
+
+export interface OrderData {
+  order: Order;
+}
+
+export interface OrdersData {
+  orders: Order[];
 }

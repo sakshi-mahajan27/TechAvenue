@@ -21,6 +21,8 @@ export interface OrderItem {
 
 export type DeliveryMethod = "standard" | "express";
 
+export type PaymentMethod = "cod";
+
 export interface Order {
   id: string;
   orderNumber: string;
@@ -28,6 +30,7 @@ export interface Order {
   items: OrderItem[];
   address: Address;
   deliveryMethod: DeliveryMethod;
+  paymentMethod: PaymentMethod;
   subtotal: number;
   tax: number;
   deliveryCharge: number;

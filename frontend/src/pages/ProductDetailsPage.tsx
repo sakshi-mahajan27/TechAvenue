@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faBagShopping,
-  faCheck,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { addToCart } from "../store/slices/cartSlice";
+import {
+  addToCart,
+  decrementQuantity,
+  incrementQuantity,
+  selectCartItemQuantity,
+} from "../store/slices/cartSlice";
 import {
   clearSelectedProduct,
   loadProductById,
@@ -29,20 +33,12 @@ import {
 
 export function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const [quantity, setQuantity] = useState(1);
-  const [addedFeedback, setAddedFeedback] = useState(false);
-  const feedbackTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (feedbackTimerRef.current !== null) {
-        window.clearTimeout(feedbackTimerRef.current);
-      }
-    };
-  }, []);
 
   const dispatch = useAppDispatch();
   const product = useAppSelector(selectSelectedProduct);
+  const cartQuantity = useAppSelector((state) =>
+    product ? selectCartItemQuantity(state, product.id) : 0
+  );
   const isLoading = useAppSelector(selectProductDetailLoading);
   const error = useAppSelector(selectProductDetailError);
 
@@ -54,7 +50,6 @@ export function ProductDetailsPage() {
   }, [dispatch, id]);
 
   useEffect(() => {
-    setQuantity(1);
     const promise = fetchDetails();
     return () => {
       promise?.abort();
@@ -165,50 +160,29 @@ export function ProductDetailsPage() {
             {product.description}
           </p>
 
-          {/* Quantity Controls + Add to Cart */}
-          <div className="mt-8 space-y-3">
-            <div className="flex flex-wrap items-center gap-4">
-              <QuantityControl
-                value={quantity}
-                min={1}
-                onDecrement={() => setQuantity((q) => Math.max(1, q - 1))}
-                onIncrement={() => setQuantity((q) => q + 1)}
-              />
-
+          {/* Add to Cart / Synchronized Quantity Controls */}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            {cartQuantity > 0 ? (
+              <>
+                <QuantityControl
+                  value={cartQuantity}
+                  min={0}
+                  onDecrement={() => dispatch(decrementQuantity(product.id))}
+                  onIncrement={() => dispatch(incrementQuantity(product.id))}
+                />
+              </>
+            ) : (
               <Button
-                variant={addedFeedback ? "secondary" : "primary"}
+                variant="primary"
                 size="lg"
-                onClick={() => {
-                  dispatch(addToCart({ productId: product.id, quantity }));
-                  setAddedFeedback(true);
-                  if (feedbackTimerRef.current !== null) {
-                    window.clearTimeout(feedbackTimerRef.current);
-                  }
-                  feedbackTimerRef.current = window.setTimeout(() => {
-                    setAddedFeedback(false);
-                    feedbackTimerRef.current = null;
-                  }, 2200);
-                }}
+                onClick={() =>
+                  dispatch(addToCart({ productId: product.id, quantity: 1 }))
+                }
                 className="flex-1 sm:flex-none sm:min-w-[210px]"
               >
-                <FontAwesomeIcon
-                  icon={addedFeedback ? faCheck : faBagShopping}
-                  aria-hidden="true"
-                />
-                <span>{addedFeedback ? "Added to Cart" : "Add to Cart"}</span>
+                <FontAwesomeIcon icon={faBagShopping} aria-hidden="true" />
+                <span>Add to Cart</span>
               </Button>
-            </div>
-
-            {addedFeedback && (
-              <p className="text-sm text-secondary" role="status">
-                Added {quantity} {quantity === 1 ? "item" : "items"} to your cart.{" "}
-                <Link
-                  to="/cart"
-                  className="font-medium text-accent hover:underline"
-                >
-                  View Cart
-                </Link>
-              </p>
             )}
           </div>
 

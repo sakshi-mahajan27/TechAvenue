@@ -95,11 +95,19 @@ const cartSlice = createSlice({
     },
 
     decrementQuantity(state, action: PayloadAction<string>) {
-      const existing = state.items.find(
+      const index = state.items.findIndex(
         (item) => item.productId === action.payload
       );
-      if (existing) {
-        existing.quantity = Math.max(1, existing.quantity - 1);
+      const existing = index !== -1 ? state.items[index] : undefined;
+      if (!existing) {
+        return;
+      }
+
+      if (existing.quantity <= 1) {
+        state.items.splice(index, 1);
+        delete state.resolvedProducts[action.payload];
+      } else {
+        existing.quantity -= 1;
       }
     },
 
@@ -183,6 +191,8 @@ export const {
 } = cartSlice.actions;
 
 export const selectCartItems = (state: RootState) => state.cart.items;
+export const selectCartItemQuantity = (state: RootState, productId: string) =>
+  state.cart.items.find((item) => item.productId === productId)?.quantity ?? 0;
 export const selectCartResolvedProducts = (state: RootState) =>
   state.cart.resolvedProducts;
 export const selectCartResolveStatus = (state: RootState) =>

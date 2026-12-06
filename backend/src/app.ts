@@ -10,6 +10,7 @@ import {
   loadUsersFromFile,
 } from "./store/memoryStore.js";
 import { authRouter } from "./routes/authRoutes.js";
+import { orderRouter } from "./routes/orderRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -32,6 +33,7 @@ export function createApp(): Express {
   app.use(cookieParser());
 
   app.use("/api/auth", authRouter);
+  app.use("/api/orders", orderRouter);
   app.use("/api/products", productRouter);
 
   // Reject unknown API routes before static asset/SPA fallback handling
