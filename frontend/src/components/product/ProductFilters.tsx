@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateLeft, faXmark } from "@fortawesome/free-solid-svg-icons";
 import type { ProductCategory } from "@techavenue/shared";
@@ -54,13 +55,20 @@ export function ProductFilters({
     if (!isMobileOpen) {
       return;
     }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onCloseMobile();
       }
     };
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isMobileOpen, onCloseMobile]);
 
   const handlePriceSubmit = (event: FormEvent) => {
@@ -268,36 +276,39 @@ export function ProductFilters({
       </aside>
 
       {/* Mobile Drawer */}
-      {isMobileOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filter products"
-        >
+      {isMobileOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="animate-fade-in fixed inset-0 bg-noir/50"
-            onClick={onCloseMobile}
-            aria-hidden="true"
-          />
-          <div className="animate-slide-in-left relative flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-surface p-6 shadow-lg">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="font-heading text-lg font-bold text-primary">
-                Filter Products
-              </span>
-              <button
-                type="button"
-                onClick={onCloseMobile}
-                aria-label="Close filters"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary hover:bg-muted/60"
-              >
-                <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
-              </button>
+            className="fixed inset-0 z-50 lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter products"
+          >
+            <div
+              className="animate-fade-in fixed inset-0 bg-noir/50"
+              onClick={onCloseMobile}
+              aria-hidden="true"
+            />
+            <div className="animate-slide-in-left relative flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-surface p-6 shadow-lg">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="font-heading text-lg font-bold text-primary">
+                  Filter Products
+                </span>
+                <button
+                  type="button"
+                  onClick={onCloseMobile}
+                  aria-label="Close filters"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary hover:bg-muted/60"
+                >
+                  <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                </button>
+              </div>
+              {filterContent}
             </div>
-            {filterContent}
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

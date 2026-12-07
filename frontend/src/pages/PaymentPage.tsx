@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -18,16 +18,8 @@ import {
   type PaymentMethod,
 } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import {
-  clearCart,
-  resolveCartProducts,
-  selectCartError,
-  selectCartItemCount,
-  selectCartItems,
-  selectCartLoading,
-  selectCartResolvedProducts,
-  selectCartSubtotal,
-} from "../store/slices/cartSlice";
+import { clearCart } from "../store/slices/cartSlice";
+import { useResolvedCart } from "../hooks/useResolvedCart";
 import {
   resetCheckout,
   selectCheckoutAddress,
@@ -80,13 +72,15 @@ export function PaymentPage() {
   const addressValidated = useAppSelector(selectCheckoutAddressValidated);
   const deliveryConfirmed = useAppSelector(selectCheckoutDeliveryConfirmed);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
-
-  const items = useAppSelector(selectCartItems);
-  const resolvedProducts = useAppSelector(selectCartResolvedProducts);
-  const itemCount = useAppSelector(selectCartItemCount);
-  const subtotal = useAppSelector(selectCartSubtotal);
-  const isLoadingProducts = useAppSelector(selectCartLoading);
-  const productsError = useAppSelector(selectCartError);
+  const {
+    items,
+    resolvedEntries,
+    itemCount,
+    subtotal,
+    isLoading: isLoadingProducts,
+    error: productsError,
+    retryResolve,
+  } = useResolvedCart();
 
   const pricing = useMemo(
     () => calculateOrderPricing(subtotal, deliveryMethod),
@@ -100,46 +94,6 @@ export function PaymentPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submittingRef = useRef(false);
   const orderPlacedRef = useRef(false);
-
-  const productIdsKey = useMemo(
-    () =>
-      Array.from(new Set(items.map((item) => item.productId)))
-        .sort()
-        .join(","),
-    [items]
-  );
-
-  const fetchCartDetails = useCallback(() => {
-    if (!productIdsKey) {
-      return undefined;
-    }
-    return dispatch(resolveCartProducts(productIdsKey.split(",")));
-  }, [dispatch, productIdsKey]);
-
-  useEffect(() => {
-    const promise = fetchCartDetails();
-    return () => {
-      promise?.abort();
-    };
-  }, [fetchCartDetails]);
-
-  const resolvedEntries = useMemo(
-    () =>
-      items
-        .map((item) => ({
-          item,
-          product: resolvedProducts[item.productId],
-        }))
-        .filter(
-          (
-            entry
-          ): entry is {
-            item: (typeof items)[number];
-            product: NonNullable<typeof entry.product>;
-          } => Boolean(entry.product)
-        ),
-    [items, resolvedProducts]
-  );
 
   if (items.length === 0 && !orderPlacedRef.current) {
     return <Navigate to="/cart" replace />;
@@ -391,7 +345,7 @@ export function PaymentPage() {
             deliveryMethod={deliveryMethod}
             isLoadingProducts={isLoadingProducts}
             productsError={productsError}
-            onRetryProducts={() => void fetchCartDetails()}
+            onRetryProducts={() => void retryResolve()}
             actions={
               <>
                 <Button

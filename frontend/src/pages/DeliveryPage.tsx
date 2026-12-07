@@ -1,18 +1,10 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { calculateOrderPricing } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import {
-  resolveCartProducts,
-  selectCartError,
-  selectCartItemCount,
-  selectCartItems,
-  selectCartLoading,
-  selectCartResolvedProducts,
-  selectCartSubtotal,
-} from "../store/slices/cartSlice";
+import { useResolvedCart } from "../hooks/useResolvedCart";
 import {
   confirmCheckoutDelivery,
   selectCheckoutAddress,
@@ -33,56 +25,19 @@ export function DeliveryPage() {
   const addressValidated = useAppSelector(selectCheckoutAddressValidated);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
 
-  const items = useAppSelector(selectCartItems);
-  const resolvedProducts = useAppSelector(selectCartResolvedProducts);
-  const itemCount = useAppSelector(selectCartItemCount);
-  const subtotal = useAppSelector(selectCartSubtotal);
-  const isLoadingProducts = useAppSelector(selectCartLoading);
-  const productsError = useAppSelector(selectCartError);
+  const {
+    items,
+    resolvedEntries,
+    itemCount,
+    subtotal,
+    isLoading: isLoadingProducts,
+    error: productsError,
+    retryResolve,
+  } = useResolvedCart();
 
   const pricing = useMemo(
     () => calculateOrderPricing(subtotal, deliveryMethod),
     [subtotal, deliveryMethod]
-  );
-
-  const productIdsKey = useMemo(
-    () =>
-      Array.from(new Set(items.map((item) => item.productId)))
-        .sort()
-        .join(","),
-    [items]
-  );
-
-  const fetchCartDetails = useCallback(() => {
-    if (!productIdsKey) {
-      return undefined;
-    }
-    return dispatch(resolveCartProducts(productIdsKey.split(",")));
-  }, [dispatch, productIdsKey]);
-
-  useEffect(() => {
-    const promise = fetchCartDetails();
-    return () => {
-      promise?.abort();
-    };
-  }, [fetchCartDetails]);
-
-  const resolvedEntries = useMemo(
-    () =>
-      items
-        .map((item) => ({
-          item,
-          product: resolvedProducts[item.productId],
-        }))
-        .filter(
-          (
-            entry
-          ): entry is {
-            item: (typeof items)[number];
-            product: NonNullable<typeof entry.product>;
-          } => Boolean(entry.product)
-        ),
-    [items, resolvedProducts]
   );
 
   if (items.length === 0) {
@@ -175,7 +130,7 @@ export function DeliveryPage() {
             deliveryMethod={deliveryMethod}
             isLoadingProducts={isLoadingProducts}
             productsError={productsError}
-            onRetryProducts={() => void fetchCartDetails()}
+            onRetryProducts={() => void retryResolve()}
             actions={
               <>
                 <Button

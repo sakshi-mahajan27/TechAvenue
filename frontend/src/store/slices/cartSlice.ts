@@ -195,8 +195,6 @@ export const selectCartItemQuantity = (state: RootState, productId: string) =>
   state.cart.items.find((item) => item.productId === productId)?.quantity ?? 0;
 export const selectCartResolvedProducts = (state: RootState) =>
   state.cart.resolvedProducts;
-export const selectCartResolveStatus = (state: RootState) =>
-  state.cart.resolveStatus;
 export const selectCartLoading = (state: RootState) =>
   state.cart.resolveStatus === "loading";
 export const selectCartError = (state: RootState) => state.cart.resolveError;
@@ -217,21 +215,6 @@ export const selectCartSubtotal = createSelector(
 export const selectCartPricing = createSelector(
   [selectCartSubtotal],
   (subtotal) => calculateOrderPricing(subtotal, "standard")
-);
-
-export const selectCartTax = createSelector(
-  [selectCartPricing],
-  (pricing) => pricing.tax
-);
-
-export const selectCartDeliveryCharge = createSelector(
-  [selectCartPricing],
-  (pricing) => pricing.deliveryCharge
-);
-
-export const selectCartTotal = createSelector(
-  [selectCartPricing],
-  (pricing) => pricing.total
 );
 
 export default cartSlice.reducer;

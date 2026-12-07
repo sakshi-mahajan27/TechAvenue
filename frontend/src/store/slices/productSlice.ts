@@ -195,8 +195,6 @@ export const selectSelectedProduct = (state: RootState) =>
   state.products.selectedProduct;
 export const selectProductsListStatus = (state: RootState) =>
   state.products.listStatus;
-export const selectProductsLoading = (state: RootState) =>
-  state.products.listStatus === "loading";
 export const selectProductsError = (state: RootState) =>
   state.products.listError;
 export const selectProductDetailLoading = (state: RootState) =>

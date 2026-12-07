@@ -8,7 +8,6 @@ import authReducer, {
   forceClearSession,
   loginUser,
   logoutUser,
-  registerUser,
   restoreSession,
 } from "./slices/authSlice";
 import cartReducer, {
@@ -116,11 +115,7 @@ cartPersistenceMiddleware.startListening({
 
 // Merge guest cart into user-scoped storage when session starts or restores
 cartPersistenceMiddleware.startListening({
-  matcher: isAnyOf(
-    restoreSession.fulfilled,
-    loginUser.fulfilled,
-    registerUser.fulfilled
-  ),
+  matcher: isAnyOf(restoreSession.fulfilled, loginUser.fulfilled),
   effect: (_action, listenerApi) => {
     const state = listenerApi.getState() as RootState;
     const user = state.auth.user;

@@ -60,7 +60,18 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className={linkClass}>
+                  <Link to={link.path} className={linkClass} onClick={() => {
+                    if (link.path === "/") {
+                      window.scrollTo({
+                        top: 0,
+                        behavior: window.matchMedia(
+                          "(prefers-reduced-motion: reduce)"
+                        ).matches
+                          ? "instant"
+                          : "smooth",
+                      });
+                    }
+                  }}>
                     {link.name}
                   </Link>
                 </li>

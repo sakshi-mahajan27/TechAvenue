@@ -17,7 +17,7 @@ export interface StoredUser extends User {
 let loadedProducts: Product[] = [];
 const productByIdMap = new Map<string, Product>();
 
-export const users = new Map<string, StoredUser>();
+const users = new Map<string, StoredUser>();
 const userIdByEmail = new Map<string, string>();
 let usersLoaded = false;
 
@@ -131,48 +131,6 @@ export function createUserInMemory(user: StoredUser): StoredUser {
   return stored;
 }
 
-export function updateUserInStore(
-  id: string,
-  updates: Partial<Omit<StoredUser, "id">>
-): StoredUser | undefined {
-  ensureUsersLoaded();
-  const existing = users.get(id);
-  if (!existing) {
-    return undefined;
-  }
-
-  const nextEmail = updates.email
-    ? normalizeEmail(updates.email)
-    : existing.email;
-
-  if (nextEmail !== existing.email) {
-    userIdByEmail.delete(existing.email);
-    userIdByEmail.set(nextEmail, id);
-  }
-
-  const updated: StoredUser = {
-    ...existing,
-    ...updates,
-    id,
-    email: nextEmail,
-  };
-  users.set(id, updated);
-  saveUsersToFile();
-  return updated;
-}
-
-export function deleteUserInStore(id: string): boolean {
-  ensureUsersLoaded();
-  const existing = users.get(id);
-  if (!existing) {
-    return false;
-  }
-  users.delete(id);
-  userIdByEmail.delete(existing.email);
-  saveUsersToFile();
-  return true;
-}
-
 export function findUserByIdInMemory(id: string): StoredUser | undefined {
   ensureUsersLoaded();
   return users.get(id);
@@ -218,35 +176,6 @@ export function createOrderInStore(order: Order): Order {
   orders.set(order.id, order);
   saveOrdersToFile();
   return order;
-}
-
-export function updateOrderInStore(
-  id: string,
-  updates: Partial<Omit<Order, "id" | "userId">>
-): Order | undefined {
-  ensureOrdersLoaded();
-  const existing = orders.get(id);
-  if (!existing) {
-    return undefined;
-  }
-  const updated: Order = {
-    ...existing,
-    ...updates,
-    id: existing.id,
-    userId: existing.userId,
-  };
-  orders.set(id, updated);
-  saveOrdersToFile();
-  return updated;
-}
-
-export function deleteOrderInStore(id: string): boolean {
-  ensureOrdersLoaded();
-  const removed = orders.delete(id);
-  if (removed) {
-    saveOrdersToFile();
-  }
-  return removed;
 }
 
 export function findOrderByIdInStore(id: string): Order | undefined {

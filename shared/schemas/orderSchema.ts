@@ -81,11 +81,6 @@ export const createOrderSchema = z.object({
     .default("cod"),
 });
 
-export const checkoutFormSchema = addressSchema.extend({
-  deliveryMethod: z.enum(["standard", "express"]),
-});
-
 export type AddressInput = z.infer<typeof addressSchema>;
-export type CheckoutFormInput = z.infer<typeof checkoutFormSchema>;
 export type OrderItemInput = z.infer<typeof orderItemInputSchema>;
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,14 +10,9 @@ import {
   decrementQuantity,
   incrementQuantity,
   removeFromCart,
-  resolveCartProducts,
-  selectCartError,
-  selectCartItemCount,
-  selectCartItems,
-  selectCartLoading,
   selectCartPricing,
-  selectCartResolvedProducts,
 } from "../store/slices/cartSlice";
+import { useResolvedCart } from "../hooks/useResolvedCart";
 import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
 import { Button } from "../components/common/Button";
@@ -29,55 +24,12 @@ export function CartPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const items = useAppSelector(selectCartItems);
-  const resolvedProducts = useAppSelector(selectCartResolvedProducts);
-  const itemCount = useAppSelector(selectCartItemCount);
+  const { items, resolvedEntries, itemCount, isLoading, error, retryResolve } =
+    useResolvedCart();
   const pricing = useAppSelector(selectCartPricing);
-  const isLoading = useAppSelector(selectCartLoading);
-  const error = useAppSelector(selectCartError);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
   const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
-
-  const productIdsKey = useMemo(
-    () =>
-      Array.from(new Set(items.map((item) => item.productId)))
-        .sort()
-        .join(","),
-    [items]
-  );
-
-  const fetchCartDetails = useCallback(() => {
-    if (!productIdsKey) {
-      return undefined;
-    }
-    return dispatch(resolveCartProducts(productIdsKey.split(",")));
-  }, [dispatch, productIdsKey]);
-
-  useEffect(() => {
-    const promise = fetchCartDetails();
-    return () => {
-      promise?.abort();
-    };
-  }, [fetchCartDetails]);
-
-  const resolvedEntries = useMemo(
-    () =>
-      items
-        .map((item) => ({
-          item,
-          product: resolvedProducts[item.productId],
-        }))
-        .filter(
-          (
-            entry
-          ): entry is {
-            item: (typeof items)[number];
-            product: NonNullable<typeof entry.product>;
-          } => Boolean(entry.product)
-        ),
-    [items, resolvedProducts]
-  );
 
   const handleCheckout = () => {
     if (itemCount === 0) {
@@ -205,7 +157,7 @@ export function CartPage() {
                 title="Could not load cart items"
                 message={error}
                 onRetry={() => {
-                  void fetchCartDetails();
+                  void retryResolve();
                 }}
               />
             )}

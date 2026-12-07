@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,19 +20,11 @@ import {
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { selectAuthUser } from "../store/slices/authSlice";
 import {
-  resolveCartProducts,
-  selectCartError,
-  selectCartItemCount,
-  selectCartItems,
-  selectCartLoading,
-  selectCartResolvedProducts,
-  selectCartSubtotal,
-} from "../store/slices/cartSlice";
-import {
   selectCheckoutAddress,
   selectCheckoutDeliveryMethod,
   setCheckoutAddress,
 } from "../store/slices/checkoutSlice";
+import { useResolvedCart } from "../hooks/useResolvedCart";
 import * as locationService from "../services/locationService";
 import { getApiErrorMessage } from "../utils/errorHandler";
 import { Input } from "../components/common/Input";
@@ -47,12 +39,15 @@ export function CheckoutPage() {
   const user = useAppSelector(selectAuthUser);
   const savedAddress = useAppSelector(selectCheckoutAddress);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
-  const items = useAppSelector(selectCartItems);
-  const resolvedProducts = useAppSelector(selectCartResolvedProducts);
-  const itemCount = useAppSelector(selectCartItemCount);
-  const subtotal = useAppSelector(selectCartSubtotal);
-  const isLoadingProducts = useAppSelector(selectCartLoading);
-  const productsError = useAppSelector(selectCartError);
+  const {
+    items,
+    resolvedEntries,
+    itemCount,
+    subtotal,
+    isLoading: isLoadingProducts,
+    error: productsError,
+    retryResolve,
+  } = useResolvedCart();
 
   const [isLocating, setIsLocating] = useState(false);
   const [locationFeedback, setLocationFeedback] = useState<{
@@ -106,46 +101,6 @@ export function CheckoutPage() {
       reset(defaultValues);
     }
   }, [savedAddress, user, isDirty, reset, defaultValues]);
-
-  const productIdsKey = useMemo(
-    () =>
-      Array.from(new Set(items.map((item) => item.productId)))
-        .sort()
-        .join(","),
-    [items]
-  );
-
-  const fetchCartDetails = useCallback(() => {
-    if (!productIdsKey) {
-      return undefined;
-    }
-    return dispatch(resolveCartProducts(productIdsKey.split(",")));
-  }, [dispatch, productIdsKey]);
-
-  useEffect(() => {
-    const promise = fetchCartDetails();
-    return () => {
-      promise?.abort();
-    };
-  }, [fetchCartDetails]);
-
-  const resolvedEntries = useMemo(
-    () =>
-      items
-        .map((item) => ({
-          item,
-          product: resolvedProducts[item.productId],
-        }))
-        .filter(
-          (
-            entry
-          ): entry is {
-            item: (typeof items)[number];
-            product: NonNullable<typeof entry.product>;
-          } => Boolean(entry.product)
-        ),
-    [items, resolvedProducts]
-  );
 
   const handleUseCurrentLocation = () => {
     // Check for a secure connection
@@ -582,7 +537,7 @@ export function CheckoutPage() {
               deliveryMethod={deliveryMethod}
               isLoadingProducts={isLoadingProducts}
               productsError={productsError}
-              onRetryProducts={() => void fetchCartDetails()}
+              onRetryProducts={() => void retryResolve()}
               actions={
                 <Button
                   type="submit"

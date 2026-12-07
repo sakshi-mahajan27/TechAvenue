@@ -21,7 +21,7 @@
       "Connectivity": "5G, Wi-Fi 6E, USB-C (USB 3)",
       "Protection": "IP68 Ceramic Shield"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-002",
@@ -161,7 +161,7 @@
       "Camera": "12MP Triple Pro Camera (3x Telephoto)",
       "Protection": "IP68"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-008",
@@ -297,7 +297,7 @@
       "Battery": "5000 mAh, 45W Wired",
       "Included": "Built-in S Pen"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-014",
@@ -838,7 +838,7 @@
       "Storage": "512GB NVMe SSD",
       "Weight": "1.95 kg"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-038",
@@ -925,7 +925,7 @@
       "Storage": "512GB SSD",
       "Ports": "Thunderbolt 3, USB-C, 2x USB-A, HDMI, RJ45"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-042",
@@ -1038,7 +1038,7 @@
       "Audio": "Bang & Olufsen Quad Speakers",
       "Weight": "1.29 kg"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-047",
@@ -1125,7 +1125,7 @@
       "Storage": "1TB NVMe SSD",
       "Weight": "1.20 kg"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-051",
@@ -1436,7 +1436,7 @@
       "Connectivity": "Wi-Fi 6, USB-C",
       "Weight": "293 g"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-065",
@@ -1459,7 +1459,7 @@
       "Battery": "11200 mAh, 45W",
       "Included": "Magnetic S Pen"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-066",
@@ -1763,7 +1763,7 @@
       "Protection": "IPX8 Waterproof",
       "Battery": "Up to 10 Weeks"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-080",
@@ -1875,7 +1875,7 @@
       "Protection": "IP54 Dust & Sweat",
       "Features": "Active Noise Cancellation, Transparency"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-085",
@@ -1983,7 +1983,7 @@
       "Included": "Hard Carry Case + Airline Adapter",
       "Weight": "195 g"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-090",
@@ -2711,7 +2711,7 @@
       "Battery": "Up to 21 Days (+3 Days Solar)",
       "WaterResistance": "10ATM"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-124",
@@ -2755,7 +2755,7 @@
       "Battery": "Up to 14 Days",
       "WaterResistance": "5ATM"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-126",
@@ -2928,7 +2928,7 @@
       "Video": "4K 30p C-Log",
       "Mount": "Canon RF"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-134",
@@ -2950,7 +2950,7 @@
       "Burst": "7 fps",
       "Mount": "Canon EF"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-135",
@@ -3081,7 +3081,7 @@
       "Video": "4K UHD 30p",
       "Weight": "450 g"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-141",
@@ -3116,7 +3116,6 @@
     "rating": 4.6,
     "reviewCount": 2037,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_01.jpg",
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg/960px-Sony_a7_III_Full-Frame_Mirror_less_camera_with_Sony_-_FE_24-105mm_F4_G_OSS_lens_02.jpg"
     ],
     "specifications": {
@@ -3125,7 +3124,7 @@
       "Video": "4K HDR (HLG / S-Log3)",
       "Mount": "Sony E-Mount"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-143",
@@ -3210,7 +3209,7 @@
       "Video": "DCI 4K 60p 10-bit",
       "Slots": "Dual UHS-II SD"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-147",
@@ -3317,7 +3316,7 @@
       "Brightness": "600 nits, True Tone",
       "Ports": "1x Thunderbolt 3 (96W Host), 3x USB-C"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-152",
@@ -3394,7 +3393,7 @@
     "rating": 4.1,
     "reviewCount": 247,
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/LG_UltraWide_monitors.jpg/960px-LG_UltraWide_monitors.jpg"
+      "https://www.lg.com/content/dam/channel/wcms/jp/images/monitor/mnt-ultrawide-34wq500/ultrawide-34wq500-gallery-2022/02-gallery/ultrawide-34wq500-gallery-01-2010.jpg"
     ],
     "specifications": {
       "Size": "34-inch 21:9 UltraWide IPS",
@@ -3402,7 +3401,7 @@
       "ColorGamut": "99% sRGB",
       "Ports": "HDMI, DisplayPort"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-156",
@@ -3780,7 +3779,7 @@
       "Features": "Touchpad, Light Bar, Six-Axis Gyro",
       "Audio": "Speaker + 3.5mm Jack"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-174",
@@ -3800,7 +3799,7 @@
       "Connectivity": "Xbox Wireless + Bluetooth + USB-C",
       "Battery": "2x AA"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-175",
@@ -3842,7 +3841,7 @@
       "Switches": "LIGHTFORCE Hybrid",
       "Battery": "Up to 95 Hours"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-177",
@@ -4004,7 +4003,7 @@
       "Buttons": "19 Programmable",
       "Ergonomics": "Right-Handed Ring-Finger Rest"
     },
-    "featured": false
+    "featured": true
   },
   {
     "id": "PROD-185",
@@ -4352,7 +4351,7 @@
       "Protection": "IP67 Waterproof & Dustproof",
       "Connectivity": "Bluetooth 5.3 + PartyBoost"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-202",
@@ -4809,7 +4808,7 @@
       "Protection": "IP65 + 3m Drop",
       "Interface": "USB 3.2 Gen 2 (10Gbps)"
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "PROD-224",
