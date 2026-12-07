@@ -20,6 +20,7 @@ export interface JwtTokenPayload {
   sub: string;
 }
 
+// Restrict cookie access to HTTP requests and enable Secure flag under production HTTPS
 export function getAuthCookieOptions(): CookieOptions {
   return {
     httpOnly: true,
@@ -39,6 +40,9 @@ export function getClearCookieOptions(): CookieOptions {
   };
 }
 
+/**
+ * Creates a new user with a salted bcrypt password hash and returns the sanitized profile.
+ */
 export async function registerUser(input: RegisterInput): Promise<User> {
   const normalizedEmail = normalizeEmail(input.email);
   const existing = findUserByEmailInMemory(normalizedEmail);
@@ -65,6 +69,9 @@ export async function registerUser(input: RegisterInput): Promise<User> {
   return sanitizeUser(storedUser);
 }
 
+/**
+ * Authenticates credentials against stored bcrypt hashes and issues a 24-hour signed JWT.
+ */
 export async function loginUser(
   input: LoginInput
 ): Promise<{ user: User; token: string }> {

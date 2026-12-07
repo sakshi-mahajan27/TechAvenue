@@ -12,6 +12,9 @@ function formatZodErrors(error: ZodError): Record<string, string> {
   return fieldErrors;
 }
 
+/**
+ * Validates an untrusted payload with a Zod schema and throws a 400 AppError with per-field messages.
+ */
 export function parseWithSchema<T>(
   schema: ZodType<T>,
   payload: unknown,

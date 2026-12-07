@@ -1,3 +1,4 @@
+// Standard JSON response envelopes returned by all backend API endpoints.
 import type { Order } from "./order.js";
 
 export interface ApiSuccess<T> {

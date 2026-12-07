@@ -1,3 +1,4 @@
+// Visual 3-step checkout progress indicator allowing navigation back to completed steps.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 

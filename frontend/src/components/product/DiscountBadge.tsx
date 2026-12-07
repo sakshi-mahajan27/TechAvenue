@@ -1,3 +1,4 @@
+// Percentage savings pill rendered only when originalPrice exceeds current selling price.
 import { calculateDiscountPercentage } from "@techavenue/shared";
 
 export interface DiscountBadgeProps {

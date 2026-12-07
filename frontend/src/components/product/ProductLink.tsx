@@ -8,6 +8,10 @@ export interface ProductLinkProps
   children: ReactNode;
 }
 
+/**
+ * Product navigation link capturing live scrollY on normal clicks for accurate Back restoration
+ * while keeping right-click and modifier-click new-tab navigation native.
+ */
 export function ProductLink({
   productId,
   children,

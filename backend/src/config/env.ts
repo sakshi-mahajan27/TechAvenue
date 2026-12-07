@@ -14,6 +14,7 @@ const isProduction = rawNodeEnv === "production";
 const parsedPort = Number(process.env.PORT ?? 5000);
 const port = Number.isInteger(parsedPort) && parsedPort > 0 ? parsedPort : 5000;
 
+// Fail fast in production so the server never starts with a weak fallback signing secret
 const jwtSecret = process.env.JWT_SECRET ?? (isProduction ? "" : "dev_local_secret_change_in_production");
 
 if (isProduction && !jwtSecret) {

@@ -1,3 +1,4 @@
+// Order confirmation view: renders itemized order summary either from checkout navigation state or GET /api/orders/:id.
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -25,6 +26,7 @@ interface OrderLocationState {
 export function OrderConfirmationPage() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
+  // Reuse order passed via navigation state right after checkout; fetch from API on direct load/refresh
   const stateOrder = (location.state as OrderLocationState | null)?.order;
   const initialOrder =
     stateOrder && id && stateOrder.id === id ? stateOrder : null;
@@ -33,6 +35,7 @@ export function OrderConfirmationPage() {
   const [isLoading, setIsLoading] = useState(!initialOrder);
   const [error, setError] = useState<string | null>(null);
 
+  // Fetches order record from backend when loaded via bookmark, refresh, or profile history
   const loadOrder = useCallback(
     async (signal?: AbortSignal) => {
       if (!id) {
@@ -66,6 +69,7 @@ export function OrderConfirmationPage() {
     [id]
   );
 
+  // Skip extra API request when full order object was passed through React Router state
   useEffect(() => {
     if (initialOrder) {
       setOrder(initialOrder);

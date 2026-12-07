@@ -16,10 +16,12 @@ const initialState: CheckoutState = {
   deliveryConfirmed: false,
 };
 
+// Holds validated checkout step state so Delivery and Payment steps can enforce route guards.
 const checkoutSlice = createSlice({
   name: "checkout",
   initialState,
   reducers: {
+// Stores validated shipping address and marks step 1 complete
     setCheckoutAddress(state, action: PayloadAction<AddressInput>) {
       state.address = action.payload;
       state.addressValidated = true;
@@ -29,6 +31,7 @@ const checkoutSlice = createSlice({
       state.deliveryMethod = action.payload;
     },
 
+    // Step 2 can only be confirmed after step 1 address validation succeeded
     confirmCheckoutDelivery(state) {
       if (state.addressValidated) {
         state.deliveryConfirmed = true;

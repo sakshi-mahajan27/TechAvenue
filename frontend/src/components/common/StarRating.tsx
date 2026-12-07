@@ -20,6 +20,7 @@ export function StarRating({
   const safeRating = Number.isFinite(rating)
     ? Math.min(MAX_STARS, Math.max(0, rating))
     : 0;
+  // Round to nearest 0.5 star step so decimals display full, half, or empty Font Awesome stars
   const roundedHalf = Math.round(safeRating * 2) / 2;
   const formattedRating = safeRating.toFixed(1);
 

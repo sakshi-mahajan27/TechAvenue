@@ -11,6 +11,7 @@ export function handleProductImageError(
   event: SyntheticEvent<HTMLImageElement>
 ): void {
   const img = event.currentTarget;
+  // Guard against infinite onError loops if the fallback image itself fails to load
   if (img.dataset.fallbackApplied === "true") {
     return;
   }

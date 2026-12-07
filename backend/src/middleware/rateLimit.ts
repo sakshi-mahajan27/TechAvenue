@@ -29,6 +29,9 @@ function pruneExpiredBuckets(
   }
 }
 
+/**
+ * Creates a bounded in-memory fixed-window IP rate limiter returning HTTP 429 with Retry-After.
+ */
 export function createRateLimiter({
   windowMs,
   maxRequests,

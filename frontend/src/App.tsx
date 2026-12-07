@@ -25,6 +25,7 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { parseRestoreScrollY } from "./utils/productNavigation";
 
+// Wraps React Router with the native View Transitions API where supported.
 function ViewTransitionRouter({ children }: { children: ReactNode }) {
   const historyRef = useRef<ReturnType<
     typeof UNSAFE_createBrowserHistory
@@ -53,6 +54,7 @@ function ViewTransitionRouter({ children }: { children: ReactNode }) {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      // Skip scroll-to-top when returning from product details with a saved scroll offset
       const restoreScrollY = parseRestoreScrollY(nextState.location.state);
       const targetScrollY = restoreScrollY ?? 0;
 
@@ -101,6 +103,7 @@ export function App() {
   useEffect(() => {
     void dispatch(restoreSession());
 
+    // Fade out the pre-React #initial-loader once initial hydration mounts
     const initialLoader = document.getElementById("initial-loader");
     if (!initialLoader) {
       return;

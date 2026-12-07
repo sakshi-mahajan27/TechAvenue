@@ -12,6 +12,9 @@ export interface PaginationProps {
 
 type PageToken = number | "ellipsis";
 
+/**
+ * Builds page numbers with ellipsis tokens when total pages exceed 7.
+ */
 function buildPageTokens(currentPage: number, totalPages: number): PageToken[] {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);

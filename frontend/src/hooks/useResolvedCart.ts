@@ -16,6 +16,10 @@ export interface ResolvedCartEntry {
   product: Product;
 }
 
+/**
+ * Resolves cart item IDs into full product records and subscribes to backend updates.
+ * Keys fetches by sorted product IDs so quantity adjustments do not trigger redundant requests.
+ */
 export function useResolvedCart() {
   const dispatch = useAppDispatch();
   const items = useAppSelector(selectCartItems);

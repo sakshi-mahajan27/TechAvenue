@@ -1,3 +1,4 @@
+// Shared Indian Rupee formatter rounding out decimals to whole INR amounts
 const inrFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",

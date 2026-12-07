@@ -1,3 +1,4 @@
+// Reusable labelled form input supporting validation error alerts, helper text, and password visibility toggle.
 import { forwardRef, useId, useState, type InputHTMLAttributes } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
@@ -27,6 +28,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const errorId = error ? `${inputId}-error` : undefined;
   const helperId = helperText && !error ? `${inputId}-helper` : undefined;
 
+  // Switch password inputs temporarily to plain text when the visibility toggle is active
   const isPasswordField = type === "password";
   const effectiveType = isPasswordField && showPassword ? "text" : type;
 

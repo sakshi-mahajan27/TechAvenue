@@ -1,3 +1,4 @@
+// Sticky storefront header with navigation links, theme switcher, cart count badge, and mobile drawer trigger.
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -22,6 +23,7 @@ export function Navbar() {
   const themeMode = useAppSelector(selectThemeMode);
   const isDark = themeMode === "dark";
 
+  // Highlight active route link with accent styling
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
       "text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded px-1.5 py-1",

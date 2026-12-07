@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Order, Product, User } from "@techavenue/shared";
 
+// In-memory data store backed by atomic JSON file persistence (no external database).
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, "../../data");
@@ -14,6 +15,7 @@ export interface StoredUser extends User {
   passwordHash: string;
 }
 
+// Lazy loaders + O(1) index maps (productByIdMap, userIdByEmail) synchronized with JSON files
 let loadedProducts: Product[] = [];
 const productByIdMap = new Map<string, Product>();
 
@@ -44,6 +46,7 @@ function readJsonArrayFile<T>(filePath: string, label: string): T[] {
   return parsed as T[];
 }
 
+// Write to a sibling temp file and rename atomically to prevent partial JSON corruption on crash
 function writeJsonArrayAtomic<T>(filePath: string, items: T[]): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const tempPath = `${filePath}.tmp`;
@@ -59,6 +62,7 @@ function saveOrdersToFile(): void {
   writeJsonArrayAtomic(ORDERS_DATA_PATH, Array.from(orders.values()));
 }
 
+// Loads products.json into memory and builds O(1) productByIdMap lookup
 export function loadProductsIntoMemory(): Product[] {
   if (!fs.existsSync(PRODUCTS_DATA_PATH)) {
     throw new Error(`Product dataset not found at ${PRODUCTS_DATA_PATH}`);
@@ -142,6 +146,9 @@ export function findUserByEmailInMemory(email: string): StoredUser | undefined {
   return userId ? users.get(userId) : undefined;
 }
 
+/**
+ * Strips sensitive fields such as passwordHash before returning user data to callers.
+ */
 export function sanitizeUser(stored: StoredUser): User {
   return {
     id: stored.id,
@@ -195,6 +202,7 @@ export function findOrderByNumberInStore(
   return undefined;
 }
 
+// Returns user's persisted orders sorted newest-first for profile order history
 export function findOrdersByUserIdInStore(userId: string): Order[] {
   ensureOrdersLoaded();
   return Array.from(orders.values())

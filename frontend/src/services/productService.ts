@@ -1,3 +1,4 @@
+// Product catalogue API client helpers with AbortSignal cancellation support.
 import type {
   ApiSuccess,
   BrandsData,
@@ -97,6 +98,7 @@ export async function fetchProductById(
   return response.data.data.product;
 }
 
+// POSTs cart item IDs in batch so cart totals stay aligned with live backend pricing
 export async function fetchProductsByIds(
   ids: string[],
   signal?: AbortSignal

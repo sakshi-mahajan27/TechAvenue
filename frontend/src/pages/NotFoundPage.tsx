@@ -1,3 +1,4 @@
+// Fallback 404 page shown for unmatched routes with quick links back to Home and Shop.
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faStore } from "@fortawesome/free-solid-svg-icons";

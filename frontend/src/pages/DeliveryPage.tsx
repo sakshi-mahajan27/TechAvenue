@@ -1,3 +1,4 @@
+// Checkout Step 2: displays the saved shipping address and lets shoppers select Standard or Express delivery.
 import { useMemo } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -35,11 +36,13 @@ export function DeliveryPage() {
     retryResolve,
   } = useResolvedCart();
 
+  // Recompute delivery fee and order totals dynamically as the delivery tier changes
   const pricing = useMemo(
     () => calculateOrderPricing(subtotal, deliveryMethod),
     [subtotal, deliveryMethod]
   );
 
+  // Guard against direct URL access when the cart is empty or step 1 (address) is incomplete
   if (items.length === 0) {
     return <Navigate to="/cart" replace />;
   }
@@ -48,6 +51,7 @@ export function DeliveryPage() {
     return <Navigate to="/checkout" replace />;
   }
 
+  // Marks delivery selection complete before advancing to payment
   const handleContinueToPayment = () => {
     dispatch(confirmCheckoutDelivery());
     navigate("/checkout/payment");

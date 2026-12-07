@@ -1,3 +1,4 @@
+// Authentication routes: rate-limited register/login endpoints, logout, and session check.
 import { Router } from "express";
 import * as authController from "../controllers/authController.js";
 import { authenticate } from "../middleware/authenticate.js";
@@ -5,6 +6,7 @@ import { createRateLimiter } from "../middleware/rateLimit.js";
 
 const authRouter = Router();
 
+// Cap registration & login bursts per IP to mitigate credential stuffing and spam accounts
 const registerRateLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   maxRequests: 15,

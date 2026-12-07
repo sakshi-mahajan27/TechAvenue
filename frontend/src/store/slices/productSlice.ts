@@ -1,3 +1,4 @@
+// Product catalogue slice: manages filtered listings, category/brand metadata, and details view.
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import type {
@@ -123,6 +124,7 @@ const productSlice = createSlice({
       .addCase(loadProducts.pending, (state, action) => {
         state.listStatus = "loading";
         state.listError = null;
+        // Track active request ID so out-of-order responses never overwrite newer results
         state.currentListRequestId = action.meta.requestId;
       })
       .addCase(loadProducts.fulfilled, (state, action) => {
@@ -134,6 +136,7 @@ const productSlice = createSlice({
         state.items = action.payload.products;
         state.pagination = action.payload.pagination;
       })
+// Ignore aborted thunks so fast filter/search typing never flashes error states
       .addCase(loadProducts.rejected, (state, action) => {
         if (
           action.meta.aborted ||

@@ -8,6 +8,7 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler): void {
   onUnauthorized = handler;
 }
 
+// Shared Axios instance sending HTTP-only session cookies with every /api request
 export const api = axios.create({
   baseURL: "/api",
   withCredentials: true,
@@ -21,6 +22,7 @@ api.interceptors.response.use(
   (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       const requestUrl = error.config?.url ?? "";
+      // Failed sign-in or sign-up attempts should surface field/auth errors, not clear session globally
       const isPublicAuthAttempt =
         requestUrl.includes("/auth/login") ||
         requestUrl.includes("/auth/register");

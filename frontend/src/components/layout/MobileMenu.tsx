@@ -1,3 +1,4 @@
+// Portal-based slide-over navigation drawer for mobile viewports with Escape-key and route-change auto-close.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -34,6 +35,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const [isVisible, setIsVisible] = useState(isOpen);
   const previousRouteRef = useRef(`${location.pathname}${location.search}`);
 
+  // Automatically close the mobile drawer when React Router navigates to a new route or query string
   useEffect(() => {
     const currentRoute = `${location.pathname}${location.search}`;
     if (previousRouteRef.current !== currentRoute) {
@@ -44,9 +46,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     }
   }, [location.pathname, location.search, isOpen, onClose]);
 
+  // Manage portal mount/unmount lifecycle so close animation finishes before removing DOM nodes
   useEffect(() => {
     if (isOpen) {
       setIsRendered(true);
+      // Wait two frames after mount so CSS slide/fade transitions animate smoothly from off-screen
       let raf2 = 0;
       const raf1 = window.requestAnimationFrame(() => {
         raf2 = window.requestAnimationFrame(() => {
@@ -79,6 +83,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     };
   }, [isOpen]);
 
+  // Lock body scroll and listen for Escape while the drawer is mounted
   useEffect(() => {
     if (!isRendered) {
       return;
@@ -118,6 +123,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         : "text-primary hover:bg-muted/60",
     ].join(" ");
 
+  // Portal to body so header backdrop-filter/view-transition styles do not clip fixed positioning
   return createPortal(
     <div
       id="mobile-navigation-drawer"

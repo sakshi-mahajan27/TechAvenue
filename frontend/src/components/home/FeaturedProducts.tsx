@@ -1,3 +1,4 @@
+// Homepage featured showcase rendering up to eight highlighted products with scroll reveal animation.
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
@@ -20,6 +21,7 @@ export function FeaturedProducts({
   error,
   onRetry,
 }: FeaturedProductsProps) {
+  // Cap the homepage grid to 8 featured items to preserve symmetrical 4-column desktop rows
   const displayProducts = products.slice(0, 8);
   const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
 

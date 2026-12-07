@@ -16,6 +16,9 @@ function extractOrigin(rawUrl: string): string | null {
   }
 }
 
+/**
+ * Attaches baseline HTTP security headers across all responses.
+ */
 export function securityHeaders(
   _req: Request,
   res: Response,
@@ -31,6 +34,10 @@ export function securityHeaders(
   next();
 }
 
+/**
+ * Guards state-changing /api requests against cross-site request forgery
+ * using Sec-Fetch-Site and Origin/Referer validation.
+ */
 export function enforceSameOrigin(
   req: Request,
   _res: Response,

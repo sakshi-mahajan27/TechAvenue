@@ -1,7 +1,9 @@
+// Sort dropdown synchronized with backend ProductSortOption keys via ShopPage URL parameters.
 import type { ProductSortOption } from "@techavenue/shared";
 
 export const DEFAULT_PRODUCT_SORT: ProductSortOption = "featured";
 
+// Human-readable dropdown labels corresponding 1:1 with backend sort option keys
 export const PRODUCT_SORT_LABELS: Record<ProductSortOption, string> = {
   featured: "Featured",
   "price-asc": "Price: Low to High",

@@ -1,3 +1,4 @@
+// Barrel export for shared TypeScript types, Zod schemas, and pricing helpers used by frontend and backend.
 export * from "./types/api.js";
 export * from "./types/product.js";
 export * from "./types/user.js";

@@ -1,3 +1,4 @@
+// Handle POST /api/orders, GET /api/orders, and GET /api/orders/:id for authenticated users.
 import type { Request, Response } from "express";
 import {
   createOrderSchema,
@@ -9,6 +10,7 @@ import { parseWithSchema } from "../middleware/validate.js";
 import * as orderService from "../services/orderService.js";
 import { AppError } from "../utils/AppError.js";
 
+// POST /api/orders: validates checkout payload and persists an order with server-computed totals
 export function createOrder(
   req: Request,
   res: Response<ApiSuccess<OrderData>>
@@ -32,6 +34,7 @@ export function createOrder(
   });
 }
 
+// GET /api/orders: lists all orders belonging strictly to req.user.id
 export function listOrders(
   req: Request,
   res: Response<ApiSuccess<OrdersData>>
@@ -48,6 +51,7 @@ export function listOrders(
   });
 }
 
+// GET /api/orders/:id: fetches a single order after verifying user ownership
 export function getOrderById(
   req: Request,
   res: Response<ApiSuccess<OrderData>>

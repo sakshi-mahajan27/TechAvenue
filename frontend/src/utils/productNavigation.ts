@@ -1,11 +1,15 @@
 import type { Location } from "react-router-dom";
 
+// Helpers for preserving return route and scroll position when navigating to product details.
 export interface ProductNavigationState {
   from?: string;
   scrollY?: number;
   restoreScrollY?: number;
 }
 
+/**
+ * Validates that a return path is a safe internal route, blocking protocol-relative redirects.
+ */
 export function isSafeInternalRoute(route: unknown): route is string {
   return (
     typeof route === "string" &&

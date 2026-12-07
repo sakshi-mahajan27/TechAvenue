@@ -1,3 +1,4 @@
+// Authentication API calls; session cookies are sent and received automatically by api.ts.
 import type {
   ApiSuccess,
   AuthUserData,

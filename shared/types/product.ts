@@ -1,3 +1,4 @@
+// Shared product domain types and canonical category/sort enums reused by frontend and backend.
 export const PRODUCT_CATEGORIES = [
   "Smartphones",
   "Laptops",
@@ -28,6 +29,7 @@ export interface Product {
   featured: boolean;
 }
 
+// Supported backend sorting options; "featured" acts as the default Shop order
 export const PRODUCT_SORT_OPTIONS = [
   "featured",
   "price-asc",

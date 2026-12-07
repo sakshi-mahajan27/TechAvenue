@@ -1,3 +1,4 @@
+// Account registration page: validates signup fields via shared Zod schema and redirects to login with prefilled email.
 import { useEffect } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -54,6 +55,7 @@ export function RegisterPage() {
     },
   });
 
+  // Clear any prior auth error when entering or leaving the registration page
   useEffect(() => {
     dispatch(clearAuthError());
     return () => {
@@ -65,6 +67,7 @@ export function RegisterPage() {
     return <Navigate to="/" replace />;
   }
 
+  // Creates the user account and forwards the registered email plus original redirect intent to /login
   const onSubmit = async (values: RegisterInput) => {
     const result = await dispatch(registerUser(values));
 

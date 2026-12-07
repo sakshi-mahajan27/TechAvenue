@@ -36,6 +36,7 @@ export function resolveProductCategory(
   return CATEGORY_LOOKUP.get(input.trim().toLowerCase());
 }
 
+// Deterministic tie-breaker when primary sort values match across pages
 function compareTieBreak(a: Product, b: Product): number {
   const reviewDiff = b.reviewCount - a.reviewCount;
   if (reviewDiff !== 0) {
@@ -64,6 +65,9 @@ const SORT_COMPARATORS: Record<
     compareTieBreak(a, b),
 };
 
+/**
+ * Filters, searches, sorts across all matches, and slices the requested catalogue page.
+ */
 export function listProducts(filters: ProductFilterOptions): ProductListData {
   const allProducts = getLoadedProducts();
   const normalizedSearch = filters.search?.trim().toLowerCase();
@@ -100,6 +104,7 @@ export function listProducts(filters: ProductFilterOptions): ProductListData {
     return true;
   });
 
+  // Sort a shallow copy before pagination so global order stays intact without mutating store state
   const activeSort: ProductSortOption = filters.sort ?? "featured";
   const sorted = [...filtered].sort(SORT_COMPARATORS[activeSort]);
 
@@ -107,6 +112,7 @@ export function listProducts(filters: ProductFilterOptions): ProductListData {
   const totalProducts = sorted.length;
   const totalPages = totalProducts > 0 ? Math.ceil(totalProducts / pageSize) : 0;
   const requestedPage = filters.page ?? 1;
+  // Clamp requested page within available range when narrow filters shrink result sets
   const currentPage =
     totalPages > 0 ? Math.min(Math.max(1, requestedPage), totalPages) : 1;
   const startIndex = (currentPage - 1) * pageSize;
@@ -155,6 +161,9 @@ export function getBrands(category?: ProductCategory): string[] {
   return Array.from(brands).sort((a, b) => a.localeCompare(b));
 }
 
+/**
+ * Resolves unique product IDs for guest/persisted cart hydration, silently omitting missing items.
+ */
 export function getProductsByBatch(ids: string[]): Product[] {
   const seen = new Set<string>();
   const resolved: Product[] = [];

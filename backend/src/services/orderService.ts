@@ -25,6 +25,7 @@ function buildUniqueOrderNumber(date: Date): string {
   const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
   const dd = String(date.getUTCDate()).padStart(2, "0");
 
+  // Retry random hex suffix until unique against persisted orders
   while (true) {
     const suffix = randomBytes(4).toString("hex").toUpperCase();
     const candidate = `ORD-${yyyy}${mm}${dd}-${suffix}`;
@@ -45,6 +46,7 @@ function calculateEstimatedDeliveryDate(
   return estimated.toISOString();
 }
 
+// Trim optional fields and omit blank optional strings cleanly from persisted JSON
 function normalizeAddress(address: CreateOrderInput["address"]): Address {
   const addressLine2 = address.addressLine2?.trim();
   const landmark = address.landmark?.trim();
@@ -63,7 +65,12 @@ function normalizeAddress(address: CreateOrderInput["address"]): Address {
   };
 }
 
+/**
+ * Creates a persisted order using authoritative server-side product prices and pricing rules.
+ * Any client-supplied prices or totals are ignored.
+ */
 export function createOrder(userId: string, input: CreateOrderInput): Order {
+  // Collapse duplicate product entries so pricing iterates over unique product IDs cleanly
   const aggregatedQuantities = new Map<string, number>();
 
   for (const item of input.items) {
@@ -134,6 +141,9 @@ export function getOrdersForUser(userId: string): Order[] {
   return findOrdersByUserIdInStore(userId);
 }
 
+/**
+ * Returns an order only if it belongs to the requesting user; rejects cross-user access with 403.
+ */
 export function getOrderByIdForUser(orderId: string, userId: string): Order {
   const order = findOrderByIdInStore(orderId);
   if (!order) {

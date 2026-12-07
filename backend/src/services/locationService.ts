@@ -4,6 +4,8 @@ import type {
 } from "@techavenue/shared";
 import { AppError } from "../utils/AppError.js";
 
+// Proxies OpenStreetMap Nominatim reverse geocoding with User-Agent identification,
+// 24h rounded-coordinate caching, per-user rate limits, and global 1 req/s upstream spacing.
 const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/reverse";
 const NOMINATIM_USER_AGENT =
   "TechAvenue-MiniStore/1.0 (Assessment Project; Node.js)";
@@ -81,6 +83,7 @@ function getCachedLocation(cacheKey: string): ReverseGeocodeData | undefined {
   return entry.data;
 }
 
+// Evict the oldest cached entry when capacity reaches MAX_CACHE_ENTRIES (FIFO bound)
 function setCachedLocation(cacheKey: string, data: ReverseGeocodeData): void {
   if (geocodeCache.size >= MAX_CACHE_ENTRIES) {
     const oldestKey = geocodeCache.keys().next().value;
@@ -95,6 +98,7 @@ function setCachedLocation(cacheKey: string, data: ReverseGeocodeData): void {
   });
 }
 
+// Serialize upstream Nominatim requests globally to satisfy OpenStreetMap's 1 req/s policy
 async function scheduleUpstreamFetch<T>(fn: () => Promise<T>): Promise<T> {
   const previous = upstreamQueue;
   let releaseQueue: () => void = () => {};
@@ -161,6 +165,7 @@ function normalizeNominatimPayload(
   );
 
   const state = pickFirstNonEmpty(raw.state);
+  // Discard malformed or non-6-digit Indian PIN codes so UI form validation stays clean
   const rawPostal = raw.postcode?.replace(/\s+/g, "").trim();
   const postalCode =
     rawPostal && (!withinIndia || /^[1-9]\d{5}$/.test(rawPostal))
@@ -182,6 +187,9 @@ function normalizeNominatimPayload(
   };
 }
 
+/**
+ * Resolves coordinates to a normalized address, checking rate limit and cache before calling Nominatim.
+ */
 export async function reverseGeocodeCoordinates(
   userId: string,
   lat: number,
@@ -189,6 +197,7 @@ export async function reverseGeocodeCoordinates(
 ): Promise<ReverseGeocodeData> {
   enforceUserRateLimit(userId);
 
+  // Round coordinates to ~11m precision to maximize cache hits for nearby requests
   const cacheKey = `${lat.toFixed(4)},${lon.toFixed(4)}`;
   const cached = getCachedLocation(cacheKey);
   if (cached) {

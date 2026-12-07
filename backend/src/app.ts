@@ -21,11 +21,16 @@ import { enforceSameOrigin, securityHeaders } from "./middleware/security.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+/**
+ * Configures the Express application: security middleware, API routes,
+ * static frontend serving in production, and centralized error handling.
+ */
 export function createApp(): Express {
   const app = express();
   app.disable("x-powered-by");
 
   if (env.isProduction) {
+    // Trust first reverse-proxy hop so req.ip and req.protocol reflect HTTPS client requests
     app.set("trust proxy", 1);
   }
 
@@ -63,6 +68,7 @@ export function createApp(): Express {
     if (fs.existsSync(indexHtmlPath)) {
       app.use(express.static(frontendDistPath));
 
+      // Serve SPA entry only for extensionless GET navigation paths; let missing asset extensions 404
       app.use((req: Request, res: Response, next: NextFunction) => {
         if (req.method !== "GET" || path.extname(req.path)) {
           next();

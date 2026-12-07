@@ -1,3 +1,4 @@
+// Reusable button primitive supporting visual variants, sizes, and integrated loading spinner state.
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
@@ -39,6 +40,7 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
+  // Disable interaction when explicitly disabled or while an async submission is in flight
   const isDisabled = Boolean(disabled || isLoading);
 
   return (

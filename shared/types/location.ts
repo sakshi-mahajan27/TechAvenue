@@ -1,3 +1,4 @@
+// Shared reverse-geocoding response types returned by /api/location/reverse.
 export interface ReverseGeocodeAddress {
   addressLine1?: string;
   addressLine2?: string;

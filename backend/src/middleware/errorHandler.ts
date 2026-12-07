@@ -2,6 +2,10 @@ import type { Request, Response, NextFunction } from "express";
 import type { ApiError } from "@techavenue/shared";
 import { AppError } from "../utils/AppError.js";
 
+/**
+ * Centralized Express error handler that formats operational errors cleanly
+ * and hides internal error details when running in production.
+ */
 export function errorHandler(
   err: unknown,
   _req: Request,

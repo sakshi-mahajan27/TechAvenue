@@ -1,3 +1,4 @@
+// Authenticated user profile page displaying account details and past order history.
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -23,6 +24,7 @@ export function ProfilePage() {
   const [isLoadingOrders, setIsLoadingOrders] = useState(true);
   const [ordersError, setOrdersError] = useState<string | null>(null);
 
+  // Loads the user's order history with cancellation support when unmounting
   const loadOrders = useCallback(async (signal?: AbortSignal) => {
     setIsLoadingOrders(true);
     setOrdersError(null);
@@ -47,6 +49,7 @@ export function ProfilePage() {
     }
   }, []);
 
+  // Fetch user orders whenever an authenticated profile is active
   useEffect(() => {
     if (!user) {
       return;
@@ -64,6 +67,7 @@ export function ProfilePage() {
     return null;
   }
 
+  // Signs the user out and redirects to the login screen replacing history
   const handleLogout = async () => {
     await dispatch(logoutUser());
     navigate("/login", { replace: true });

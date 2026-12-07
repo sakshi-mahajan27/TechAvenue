@@ -1,3 +1,4 @@
+// Key-value specification table rendered on the Product Details page when specs exist.
 export interface ProductSpecificationsProps {
   specifications: Record<string, string>;
 }

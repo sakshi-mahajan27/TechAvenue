@@ -1,3 +1,4 @@
+// Product detail view: fetches product specs by route ID, manages cart quantity controls, and restores shop return context.
 import { useCallback, useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -41,6 +42,7 @@ export function ProductDetailsPage() {
   const location = useLocation();
   const { from, scrollY } = parseProductReturnState(location.state);
 
+  // Return to the originating listing preserving filters/scroll, or default safely to /shop
   const handleBack = () => {
     if (from) {
       navigate(from, {
@@ -59,6 +61,7 @@ export function ProductDetailsPage() {
   const isLoading = useAppSelector(selectProductDetailLoading);
   const error = useAppSelector(selectProductDetailError);
 
+  // Dispatches the async thunk to load product details for the route parameter
   const fetchDetails = useCallback(() => {
     if (!id) {
       return undefined;
@@ -66,6 +69,7 @@ export function ProductDetailsPage() {
     return dispatch(loadProductById(id));
   }, [dispatch, id]);
 
+  // Fetch product details on route ID change and abort/reset state when leaving
   useEffect(() => {
     const promise = fetchDetails();
     return () => {
@@ -114,7 +118,6 @@ export function ProductDetailsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
-      {/* Back Button */}
       <div className="mb-4">
         <button
           type="button"
@@ -130,7 +133,6 @@ export function ProductDetailsPage() {
         </button>
       </div>
 
-      {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
         className="mb-8 flex flex-wrap items-center gap-2 text-xs font-medium text-secondary sm:text-sm"
@@ -149,7 +151,6 @@ export function ProductDetailsPage() {
         <span className="truncate text-primary">{product.name}</span>
       </nav>
 
-      {/* Main Details Layout */}
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-surface p-4 sm:p-5 lg:mx-0">
@@ -199,7 +200,6 @@ export function ProductDetailsPage() {
             {product.description}
           </p>
 
-          {/* Add to Cart / Synchronized Quantity Controls */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {cartQuantity > 0 ? (
               <>

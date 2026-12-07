@@ -1,6 +1,9 @@
 import axios from "axios";
 import type { ApiError } from "@techavenue/shared";
 
+/**
+ * Extracts a user-friendly error message from Axios API failures or standard Error instances.
+ */
 export function getApiErrorMessage(
   error: unknown,
   fallback = "Unable to complete request. Please try again."

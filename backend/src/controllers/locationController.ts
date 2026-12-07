@@ -22,6 +22,7 @@ const coordinateSchema = (label: string, min: number, max: number) =>
       return parsed;
     });
 
+// Strict coordinate range validation (-90..90 lat, -180..180 lon) before proxying geocoding
 const reverseQuerySchema = z
   .object({
     lat: coordinateSchema("Latitude", -90, 90),

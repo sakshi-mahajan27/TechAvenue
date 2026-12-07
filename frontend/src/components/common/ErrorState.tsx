@@ -1,3 +1,4 @@
+// Accessible inline alert card with optional retry action for recoverable API failures.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircleExclamation,

@@ -1,3 +1,4 @@
+// Desktop sidebar and mobile drawer providing category, brand, and custom price-range filtering.
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -45,12 +46,14 @@ export function ProductFilters({
   );
   const [priceError, setPriceError] = useState<string | null>(null);
 
+  // Keep controlled min/max inputs synced when URL params reset or change externally
   useEffect(() => {
     setMinInput(minPrice !== undefined ? String(minPrice) : "");
     setMaxInput(maxPrice !== undefined ? String(maxPrice) : "");
     setPriceError(null);
   }, [minPrice, maxPrice]);
 
+  // Lock background scroll and allow closing the mobile filter sheet with Escape
   useEffect(() => {
     if (!isMobileOpen) {
       return;
@@ -71,6 +74,7 @@ export function ProductFilters({
     };
   }, [isMobileOpen, onCloseMobile]);
 
+  // Validate numeric bounds before pushing min/max price filter params to the shop URL
   const handlePriceSubmit = (event: FormEvent) => {
     event.preventDefault();
     const trimmedMin = minInput.trim();
@@ -130,7 +134,6 @@ export function ProductFilters({
         )}
       </div>
 
-      {/* Category Filter */}
       <div>
         <h3 className="text-xs font-semibold uppercase tracking-wider text-secondary">
           Category
@@ -178,7 +181,6 @@ export function ProductFilters({
         </ul>
       </div>
 
-      {/* Brand Filter */}
       <div className="border-t border-border pt-5">
         <label
           htmlFor="brand-filter"
@@ -204,7 +206,6 @@ export function ProductFilters({
         </select>
       </div>
 
-      {/* Price Filter */}
       <form
         onSubmit={handlePriceSubmit}
         className="space-y-3 border-t border-border pt-5"
@@ -265,7 +266,6 @@ export function ProductFilters({
 
   return (
     <>
-      {/* Desktop Sidebar */}
       <aside
         aria-label="Product filters"
         className="hidden w-64 shrink-0 lg:block"
@@ -275,7 +275,7 @@ export function ProductFilters({
         </div>
       </aside>
 
-      {/* Mobile Drawer */}
+      {/* Portal mobile drawer to body to keep fixed positioning outside page transition layers */}
       {isMobileOpen &&
         typeof document !== "undefined" &&
         createPortal(

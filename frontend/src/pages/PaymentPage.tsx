@@ -1,3 +1,4 @@
+// Checkout Step 3: handles payment method selection and submits the finalized order to the backend.
 import { useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -92,9 +93,11 @@ export function PaymentPage() {
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Prevent duplicate synchronous submissions and step redirects during post-order cart cleanup
   const submittingRef = useRef(false);
   const orderPlacedRef = useRef(false);
 
+  // Enforce sequential step completion unless an order was just submitted and cleanup is redirecting
   if (items.length === 0 && !orderPlacedRef.current) {
     return <Navigate to="/cart" replace />;
   }
@@ -107,6 +110,7 @@ export function PaymentPage() {
     return <Navigate to="/checkout/delivery" replace />;
   }
 
+  // Blocks disabled online payment gateways in this demo and selects Cash on Delivery
   const handleSelectOption = (option: (typeof PAYMENT_OPTIONS)[number]) => {
     if (!option.enabled) {
       toast.error("Service is unavailable. Try another payment option.", {
@@ -119,6 +123,7 @@ export function PaymentPage() {
     setSelectedMethod("cod");
   };
 
+  // Submits cart item IDs/quantities and shipping details; backend computes authoritative prices
   const handlePlaceOrder = async () => {
     if (
       !address ||
@@ -144,6 +149,7 @@ export function PaymentPage() {
         paymentMethod: "cod",
       });
 
+      // Flip guard ref before clearing cart/checkout so redirect guards do not flash /cart
       orderPlacedRef.current = true;
       dispatch(clearCart());
       dispatch(resetCheckout());

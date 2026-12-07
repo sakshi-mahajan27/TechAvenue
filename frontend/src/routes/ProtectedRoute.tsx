@@ -11,6 +11,7 @@ export function ProtectedRoute() {
   const isInitialized = useAppSelector(selectAuthInitialized);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
+  // Wait for initial cookie session check before redirecting so reloads stay on protected routes
   if (!isInitialized) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">

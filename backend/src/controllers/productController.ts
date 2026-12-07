@@ -1,3 +1,4 @@
+// Product HTTP controllers: validate query/body schemas and expose catalogue endpoints.
 import type { Request, Response } from "express";
 import { z } from "zod";
 import {
@@ -13,6 +14,7 @@ import {
 import { parseWithSchema } from "../middleware/validate.js";
 import * as productService from "../services/productService.js";
 
+// Resolves category strings case-insensitively against the canonical category list
 const categoryStringSchema = z
   .string()
   .trim()
@@ -65,6 +67,7 @@ const optionalPositiveIntSchema = (fieldLabel: string, max?: number) =>
       return num;
     });
 
+// Strict query validation prevents unknown parameters and contradictory price bounds
 const productListQuerySchema = z
   .object({
     category: categoryStringSchema.optional(),
@@ -122,6 +125,7 @@ const batchBodySchema = z
   })
   .strict();
 
+// GET /api/products: lists filtered, searched, sorted, and paginated products
 export function listProducts(
   req: Request,
   res: Response<ApiSuccess<ProductListData>>
@@ -138,6 +142,7 @@ export function listProducts(
   });
 }
 
+// GET /api/products/categories: returns categories present in the catalogue
 export function listCategories(
   _req: Request,
   res: Response<ApiSuccess<CategoriesData>>
@@ -149,6 +154,7 @@ export function listCategories(
   });
 }
 
+// GET /api/products/brands: returns sorted brands, optionally scoped to a category
 export function listBrands(
   req: Request,
   res: Response<ApiSuccess<BrandsData>>
@@ -165,6 +171,7 @@ export function listBrands(
   });
 }
 
+// GET /api/products/:id: fetches a single product by ID or triggers a 404 AppError
 export function getProduct(
   req: Request,
   res: Response<ApiSuccess<ProductDetailData>>
@@ -181,6 +188,7 @@ export function getProduct(
   });
 }
 
+// POST /api/products/batch: resolves saved cart IDs (max 100) into live product records
 export function getProductsBatch(
   req: Request,
   res: Response<ApiSuccess<ProductBatchData>>

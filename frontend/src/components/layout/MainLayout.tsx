@@ -41,6 +41,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       return;
     }
 
+    // Force reflow so browsers without View Transitions replay the fallback entrance animation
     element.classList.remove("animate-page-enter");
     void element.offsetWidth;
     element.classList.add("animate-page-enter");

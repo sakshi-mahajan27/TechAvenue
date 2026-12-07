@@ -1,3 +1,4 @@
+// Product catalogue card showing image, discount badge, rating, INR price, and inline cart quantity controls.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
@@ -25,6 +26,7 @@ export interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const dispatch = useAppDispatch();
+  // Subscribe to this specific product's cart count so the CTA swaps dynamically to +/- controls
   const cartQuantity = useAppSelector((state) =>
     selectCartItemQuantity(state, product.id)
   );

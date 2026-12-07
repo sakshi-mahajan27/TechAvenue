@@ -35,6 +35,7 @@ import {
   type ThemeMode,
 } from "../utils/storage";
 
+// Central Redux store; listener middleware handles LocalStorage, DOM theme, and toast side effects outside reducers.
 const cartPersistenceMiddleware = createListenerMiddleware();
 
 export const store = configureStore({

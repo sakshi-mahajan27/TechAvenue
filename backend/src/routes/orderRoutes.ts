@@ -1,3 +1,4 @@
+// Protected order endpoints; every route requires a verified JWT session cookie.
 import { Router } from "express";
 import * as orderController from "../controllers/orderController.js";
 import { authenticate } from "../middleware/authenticate.js";

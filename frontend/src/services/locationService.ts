@@ -1,3 +1,4 @@
+// Protected reverse-geocoding request helper proxied through Express to Nominatim.
 import type { ApiSuccess, ReverseGeocodeData } from "@techavenue/shared";
 import { api } from "./api";
 

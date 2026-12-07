@@ -1,3 +1,4 @@
+// Shopping cart page: resolves live item prices from the backend, supports quantity edits, and gates checkout behind login.
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -31,6 +32,7 @@ export function CartPage() {
 
   const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false);
 
+  // Sends unauthenticated users to /login while preserving /checkout as post-login target
   const handleCheckout = () => {
     if (itemCount === 0) {
       return;
@@ -50,6 +52,7 @@ export function CartPage() {
     navigate("/checkout");
   };
 
+  // Confirms full cart removal from the modal confirmation dialog
   const handleConfirmClearCart = () => {
     dispatch(clearCart());
     setIsClearConfirmOpen(false);

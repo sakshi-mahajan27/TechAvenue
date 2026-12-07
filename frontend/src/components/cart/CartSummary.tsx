@@ -1,3 +1,4 @@
+// Cart price breakdown sidebar displaying subtotal, GST, delivery estimate, and checkout CTA.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "../common/Button";
@@ -24,6 +25,7 @@ export function CartSummary({
   isResolving = false,
   onCheckout,
 }: CartSummaryProps) {
+  // Disable checkout while cart is empty or while item pricing is still syncing with the backend
   const isCheckoutDisabled = itemCount === 0 || isResolving;
 
   return (

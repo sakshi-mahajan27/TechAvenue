@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Shared Zod validation rules reused by frontend React Hook Form and backend auth controllers.
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
 export const registerSchema = z

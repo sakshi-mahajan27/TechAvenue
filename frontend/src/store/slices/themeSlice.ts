@@ -1,3 +1,4 @@
+// Theme preference slice initialized from LocalStorage; DOM updates run via RTK listener in store.ts.
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { readThemeFromStorage, type ThemeMode } from "../../utils/storage";
 import type { RootState } from "../store";

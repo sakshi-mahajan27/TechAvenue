@@ -1,3 +1,4 @@
+// Responsive shop product grid handling loading spinner, error retry, empty results, and staggered card reveal.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
@@ -30,6 +31,7 @@ export function ProductGrid({
   const [transitionCycle, setTransitionCycle] = useState(0);
   const wasLoadingRef = useRef(isLoading);
 
+  // Signature of visible product IDs used to detect when filter/page results changed
   const productsSignature = useMemo(
     () => products.map((product) => product.id).join(","),
     [products]
@@ -44,6 +46,7 @@ export function ProductGrid({
       return;
     }
 
+    // Increment cycle key only after a settled fetch so newly loaded cards animate cleanly once
     if (finishedLoading || lastSignatureRef.current !== productsSignature) {
       lastSignatureRef.current = productsSignature;
       setTransitionCycle((cycle) => cycle + 1);

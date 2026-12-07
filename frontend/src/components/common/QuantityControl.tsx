@@ -1,3 +1,4 @@
+// Stepper control for adjusting item quantities in product cards, details, and shopping cart rows.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
 
@@ -22,6 +23,7 @@ export function QuantityControl({
   fullWidth = false,
   size = "md",
 }: QuantityControlProps) {
+  // Compute button availability against optional min/max item limits
   const canDecrement = !disabled && value > min;
   const canIncrement = !disabled && (max === undefined || value < max);
   const buttonSizeClass = size === "sm" ? "h-8 w-9" : "h-10 w-10";

@@ -1,3 +1,4 @@
+// Storefront landing page: loads homepage categories/featured items concurrently and renders merchandising sections.
 import { useCallback, useEffect, useState } from "react";
 import type {
   ApiSuccess,
@@ -37,6 +38,7 @@ export function HomePage() {
     error: null,
   });
 
+  // Fetches category cards displayed in the Shop by Category grid
   const fetchCategories = useCallback(async () => {
     setCategoriesState((prev) => ({ ...prev, isLoading: true, error: null }));
     try {
@@ -61,6 +63,7 @@ export function HomePage() {
     }
   }, []);
 
+  // Fetches curated featured products displayed below the category grid
   const fetchFeaturedProducts = useCallback(async () => {
     setFeaturedState((prev) => ({ ...prev, isLoading: true, error: null }));
     try {
@@ -85,11 +88,13 @@ export function HomePage() {
     }
   }, []);
 
+  // Load categories and featured catalog items on initial mount
   useEffect(() => {
     void fetchCategories();
     void fetchFeaturedProducts();
   }, [fetchCategories, fetchFeaturedProducts]);
 
+  // Restore previous scroll offset only after both async sections finish rendering
   useRestoreScroll(!categoriesState.isLoading && !featuredState.isLoading);
 
   return (

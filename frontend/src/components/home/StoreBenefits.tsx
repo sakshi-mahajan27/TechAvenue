@@ -1,3 +1,4 @@
+// Homepage value-proposition strip highlighting warranty, delivery coverage, returns, and support.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faHeadset,

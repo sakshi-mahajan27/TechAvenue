@@ -1,3 +1,4 @@
+// Catalogue browsing page: synchronizes search, category, brand, price, sort, and page filters with URL params.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -73,11 +74,13 @@ export function ShopPage() {
   const categories = useAppSelector(selectProductCategories);
   const brands = useAppSelector(selectProductBrands);
   const listStatus = useAppSelector(selectProductsListStatus);
+  // Treat initial unfetched state as loading to prevent a one-frame empty-state flash
   const isLoading = listStatus === "loading" || listStatus === "idle";
   const error = useAppSelector(selectProductsError);
 
   useRestoreScroll(!isLoading);
 
+  // URL search params act as the single source of truth so filters survive refresh and history nav
   const selectedCategory = searchParams.get("category") ?? "";
   const selectedBrand = searchParams.get("brand") ?? "";
   const rawMinPrice = parseNonNegativeParam(searchParams.get("minPrice"));
@@ -88,10 +91,12 @@ export function ShopPage() {
 
   const [searchInput, setSearchInput] = useState(urlSearch);
 
+  // Keep controlled search input aligned when URL params change via browser back/forward navigation
   useEffect(() => {
     setSearchInput(urlSearch);
   }, [urlSearch]);
 
+  // Debounce typed search queries before updating URL params and resetting to page 1
   useEffect(() => {
     const trimmedInput = searchInput.trim();
     const trimmedUrl = urlSearch.trim();
@@ -117,6 +122,7 @@ export function ShopPage() {
     };
   }, [searchInput, urlSearch, setSearchParams]);
 
+  // Guard against inverted price bounds entered manually via URL query params
   const [minPrice, maxPrice] = useMemo(() => {
     if (
       rawMinPrice !== undefined &&
@@ -128,6 +134,7 @@ export function ShopPage() {
     return [rawMinPrice, rawMaxPrice];
   }, [rawMinPrice, rawMaxPrice]);
 
+  // Load sidebar category list once on mount
   useEffect(() => {
     const promise = dispatch(loadCategories());
     return () => {
@@ -135,6 +142,7 @@ export function ShopPage() {
     };
   }, [dispatch]);
 
+  // Reload brand options dynamically when the active category changes
   useEffect(() => {
     const promise = dispatch(loadBrands(selectedCategory || undefined));
     return () => {
@@ -142,6 +150,7 @@ export function ShopPage() {
     };
   }, [dispatch, selectedCategory]);
 
+  // Dispatches filtered, sorted, and paginated product query from current URL parameters
   const fetchFilteredProducts = useCallback(() => {
     return dispatch(
       loadProducts({
@@ -166,6 +175,7 @@ export function ShopPage() {
     currentPage,
   ]);
 
+  // Refetch catalog whenever any URL filter, sort, or page value changes, aborting stale requests
   useEffect(() => {
     const promise = fetchFilteredProducts();
     return () => {
@@ -173,6 +183,7 @@ export function ShopPage() {
     };
   }, [fetchFilteredProducts]);
 
+  // Helper that writes non-empty filter keys into the URL and optionally resets pagination
   const updateParams = (
     updates: Record<string, string | undefined>,
     options: { resetPage?: boolean } = {}
@@ -191,6 +202,7 @@ export function ShopPage() {
     setSearchParams(next);
   };
 
+  // Changing category clears any stale brand filter and returns to page 1
   const handleCategoryChange = (category: string) => {
     updateParams(
       {
@@ -227,6 +239,7 @@ export function ShopPage() {
     updateParams({ search: undefined }, { resetPage: true });
   };
 
+  // Scrolls back to top of the product listing when switching result pages
   const handlePageChange = (nextPage: number) => {
     updateParams({ page: nextPage > 1 ? String(nextPage) : undefined });
     listingTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -387,7 +400,6 @@ export function ShopPage() {
         />
 
         <div ref={listingTopRef} className="min-w-0 flex-1 scroll-mt-20">
-          {/* Search and Price Sort Toolbar */}
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-md">
               <label htmlFor="product-search" className="sr-only">

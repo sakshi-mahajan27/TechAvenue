@@ -1,3 +1,4 @@
+// Authentication state slice: manages active user, session hydration flag, and auth thunks.
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import type {
@@ -31,6 +32,7 @@ const initialState: AuthState = {
   error: null,
 };
 
+// Preserves backend field-level validation errors alongside the top-level message for RHF mapping
 function extractAuthError(
   err: unknown,
   fallback: string
@@ -47,6 +49,7 @@ function extractAuthError(
   };
 }
 
+// Restores user session from the HTTP-only cookie on initial app boot
 export const restoreSession = createAsyncThunk<User | null>(
   "auth/restoreSession",
   async () => {
@@ -104,6 +107,7 @@ const authSlice = createSlice({
     clearAuthError(state) {
       state.error = null;
     },
+    // Invoked by the Axios 401 interceptor to clear expired sessions locally
     forceClearSession(state) {
       state.user = null;
       state.isInitialized = true;
@@ -161,6 +165,7 @@ const authSlice = createSlice({
 
 export const { clearAuthError, forceClearSession } = authSlice.actions;
 
+// Memoized/derived session selectors consumed by Navbar, ProtectedRoute, and auth pages
 export const selectAuthUser = (state: RootState) => state.auth.user;
 export const selectIsAuthenticated = (state: RootState) =>
   state.auth.user !== null;

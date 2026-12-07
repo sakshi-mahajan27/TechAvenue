@@ -6,6 +6,7 @@ export function ScrollToTop() {
   const { pathname, state } = useLocation();
 
   useLayoutEffect(() => {
+    // Defer to saved scroll offset when navigating back from product details
     const restoreScrollY = parseRestoreScrollY(state);
     if (restoreScrollY !== null) {
       const frameId = window.requestAnimationFrame(() => {

@@ -1,3 +1,4 @@
+// Site-wide dark footer with quick links, category shortcuts, and customer support contact details.
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -145,7 +146,6 @@ export function Footer() {
 
         </div>
 
-        {/* Copyright */}
         <div className="mt-10 border-t border-porcelain/15 pt-6 text-center text-sm text-porcelain/60">
           <p>
             &copy; {new Date().getFullYear()} TechAvenue. All rights reserved.

@@ -1,3 +1,4 @@
+// Shared shipping address, delivery/payment option, and persisted order types.
 export interface Address {
   fullName: string;
   email: string;

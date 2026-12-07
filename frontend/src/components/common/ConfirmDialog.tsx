@@ -1,3 +1,4 @@
+// Accessible modal dialog for confirming destructive actions (such as clearing the cart).
 import { useEffect, useId } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTriangleExclamation, faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -25,6 +26,7 @@ export function ConfirmDialog({
   const titleId = useId();
   const messageId = useId();
 
+  // Lock background page scroll and bind Escape key while modal is visible
   useEffect(() => {
     if (!isOpen) {
       return;

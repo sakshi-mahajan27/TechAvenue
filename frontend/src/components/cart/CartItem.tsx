@@ -1,3 +1,4 @@
+// Shopping cart item row displaying product thumbnail, unit price, line total, and quantity/remove controls.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
@@ -24,6 +25,7 @@ export function CartItem({
   onDecrement,
   onRemove,
 }: CartItemProps) {
+  // Subtotal for this product line item before tax and delivery
   const lineTotal = product.price * quantity;
 
   return (

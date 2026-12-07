@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Shared Zod schemas ensuring identical shipping address and COD checkout validation on client and server.
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 const INDIAN_PIN_REGEX = /^[1-9]\d{5}$/;
 

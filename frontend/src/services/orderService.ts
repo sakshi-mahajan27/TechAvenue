@@ -1,3 +1,4 @@
+// Protected order API helpers with AbortSignal support for route cleanup.
 import type {
   ApiSuccess,
   CreateOrderInput,

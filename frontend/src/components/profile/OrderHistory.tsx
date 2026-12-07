@@ -1,3 +1,4 @@
+// Profile order history list showing placed orders, item thumbnails, totals, and detail links.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
 import type { Order } from "@techavenue/shared";
@@ -15,6 +16,7 @@ export interface OrderHistoryProps {
   onRetry: () => void;
 }
 
+// Normalizes stored payment code to user-facing display label
 function formatPaymentMethod(method?: string): string {
   if (!method || method === "cod") {
     return "Cash on Delivery";

@@ -1,3 +1,4 @@
+// Checkout Step 1: captures and validates shipping address details with optional browser geolocation autofill.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -57,6 +58,7 @@ export function CheckoutPage() {
   } | null>(null);
   const locationAbortRef = useRef<AbortController | null>(null);
 
+  // Abort any pending reverse-geocode request if the shopper leaves checkout
   useEffect(() => {
     return () => {
       locationAbortRef.current?.abort();
@@ -96,14 +98,16 @@ export function CheckoutPage() {
     defaultValues,
   });
 
+  // Sync profile/saved defaults only before the user modifies any field
   useEffect(() => {
     if ((savedAddress || user) && !isDirty) {
       reset(defaultValues);
     }
   }, [savedAddress, user, isDirty, reset, defaultValues]);
 
+  // Resolves browser GPS coordinates via the backend reverse-geocode proxy to prefill Indian addresses
   const handleUseCurrentLocation = () => {
-    // Check for a secure connection
+    // Geolocation API requires HTTPS in production browsers (localhost is exempt)
     if (!window.isSecureContext) {
       const message =
         "Location access requires a secure HTTPS connection.";
@@ -113,7 +117,6 @@ export function CheckoutPage() {
       return;
     }
 
-    // Check browser support
     if (!("geolocation" in navigator)) {
       const message =
         "Location services are unavailable in your browser. Please enter your address manually.";
@@ -123,7 +126,6 @@ export function CheckoutPage() {
       return;
     }
 
-    // Cancel previous location lookup
     locationAbortRef.current?.abort();
 
     const controller = new AbortController();
@@ -132,7 +134,6 @@ export function CheckoutPage() {
     setIsLocating(true);
     setLocationFeedback(null);
 
-    // Request location and trigger native browser permission popup
     navigator.geolocation.getCurrentPosition(
       (position) => {
         if (controller.signal.aborted) {
@@ -155,7 +156,6 @@ export function CheckoutPage() {
 
             const { address, attribution } = result;
 
-            // Check delivery availability
             if (!address.withinIndia) {
               const message =
                 "Delivery is currently available only within India.";
@@ -172,7 +172,6 @@ export function CheckoutPage() {
 
             let populatedCount = 0;
 
-            // Populate available address fields
             const applyField = (
               field: keyof AddressInput,
               value?: string
@@ -198,7 +197,6 @@ export function CheckoutPage() {
             applyField("postalCode", address.postalCode);
             applyField("country", address.country);
 
-            // Handle incomplete address
             if (populatedCount === 0) {
               const message =
                 "Location detected, but address details were incomplete. Please enter your address manually.";
@@ -213,7 +211,6 @@ export function CheckoutPage() {
               return;
             }
 
-            // Successful location detection
             setLocationFeedback({
               tone: "success",
               message:
@@ -247,7 +244,6 @@ export function CheckoutPage() {
         })();
       },
 
-      // Handle geolocation errors
       (geoError) => {
         if (controller.signal.aborted) {
           return;
@@ -288,7 +284,6 @@ export function CheckoutPage() {
         });
       },
 
-      // Geolocation options
       {
         enableHighAccuracy: true,
         timeout: 20000,

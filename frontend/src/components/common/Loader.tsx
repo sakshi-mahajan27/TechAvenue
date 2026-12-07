@@ -1,3 +1,4 @@
+// Centered live-region spinner shown while asynchronous route or catalog data is loading.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 

@@ -1,3 +1,4 @@
+// Shopping cart slice: stores productId/quantity pairs and resolves live pricing from backend.
 import {
   createAsyncThunk,
   createSelector,
@@ -35,6 +36,7 @@ const initialState: CartState = {
   resolveError: null,
 };
 
+// Hydrates full product records for cart IDs so prices never trust stale LocalStorage data
 export const resolveCartProducts = createAsyncThunk<
   { requestedIds: string[]; products: Product[] },
   string[] | undefined,
@@ -66,6 +68,7 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
+    // Adds a product to the cart or increases quantity when it is already present
     addToCart(state, action: PayloadAction<AddToCartPayload>) {
       const productId = action.payload.productId.trim();
       if (!productId) {
@@ -85,6 +88,7 @@ const cartSlice = createSlice({
       }
     },
 
+    // Increases quantity by 1 for an existing cart item
     incrementQuantity(state, action: PayloadAction<string>) {
       const existing = state.items.find(
         (item) => item.productId === action.payload
@@ -94,6 +98,7 @@ const cartSlice = createSlice({
       }
     },
 
+    // Removing the last unit deletes the item and clears its cached product metadata
     decrementQuantity(state, action: PayloadAction<string>) {
       const index = state.items.findIndex(
         (item) => item.productId === action.payload
@@ -111,6 +116,7 @@ const cartSlice = createSlice({
       }
     },
 
+    // Removes an item from the cart and clears its cached product metadata
     removeFromCart(state, action: PayloadAction<string>) {
       state.items = state.items.filter(
         (item) => item.productId !== action.payload
@@ -118,6 +124,7 @@ const cartSlice = createSlice({
       delete state.resolvedProducts[action.payload];
     },
 
+    // Empties the cart and resets product resolution tracking
     clearCart(state) {
       state.items = [];
       state.resolvedProducts = {};
@@ -125,6 +132,7 @@ const cartSlice = createSlice({
       state.resolveError = null;
     },
 
+    // Replaces cart items from external sync (such as cross-tab storage updates)
     setCartItems(state, action: PayloadAction<CartItem[]>) {
       state.items = normalizeCartItems(action.payload);
       state.resolveError = null;
@@ -199,6 +207,7 @@ export const selectCartLoading = (state: RootState) =>
   state.cart.resolveStatus === "loading";
 export const selectCartError = (state: RootState) => state.cart.resolveError;
 
+// Memoized totals recalculated only when cart items or resolved product records change
 export const selectCartItemCount = createSelector([selectCartItems], (items) =>
   items.reduce((sum, item) => sum + item.quantity, 0)
 );

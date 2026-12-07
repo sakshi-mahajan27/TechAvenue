@@ -1,3 +1,4 @@
+// Account summary card displaying user identity, contact details, join date, and sign-out action.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faRightFromBracket,

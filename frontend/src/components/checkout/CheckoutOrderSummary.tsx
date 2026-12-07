@@ -1,3 +1,4 @@
+// Sticky checkout sidebar rendering verified line items, delivery/tax totals, and step action slot.
 import type { ReactNode } from "react";
 import {
   DELIVERY_OPTION_META,

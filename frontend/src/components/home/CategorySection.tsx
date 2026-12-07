@@ -1,3 +1,4 @@
+// Homepage category showcase grid linking each hardware category to a pre-filtered Shop view.
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -19,6 +20,7 @@ import { Loader } from "../common/Loader";
 import { ErrorState } from "../common/ErrorState";
 import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
 
+// Maps shared category names to representative FontAwesome hardware icons
 const CATEGORY_ICONS: Record<ProductCategory, IconDefinition> = {
   Smartphones: faMobileScreen,
   Laptops: faLaptop,
@@ -45,6 +47,7 @@ export function CategorySection({
   error,
   onRetry,
 }: CategorySectionProps) {
+  // Trigger reveal-on-scroll staggered entrance once the section enters the viewport
   const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
 
   return (

@@ -1,3 +1,4 @@
+// Auth HTTP controllers: validate payloads, delegate business logic, and manage JWT cookies.
 import type { Request, Response } from "express";
 import {
   loginSchema,
@@ -9,6 +10,7 @@ import { parseWithSchema } from "../middleware/validate.js";
 import * as authService from "../services/authService.js";
 import { AppError } from "../utils/AppError.js";
 
+// Validates registration input and creates a user (returns 201 without issuing a login cookie)
 export async function register(
   req: Request,
   res: Response<ApiSuccess<AuthUserData>>
@@ -27,6 +29,7 @@ export async function register(
   });
 }
 
+// Verifies credentials and attaches the signed JWT inside an HttpOnly cookie
 export async function login(
   req: Request,
   res: Response<ApiSuccess<AuthUserData>>
@@ -51,6 +54,7 @@ export async function login(
   });
 }
 
+// Clears the active session cookie using matching cookie attributes
 export function logout(
   _req: Request,
   res: Response<ApiSuccess<null>>
@@ -67,6 +71,7 @@ export function logout(
   });
 }
 
+// Returns the authenticated user's profile populated by the authenticate middleware
 export function me(
   req: Request,
   res: Response<ApiSuccess<AuthUserData>>

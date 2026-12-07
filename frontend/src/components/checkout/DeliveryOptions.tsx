@@ -1,3 +1,4 @@
+// Accessible radio selector for Standard vs Express shipping with dynamic fee calculation.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBolt, faTruck } from "@fortawesome/free-solid-svg-icons";
 import {
@@ -15,6 +16,7 @@ export interface DeliveryOptionsProps {
   error?: string;
 }
 
+// Static option metadata combined with runtime subtotal-based fee calculation
 const METHODS: Array<{
   method: DeliveryMethod;
   icon: typeof faTruck;

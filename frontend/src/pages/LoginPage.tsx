@@ -1,3 +1,4 @@
+// Sign-in page using shared Zod validation, server field error mapping, and post-login redirect recovery.
 import { useEffect } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -38,6 +39,7 @@ export function LoginPage() {
   const isLoading = useAppSelector(selectAuthLoading);
   const authError = useAppSelector(selectAuthError);
 
+  // Return users to the protected route they originally tried to visit (e.g. /checkout)
   const state = (location.state as LoginLocationState | null) ?? null;
   const redirectTarget = state?.from
     ? `${state.from.pathname}${state.from.search ?? ""}`
@@ -56,6 +58,7 @@ export function LoginPage() {
     },
   });
 
+  // Clear stale authentication errors on mount and unmount
   useEffect(() => {
     dispatch(clearAuthError());
     return () => {
@@ -63,10 +66,12 @@ export function LoginPage() {
     };
   }, [dispatch]);
 
+  // Redirect already authenticated visitors directly to their destination
   if (isInitialized && isAuthenticated) {
     return <Navigate to={redirectTarget} replace />;
   }
 
+  // Submits credentials and maps backend field-level validation failures back to form inputs
   const onSubmit = async (values: LoginInput) => {
     const result = await dispatch(loginUser(values));
     if (loginUser.fulfilled.match(result)) {

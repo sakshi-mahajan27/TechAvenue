@@ -8,6 +8,10 @@ import {
 import { findUserByIdInMemory, sanitizeUser } from "../store/memoryStore.js";
 import { AppError } from "../utils/AppError.js";
 
+/**
+ * Verifies the HTTP-only JWT session cookie and attaches the active user to req.user.
+ * Clears the cookie if the token is invalid or the user record no longer exists (e.g. after restart).
+ */
 export function authenticate(
   req: Request,
   res: Response,
