@@ -8,6 +8,5 @@ const orderRouter = Router();
 orderRouter.use(authenticate);
 orderRouter.post("/", orderController.createOrder);
 orderRouter.get("/", orderController.listOrders);
-orderRouter.get("/:id", orderController.getOrderById);
 
 export { orderRouter };

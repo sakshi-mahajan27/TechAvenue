@@ -27,7 +27,6 @@ export interface OrderPricingSummary {
   subtotal: number;
   tax: number;
   deliveryCharge: number;
-  discount: number;
   total: number;
 }
 
@@ -66,22 +65,18 @@ export function calculateDeliveryCharge(
  */
 export function calculateOrderPricing(
   subtotal: number,
-  deliveryMethod: DeliveryMethod = "standard",
-  discount = 0
+  deliveryMethod: DeliveryMethod = "standard"
 ): OrderPricingSummary {
   const safeSubtotal =
     Number.isFinite(subtotal) && subtotal > 0 ? Math.round(subtotal) : 0;
   const tax = calculateTax(safeSubtotal);
   const deliveryCharge = calculateDeliveryCharge(safeSubtotal, deliveryMethod);
-  const safeDiscount =
-    Number.isFinite(discount) && discount > 0 ? Math.round(discount) : 0;
-  const total = Math.max(0, safeSubtotal + tax + deliveryCharge - safeDiscount);
+  const total = safeSubtotal + tax + deliveryCharge;
 
   return {
     subtotal: safeSubtotal,
     tax,
     deliveryCharge,
-    discount: safeDiscount,
     total,
   };
 }

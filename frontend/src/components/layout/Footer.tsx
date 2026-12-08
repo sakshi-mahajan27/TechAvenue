@@ -7,8 +7,14 @@ import {
   faPhone,
 } from "@fortawesome/free-solid-svg-icons";
 import { PRODUCT_CATEGORIES } from "@techavenue/shared";
+import { useAppDispatch } from "../../store/hooks";
+import {
+  resetProductFilters,
+  setCategoryFilter,
+} from "../../store/slices/productSlice";
 
 export function Footer() {
+  const dispatch = useAppDispatch();
   const featuredCategories = PRODUCT_CATEGORIES.slice(0, 5);
 
   const quickLinks = [
@@ -62,6 +68,9 @@ export function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link to={link.path} className={linkClass} onClick={() => {
+                    if (link.path === "/shop") {
+                      dispatch(resetProductFilters());
+                    }
                     if (link.path === "/") {
                       window.scrollTo({
                         top: 0,
@@ -87,7 +96,11 @@ export function Footer() {
               {featuredCategories.map((category) => (
                 <li key={category}>
                   <Link
-                    to={`/shop?category=${encodeURIComponent(category)}`}
+                    to="/shop"
+                    onClick={() => {
+                      dispatch(resetProductFilters());
+                      dispatch(setCategoryFilter(category));
+                    }}
                     className={linkClass}
                   >
                     {category}
@@ -96,7 +109,11 @@ export function Footer() {
               ))}
 
               <li>
-                <Link to="/shop" className={linkClass}>
+                <Link
+                  to="/shop"
+                  onClick={() => dispatch(resetProductFilters())}
+                  className={linkClass}
+                >
                   View All Categories
                 </Link>
               </li>

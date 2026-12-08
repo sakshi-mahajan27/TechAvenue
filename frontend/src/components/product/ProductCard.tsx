@@ -106,7 +106,7 @@ export function ProductCard({ product }: ProductCardProps) {
               size="sm"
               fullWidth
               onClick={() =>
-                dispatch(addToCart({ productId: product.id, quantity: 1 }))
+                dispatch(addToCart({ product, quantity: 1 }))
               }
               aria-label={`Add ${product.name} to cart`}
             >

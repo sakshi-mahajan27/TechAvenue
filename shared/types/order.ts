@@ -35,9 +35,7 @@ export interface Order {
   subtotal: number;
   tax: number;
   deliveryCharge: number;
-  discount: number;
   total: number;
-  couponCode?: string;
   estimatedDeliveryDate: string;
   status: "placed";
   createdAt: string;

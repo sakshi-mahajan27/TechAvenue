@@ -80,6 +80,8 @@ export const createOrderSchema = z.object({
   paymentMethod: z
     .literal("cod", "Only Cash on Delivery is supported right now")
     .default("cod"),
+  // Optional client-displayed total used to catch outdated cart prices before confirming order
+  expectedTotal: z.number().nonnegative().optional(),
 });
 
 export type AddressInput = z.infer<typeof addressSchema>;

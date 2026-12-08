@@ -1,6 +1,7 @@
 // Checkout Step 3: handles payment method selection and submits the finalized order to the backend.
 import { useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import axios from "axios";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -19,8 +20,14 @@ import {
   type PaymentMethod,
 } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { clearCart } from "../store/slices/cartSlice";
-import { useResolvedCart } from "../hooks/useResolvedCart";
+import {
+  clearCart,
+  selectCartItemCount,
+  selectCartItems,
+  selectCartSubtotal,
+  syncCartWithCatalogue,
+} from "../store/slices/cartSlice";
+import { loadProducts } from "../store/slices/productSlice";
 import {
   resetCheckout,
   selectCheckoutAddress,
@@ -73,15 +80,9 @@ export function PaymentPage() {
   const addressValidated = useAppSelector(selectCheckoutAddressValidated);
   const deliveryConfirmed = useAppSelector(selectCheckoutDeliveryConfirmed);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
-  const {
-    items,
-    resolvedEntries,
-    itemCount,
-    subtotal,
-    isLoading: isLoadingProducts,
-    error: productsError,
-    retryResolve,
-  } = useResolvedCart();
+  const items = useAppSelector(selectCartItems);
+  const itemCount = useAppSelector(selectCartItemCount);
+  const subtotal = useAppSelector(selectCartSubtotal);
 
   const pricing = useMemo(
     () => calculateOrderPricing(subtotal, deliveryMethod),
@@ -141,12 +142,13 @@ export function PaymentPage() {
     try {
       const order = await orderService.placeOrder({
         items: items.map((item) => ({
-          productId: item.productId,
+          productId: item.product.id,
           quantity: item.quantity,
         })),
         address,
         deliveryMethod,
         paymentMethod: "cod",
+        expectedTotal: pricing.total,
       });
 
       // Flip guard ref before clearing cart/checkout so redirect guards do not flash /cart
@@ -159,6 +161,16 @@ export function PaymentPage() {
         state: { order },
       });
     } catch (err) {
+      // Refresh cart snapshots from the backend catalogue when stored prices are outdated
+      if (axios.isAxiosError(err) && err.response?.status === 409) {
+        try {
+          const freshProducts = await dispatch(loadProducts()).unwrap();
+          dispatch(syncCartWithCatalogue(freshProducts));
+        } catch {
+          // Keep existing error handling if catalogue refresh also fails
+        }
+      }
+
       const errorMessage = getApiErrorMessage(
         err,
         "Unable to place your order. Please try again."
@@ -345,13 +357,10 @@ export function PaymentPage() {
 
         <aside className="lg:col-span-5">
           <CheckoutOrderSummary
-            entries={resolvedEntries}
+            items={items}
             itemCount={itemCount}
             pricing={pricing}
             deliveryMethod={deliveryMethod}
-            isLoadingProducts={isLoadingProducts}
-            productsError={productsError}
-            onRetryProducts={() => void retryResolve()}
             actions={
               <>
                 <Button
@@ -363,8 +372,7 @@ export function PaymentPage() {
                   disabled={
                     selectedMethod !== "cod" ||
                     isSubmitting ||
-                    isLoadingProducts ||
-                    resolvedEntries.length === 0
+                    items.length === 0
                   }
                   onClick={() => void handlePlaceOrder()}
                 >

@@ -24,30 +24,36 @@ export function ProfilePage() {
   const [isLoadingOrders, setIsLoadingOrders] = useState(true);
   const [ordersError, setOrdersError] = useState<string | null>(null);
 
-  // Loads the user's order history with cancellation support when unmounting
-  const loadOrders = useCallback(async (signal?: AbortSignal) => {
-    setIsLoadingOrders(true);
-    setOrdersError(null);
+  // Loads the authenticated user's order history with unmount state safety
+  const loadOrders = useCallback(
+    async (isCancelled: () => boolean = () => false) => {
+      setIsLoadingOrders(true);
+      setOrdersError(null);
 
-    try {
-      const fetchedOrders = await orderService.fetchMyOrders(signal);
-      setOrders(fetchedOrders);
-    } catch (err) {
-      if (signal?.aborted) {
-        return;
+      try {
+        const fetchedOrders = await orderService.fetchMyOrders();
+        if (isCancelled()) {
+          return;
+        }
+        setOrders(fetchedOrders);
+      } catch (err) {
+        if (isCancelled()) {
+          return;
+        }
+        const message = getApiErrorMessage(
+          err,
+          "Unable to load your order history."
+        );
+        setOrdersError(message);
+        toast.error(message, { id: "orders-fetch-error" });
+      } finally {
+        if (!isCancelled()) {
+          setIsLoadingOrders(false);
+        }
       }
-      const message = getApiErrorMessage(
-        err,
-        "Unable to load your order history."
-      );
-      setOrdersError(message);
-      toast.error(message, { id: "orders-fetch-error" });
-    } finally {
-      if (!signal?.aborted) {
-        setIsLoadingOrders(false);
-      }
-    }
-  }, []);
+    },
+    []
+  );
 
   // Fetch user orders whenever an authenticated profile is active
   useEffect(() => {
@@ -55,11 +61,11 @@ export function ProfilePage() {
       return;
     }
 
-    const controller = new AbortController();
-    void loadOrders(controller.signal);
+    let cancelled = false;
+    void loadOrders(() => cancelled);
 
     return () => {
-      controller.abort();
+      cancelled = true;
     };
   }, [user, loadOrders]);
 

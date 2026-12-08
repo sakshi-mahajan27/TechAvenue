@@ -1,4 +1,4 @@
-// Protected order API helpers with AbortSignal support for route cleanup.
+// Protected order API helpers for placing orders and listing the authenticated user's order history.
 import type {
   ApiSuccess,
   CreateOrderInput,
@@ -13,20 +13,7 @@ export async function placeOrder(payload: CreateOrderInput): Promise<Order> {
   return response.data.data.order;
 }
 
-export async function fetchOrderById(
-  id: string,
-  signal?: AbortSignal
-): Promise<Order> {
-  const response = await api.get<ApiSuccess<OrderData>>(
-    `/orders/${encodeURIComponent(id)}`,
-    { signal }
-  );
-  return response.data.data.order;
-}
-
-export async function fetchMyOrders(signal?: AbortSignal): Promise<Order[]> {
-  const response = await api.get<ApiSuccess<OrdersData>>("/orders", {
-    signal,
-  });
+export async function fetchMyOrders(): Promise<Order[]> {
+  const response = await api.get<ApiSuccess<OrdersData>>("/orders");
   return response.data.data.orders;
 }

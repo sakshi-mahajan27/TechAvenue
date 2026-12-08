@@ -1,4 +1,4 @@
-// Shopping cart page: resolves live item prices from the backend, supports quantity edits, and gates checkout behind login.
+// Shopping cart page: displays persisted cart items, handles quantity edits, and gates checkout behind login.
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -11,11 +11,10 @@ import {
   decrementQuantity,
   incrementQuantity,
   removeFromCart,
+  selectCartItemCount,
+  selectCartItems,
   selectCartPricing,
 } from "../store/slices/cartSlice";
-import { useResolvedCart } from "../hooks/useResolvedCart";
-import { Loader } from "../components/common/Loader";
-import { ErrorState } from "../components/common/ErrorState";
 import { Button } from "../components/common/Button";
 import { ConfirmDialog } from "../components/common/ConfirmDialog";
 import { CartItem } from "../components/cart/CartItem";
@@ -25,8 +24,8 @@ export function CartPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const { items, resolvedEntries, itemCount, isLoading, error, retryResolve } =
-    useResolvedCart();
+  const items = useAppSelector(selectCartItems);
+  const itemCount = useAppSelector(selectCartItemCount);
   const pricing = useAppSelector(selectCartPricing);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
@@ -151,38 +150,18 @@ export function CartPage() {
       ) : (
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            {isLoading && resolvedEntries.length === 0 && (
-              <Loader message="Loading your cart..." />
-            )}
-
-            {!isLoading && error && resolvedEntries.length === 0 && (
-              <ErrorState
-                title="Could not load cart items"
-                message={error}
-                onRetry={() => {
-                  void retryResolve();
-                }}
-              />
-            )}
-
-            {resolvedEntries.length > 0 && (
-              <div className="space-y-4">
-                {resolvedEntries.map(({ item, product }) => (
-                  <CartItem
-                    key={item.productId}
-                    product={product}
-                    quantity={item.quantity}
-                    onIncrement={() =>
-                      dispatch(incrementQuantity(item.productId))
-                    }
-                    onDecrement={() =>
-                      dispatch(decrementQuantity(item.productId))
-                    }
-                    onRemove={() => dispatch(removeFromCart(item.productId))}
-                  />
-                ))}
-              </div>
-            )}
+            <div className="space-y-4">
+              {items.map(({ product, quantity }) => (
+                <CartItem
+                  key={product.id}
+                  product={product}
+                  quantity={quantity}
+                  onIncrement={() => dispatch(incrementQuantity(product.id))}
+                  onDecrement={() => dispatch(decrementQuantity(product.id))}
+                  onRemove={() => dispatch(removeFromCart(product.id))}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="lg:col-span-4">
@@ -193,7 +172,6 @@ export function CartPage() {
               deliveryCharge={pricing.deliveryCharge}
               total={pricing.total}
               isAuthenticated={isAuthenticated}
-              isResolving={isLoading}
               onCheckout={handleCheckout}
             />
           </div>

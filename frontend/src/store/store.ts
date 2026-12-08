@@ -16,8 +16,7 @@ import cartReducer, {
   decrementQuantity,
   incrementQuantity,
   removeFromCart,
-  resolveCartProducts,
-  setCartItems,
+  syncCartWithCatalogue,
 } from "./slices/cartSlice";
 import productReducer, {
   loadProductById,
@@ -27,9 +26,8 @@ import checkoutReducer, { resetCheckout } from "./slices/checkoutSlice";
 import themeReducer, { setTheme, toggleTheme } from "./slices/themeSlice";
 import { setUnauthorizedHandler } from "../services/api";
 import {
-  mergeCartItems,
+  clearCartStorage,
   readCartFromStorage,
-  removeCartFromStorage,
   writeCartToStorage,
   writeThemeToStorage,
   type ThemeMode,
@@ -53,7 +51,7 @@ export const store = configureStore({
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
-// Persist cart mutations to LocalStorage outside reducers using active user or guest key
+// Persist active cart changes to the single techavenue_cart LocalStorage key
 cartPersistenceMiddleware.startListening({
   matcher: isAnyOf(
     addToCart,
@@ -61,15 +59,25 @@ cartPersistenceMiddleware.startListening({
     decrementQuantity,
     removeFromCart,
     clearCart,
-    resolveCartProducts.fulfilled
+    syncCartWithCatalogue
   ),
   effect: (action, listenerApi) => {
     const prevState = listenerApi.getOriginalState() as RootState;
     const state = listenerApi.getState() as RootState;
     const userId = state.auth.user?.id ?? null;
+
+    if (clearCart.match(action)) {
+      if (userId) {
+        writeCartToStorage([], userId);
+      } else {
+        clearCartStorage();
+      }
+      return;
+    }
+
     writeCartToStorage(state.cart.items, userId);
 
-    if (addToCart.match(action) && action.payload.productId.trim()) {
+    if (addToCart.match(action) && action.payload.product.id.trim()) {
       toast.success("Item added to cart successfully.");
       return;
     }
@@ -88,22 +96,14 @@ cartPersistenceMiddleware.startListening({
   },
 });
 
-// Notify once when non-aborted catalog/cart API calls fail
+// Notify once when catalogue or product detail requests fail
 cartPersistenceMiddleware.startListening({
-  matcher: isAnyOf(
-    loadProducts.rejected,
-    loadProductById.rejected,
-    resolveCartProducts.rejected
-  ),
+  matcher: isAnyOf(loadProducts.rejected, loadProductById.rejected),
   effect: (action) => {
     if (
       !loadProducts.rejected.match(action) &&
-      !loadProductById.rejected.match(action) &&
-      !resolveCartProducts.rejected.match(action)
+      !loadProductById.rejected.match(action)
     ) {
-      return;
-    }
-    if (action.meta.aborted) {
       return;
     }
     const message =
@@ -114,9 +114,48 @@ cartPersistenceMiddleware.startListening({
   },
 });
 
-// Merge guest cart into user-scoped storage when session starts or restores
+// Preserve guest/matching cart on session restore while blocking expired or cross-account carts
 cartPersistenceMiddleware.startListening({
-  matcher: isAnyOf(restoreSession.fulfilled, loginUser.fulfilled),
+  matcher: restoreSession.fulfilled.match,
+  effect: (_action, listenerApi) => {
+    const state = listenerApi.getState() as RootState;
+    const user = state.auth.user;
+    const stored = readCartFromStorage();
+
+    if (!user) {
+      if (stored.ownerId !== null) {
+        listenerApi.dispatch(clearCart());
+        clearCartStorage();
+      }
+      return;
+    }
+
+    if (stored.ownerId !== null && stored.ownerId !== user.id) {
+      listenerApi.dispatch(clearCart());
+      writeCartToStorage([], user.id);
+      return;
+    }
+
+    if (stored.ownerId === null && state.cart.items.length > 0) {
+      writeCartToStorage(state.cart.items, user.id);
+    }
+  },
+});
+
+// Keep active cart product snapshots aligned with authoritative prices whenever catalogue loads
+cartPersistenceMiddleware.startListening({
+  matcher: loadProducts.fulfilled.match,
+  effect: (action, listenerApi) => {
+    const state = listenerApi.getState() as RootState;
+    if (state.cart.items.length > 0) {
+      listenerApi.dispatch(syncCartWithCatalogue(action.payload));
+    }
+  },
+});
+
+// Keep guest cart on login without merging, and prevent inheriting another account's cart
+cartPersistenceMiddleware.startListening({
+  matcher: loginUser.fulfilled.match,
   effect: (_action, listenerApi) => {
     const state = listenerApi.getState() as RootState;
     const user = state.auth.user;
@@ -124,25 +163,23 @@ cartPersistenceMiddleware.startListening({
       return;
     }
 
-    const userCart = readCartFromStorage(user.id);
-    const guestCart = readCartFromStorage(null);
-    const mergedCart = mergeCartItems(userCart, guestCart);
-
-    writeCartToStorage(mergedCart, user.id);
-    if (guestCart.length > 0) {
-      removeCartFromStorage(null);
+    const stored = readCartFromStorage();
+    if (stored.ownerId !== null && stored.ownerId !== user.id) {
+      listenerApi.dispatch(clearCart());
+      writeCartToStorage([], user.id);
+      return;
     }
 
-    listenerApi.dispatch(setCartItems(mergedCart));
+    writeCartToStorage(state.cart.items, user.id);
   },
 });
 
-// Switch back to guest cart on logout or unauthorized session expiry, preserving user storage
+// Clear authenticated cart and checkout state on logout or unauthorized session expiry
 cartPersistenceMiddleware.startListening({
   matcher: isAnyOf(logoutUser.fulfilled, forceClearSession),
   effect: (_action, listenerApi) => {
-    const guestCart = readCartFromStorage(null);
-    listenerApi.dispatch(setCartItems(guestCart));
+    listenerApi.dispatch(clearCart());
+    clearCartStorage();
     listenerApi.dispatch(resetCheckout());
   },
 });

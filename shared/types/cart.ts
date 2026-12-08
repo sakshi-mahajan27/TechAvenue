@@ -1,5 +1,7 @@
-// Minimal cart entry persisted in browser storage; full product details are fetched from the backend.
+import type { Product } from "./product.js";
+
+// Cart entry storing the product snapshot and quantity so cart UI needs no backend rehydration.
 export interface CartItem {
-  productId: string;
+  product: Product;
   quantity: number;
 }

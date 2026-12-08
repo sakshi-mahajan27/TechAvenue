@@ -33,18 +33,18 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   const [isRendered, setIsRendered] = useState(isOpen);
   const [isVisible, setIsVisible] = useState(isOpen);
-  const previousRouteRef = useRef(`${location.pathname}${location.search}`);
+  const previousRouteRef = useRef(location.pathname);
 
-  // Automatically close the mobile drawer when React Router navigates to a new route or query string
+  // Automatically close the mobile drawer when React Router navigates to a new route
   useEffect(() => {
-    const currentRoute = `${location.pathname}${location.search}`;
+    const currentRoute = location.pathname;
     if (previousRouteRef.current !== currentRoute) {
       previousRouteRef.current = currentRoute;
       if (isOpen) {
         onClose();
       }
     }
-  }, [location.pathname, location.search, isOpen, onClose]);
+  }, [location.pathname, isOpen, onClose]);
 
   // Manage portal mount/unmount lifecycle so close animation finishes before removing DOM nodes
   useEffect(() => {

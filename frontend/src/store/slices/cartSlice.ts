@@ -1,6 +1,5 @@
-// Shopping cart slice: stores productId/quantity pairs and resolves live pricing from backend.
+// Shopping cart slice: stores active product snapshots and quantities backed by techavenue_cart.
 import {
-  createAsyncThunk,
   createSelector,
   createSlice,
   type PayloadAction,
@@ -10,67 +9,29 @@ import {
   type CartItem,
   type Product,
 } from "@techavenue/shared";
-import { fetchProductsByIds } from "../../services/productService";
-import { getApiErrorMessage } from "../../utils/errorHandler";
-import { normalizeCartItems, readCartFromStorage } from "../../utils/storage";
+import { readCartFromStorage } from "../../utils/storage";
 import type { RootState } from "../store";
 
-type ResolveStatus = "idle" | "loading" | "succeeded" | "failed";
-
 export interface AddToCartPayload {
-  productId: string;
+  product: Product;
   quantity?: number;
 }
 
 export interface CartState {
   items: CartItem[];
-  resolvedProducts: Record<string, Product>;
-  resolveStatus: ResolveStatus;
-  resolveError: string | null;
 }
 
 const initialState: CartState = {
-  items: readCartFromStorage(null),
-  resolvedProducts: {},
-  resolveStatus: "idle",
-  resolveError: null,
+  items: readCartFromStorage().items,
 };
-
-// Hydrates full product records for cart IDs so prices never trust stale LocalStorage data
-export const resolveCartProducts = createAsyncThunk<
-  { requestedIds: string[]; products: Product[] },
-  string[] | undefined,
-  { state: RootState; rejectValue: string }
->(
-  "cart/resolveCartProducts",
-  async (explicitIds, { getState, rejectWithValue, signal }) => {
-    const ids = explicitIds ?? getState().cart.items.map((item) => item.productId);
-    const uniqueIds = Array.from(
-      new Set(ids.map((id) => id.trim()).filter(Boolean))
-    );
-
-    if (uniqueIds.length === 0) {
-      return { requestedIds: [], products: [] };
-    }
-
-    try {
-      const products = await fetchProductsByIds(uniqueIds, signal);
-      return { requestedIds: uniqueIds, products };
-    } catch (err) {
-      return rejectWithValue(
-        getApiErrorMessage(err, "Unable to load cart product details.")
-      );
-    }
-  }
-);
 
 const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    // Adds a product to the cart or increases quantity when it is already present
+    // Adds a product snapshot to the cart or increases quantity when already present
     addToCart(state, action: PayloadAction<AddToCartPayload>) {
-      const productId = action.payload.productId.trim();
+      const productId = action.payload.product.id.trim();
       if (!productId) {
         return;
       }
@@ -80,28 +41,29 @@ const cartSlice = createSlice({
         ? Math.max(1, Math.floor(rawQty))
         : 1;
 
-      const existing = state.items.find((item) => item.productId === productId);
+      const existing = state.items.find((item) => item.product.id === productId);
       if (existing) {
         existing.quantity += quantity;
+        existing.product = action.payload.product;
       } else {
-        state.items.push({ productId, quantity });
+        state.items.push({ product: action.payload.product, quantity });
       }
     },
 
     // Increases quantity by 1 for an existing cart item
     incrementQuantity(state, action: PayloadAction<string>) {
       const existing = state.items.find(
-        (item) => item.productId === action.payload
+        (item) => item.product.id === action.payload
       );
       if (existing) {
         existing.quantity += 1;
       }
     },
 
-    // Removing the last unit deletes the item and clears its cached product metadata
+    // Removing the last unit deletes the item from the cart
     decrementQuantity(state, action: PayloadAction<string>) {
       const index = state.items.findIndex(
-        (item) => item.productId === action.payload
+        (item) => item.product.id === action.payload
       );
       const existing = index !== -1 ? state.items[index] : undefined;
       if (!existing) {
@@ -110,82 +72,35 @@ const cartSlice = createSlice({
 
       if (existing.quantity <= 1) {
         state.items.splice(index, 1);
-        delete state.resolvedProducts[action.payload];
       } else {
         existing.quantity -= 1;
       }
     },
 
-    // Removes an item from the cart and clears its cached product metadata
+    // Removes an item from the cart by product ID
     removeFromCart(state, action: PayloadAction<string>) {
       state.items = state.items.filter(
-        (item) => item.productId !== action.payload
+        (item) => item.product.id !== action.payload
       );
-      delete state.resolvedProducts[action.payload];
     },
 
-    // Empties the cart and resets product resolution tracking
+    // Empties the active shopping cart
     clearCart(state) {
       state.items = [];
-      state.resolvedProducts = {};
-      state.resolveStatus = "idle";
-      state.resolveError = null;
     },
 
-    // Replaces cart items from external sync (such as cross-tab storage updates)
-    setCartItems(state, action: PayloadAction<CartItem[]>) {
-      state.items = normalizeCartItems(action.payload);
-      state.resolveError = null;
-      if (state.items.length === 0) {
-        state.resolvedProducts = {};
-        state.resolveStatus = "idle";
-      }
+    // Updates stored product snapshots when the authoritative catalogue refreshes
+    syncCartWithCatalogue(state, action: PayloadAction<Product[]>) {
+      const catalogueById = new Map(
+        action.payload.map((product) => [product.id, product])
+      );
+      state.items = state.items
+        .map((item) => {
+          const freshProduct = catalogueById.get(item.product.id);
+          return freshProduct ? { ...item, product: freshProduct } : null;
+        })
+        .filter((item): item is CartItem => Boolean(item));
     },
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(resolveCartProducts.pending, (state) => {
-        state.resolveStatus = "loading";
-        state.resolveError = null;
-      })
-      .addCase(resolveCartProducts.fulfilled, (state, action) => {
-        state.resolveStatus = "succeeded";
-        state.resolveError = null;
-
-        const { requestedIds, products } = action.payload;
-        const resolvedMap: Record<string, Product> = {
-          ...state.resolvedProducts,
-        };
-        const returnedIds = new Set<string>();
-
-        for (const product of products) {
-          resolvedMap[product.id] = product;
-          returnedIds.add(product.id);
-        }
-
-        // Prune IDs that were explicitly requested and no longer exist in backend
-        const missingIds = new Set(
-          requestedIds.filter((id) => !returnedIds.has(id))
-        );
-        if (missingIds.size > 0) {
-          state.items = state.items.filter(
-            (item) => !missingIds.has(item.productId)
-          );
-          for (const missingId of missingIds) {
-            delete resolvedMap[missingId];
-          }
-        }
-
-        state.resolvedProducts = resolvedMap;
-      })
-      .addCase(resolveCartProducts.rejected, (state, action) => {
-        if (action.meta.aborted) {
-          return;
-        }
-        state.resolveStatus = "failed";
-        state.resolveError =
-          action.payload ?? "Unable to load cart product details.";
-      });
   },
 });
 
@@ -195,30 +110,20 @@ export const {
   decrementQuantity,
   removeFromCart,
   clearCart,
-  setCartItems,
+  syncCartWithCatalogue,
 } = cartSlice.actions;
 
 export const selectCartItems = (state: RootState) => state.cart.items;
 export const selectCartItemQuantity = (state: RootState, productId: string) =>
-  state.cart.items.find((item) => item.productId === productId)?.quantity ?? 0;
-export const selectCartResolvedProducts = (state: RootState) =>
-  state.cart.resolvedProducts;
-export const selectCartLoading = (state: RootState) =>
-  state.cart.resolveStatus === "loading";
-export const selectCartError = (state: RootState) => state.cart.resolveError;
+  state.cart.items.find((item) => item.product.id === productId)?.quantity ?? 0;
 
-// Memoized totals recalculated only when cart items or resolved product records change
+// Memoized totals derived directly from active cart items and quantities
 export const selectCartItemCount = createSelector([selectCartItems], (items) =>
   items.reduce((sum, item) => sum + item.quantity, 0)
 );
 
-export const selectCartSubtotal = createSelector(
-  [selectCartItems, selectCartResolvedProducts],
-  (items, resolvedProducts) =>
-    items.reduce((total, item) => {
-      const product = resolvedProducts[item.productId];
-      return product ? total + product.price * item.quantity : total;
-    }, 0)
+export const selectCartSubtotal = createSelector([selectCartItems], (items) =>
+  items.reduce((total, item) => total + item.product.price * item.quantity, 0)
 );
 
 export const selectCartPricing = createSelector(

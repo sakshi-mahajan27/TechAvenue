@@ -15,9 +15,8 @@ export interface StoredUser extends User {
   passwordHash: string;
 }
 
-// Lazy loaders + O(1) index maps (productByIdMap, userIdByEmail) synchronized with JSON files
+// In-memory product catalogue array and Map-backed user/order stores with atomic JSON persistence.
 let loadedProducts: Product[] = [];
-const productByIdMap = new Map<string, Product>();
 
 const users = new Map<string, StoredUser>();
 const userIdByEmail = new Map<string, string>();
@@ -62,20 +61,13 @@ function saveOrdersToFile(): void {
   writeJsonArrayAtomic(ORDERS_DATA_PATH, Array.from(orders.values()));
 }
 
-// Loads products.json into memory and builds O(1) productByIdMap lookup
+// Loads products.json into memory without extra product lookup indexes
 export function loadProductsIntoMemory(): Product[] {
   if (!fs.existsSync(PRODUCTS_DATA_PATH)) {
     throw new Error(`Product dataset not found at ${PRODUCTS_DATA_PATH}`);
   }
 
-  const products = readJsonArrayFile<Product>(PRODUCTS_DATA_PATH, "product");
-  productByIdMap.clear();
-
-  for (const product of products) {
-    productByIdMap.set(product.id, product);
-  }
-
-  loadedProducts = products;
+  loadedProducts = readJsonArrayFile<Product>(PRODUCTS_DATA_PATH, "product");
   return loadedProducts;
 }
 
@@ -87,10 +79,7 @@ export function getLoadedProducts(): Product[] {
 }
 
 export function findProductInMemory(id: string): Product | undefined {
-  if (loadedProducts.length === 0) {
-    loadProductsIntoMemory();
-  }
-  return productByIdMap.get(id);
+  return getLoadedProducts().find((product) => product.id === id);
 }
 
 export function normalizeEmail(email: string): string {
@@ -183,11 +172,6 @@ export function createOrderInStore(order: Order): Order {
   orders.set(order.id, order);
   saveOrdersToFile();
   return order;
-}
-
-export function findOrderByIdInStore(id: string): Order | undefined {
-  ensureOrdersLoaded();
-  return orders.get(id);
 }
 
 export function findOrderByNumberInStore(

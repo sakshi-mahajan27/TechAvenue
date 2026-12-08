@@ -1,5 +1,4 @@
-// Responsive shop product grid handling loading spinner, error retry, empty results, and staggered card reveal.
-import { useEffect, useMemo, useRef, useState } from "react";
+// Responsive shop product grid handling loading spinner, error retry, and empty-result states.
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxOpen } from "@fortawesome/free-solid-svg-icons";
 import type { Product } from "@techavenue/shared";
@@ -7,9 +6,6 @@ import { ErrorState } from "../common/ErrorState";
 import { Button } from "../common/Button";
 import { Loader } from "../common/Loader";
 import { ProductCard } from "./ProductCard";
-
-const STAGGER_DELAY_MS = 110;
-const MAX_STAGGER_DELAY_MS = 660;
 
 export interface ProductGridProps {
   products: Product[];
@@ -28,31 +24,6 @@ export function ProductGrid({
   onRetry,
   onResetFilters,
 }: ProductGridProps) {
-  const [transitionCycle, setTransitionCycle] = useState(0);
-  const wasLoadingRef = useRef(isLoading);
-
-  // Signature of visible product IDs used to detect when filter/page results changed
-  const productsSignature = useMemo(
-    () => products.map((product) => product.id).join(","),
-    [products]
-  );
-  const lastSignatureRef = useRef(productsSignature);
-
-  useEffect(() => {
-    const finishedLoading = wasLoadingRef.current && !isLoading;
-    wasLoadingRef.current = isLoading;
-
-    if (isLoading || error) {
-      return;
-    }
-
-    // Increment cycle key only after a settled fetch so newly loaded cards animate cleanly once
-    if (finishedLoading || lastSignatureRef.current !== productsSignature) {
-      lastSignatureRef.current = productsSignature;
-      setTransitionCycle((cycle) => cycle + 1);
-    }
-  }, [isLoading, error, productsSignature]);
-
   if (isLoading) {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
@@ -75,10 +46,7 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div
-        key={`empty-${transitionCycle}`}
-        className="animate-shop-card-enter flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-16 text-center"
-      >
+      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-16 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/70 text-secondary">
           <FontAwesomeIcon
             icon={faBoxOpen}
@@ -106,22 +74,11 @@ export function ProductGrid({
 
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6 xl:grid-cols-4">
-      {products.map((product, index) => {
-        const delayMs = Math.min(
-          index * STAGGER_DELAY_MS,
-          MAX_STAGGER_DELAY_MS
-        );
-
-        return (
-          <div
-            key={`${transitionCycle}-${product.id}`}
-            style={{ animationDelay: `${delayMs}ms` }}
-            className="h-full animate-shop-card-enter"
-          >
-            <ProductCard product={product} />
-          </div>
-        );
-      })}
+      {products.map((product) => (
+        <div key={product.id} className="h-full">
+          <ProductCard product={product} />
+        </div>
+      ))}
     </div>
   );
 }

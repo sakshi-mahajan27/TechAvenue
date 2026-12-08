@@ -18,9 +18,11 @@ import {
 import {
   clearSelectedProduct,
   loadProductById,
+  resetProductFilters,
   selectProductDetailError,
   selectProductDetailLoading,
   selectSelectedProduct,
+  setCategoryFilter,
 } from "../store/slices/productSlice";
 import { Loader } from "../components/common/Loader";
 import { ErrorState } from "../components/common/ErrorState";
@@ -64,16 +66,15 @@ export function ProductDetailsPage() {
   // Dispatches the async thunk to load product details for the route parameter
   const fetchDetails = useCallback(() => {
     if (!id) {
-      return undefined;
+      return;
     }
-    return dispatch(loadProductById(id));
+    void dispatch(loadProductById(id));
   }, [dispatch, id]);
 
-  // Fetch product details on route ID change and abort/reset state when leaving
+  // Fetch product details on route ID change and reset selection when leaving
   useEffect(() => {
-    const promise = fetchDetails();
+    fetchDetails();
     return () => {
-      promise?.abort();
       dispatch(clearSelectedProduct());
     };
   }, [fetchDetails, dispatch]);
@@ -142,7 +143,11 @@ export function ProductDetailsPage() {
         </Link>
         <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" aria-hidden="true" />
         <Link
-          to={`/shop?category=${encodeURIComponent(product.category)}`}
+          to="/shop"
+          onClick={() => {
+            dispatch(resetProductFilters());
+            dispatch(setCategoryFilter(product.category));
+          }}
           className="hover:text-primary"
         >
           {product.category}
@@ -215,7 +220,7 @@ export function ProductDetailsPage() {
                 variant="primary"
                 size="lg"
                 onClick={() =>
-                  dispatch(addToCart({ productId: product.id, quantity: 1 }))
+                  dispatch(addToCart({ product, quantity: 1 }))
                 }
                 className="flex-1 sm:flex-none sm:min-w-[210px]"
               >

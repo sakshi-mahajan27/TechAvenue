@@ -7,7 +7,6 @@ import {
   faTruckFast,
   type IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
-import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
 
 interface BenefitItem {
   icon: IconDefinition;
@@ -43,22 +42,14 @@ const BENEFITS: BenefitItem[] = [
 ];
 
 export function StoreBenefits() {
-  const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
-
   return (
-    <section ref={ref} className="border-t border-border bg-background">
+    <section className="border-t border-border bg-background">
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map((benefit, index) => (
+          {BENEFITS.map((benefit) => (
             <div
               key={benefit.title}
-              style={
-                isRevealed ? { animationDelay: `${index * 220}ms` } : undefined
-              }
-              className={[
-                "rounded-xl border border-border bg-surface p-6",
-                isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
-              ].join(" ")}
+              className="rounded-xl border border-border bg-surface p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md motion-reduce:transform-none"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand/10 text-accent">
                 <FontAwesomeIcon icon={benefit.icon} className="text-lg" aria-hidden="true" />

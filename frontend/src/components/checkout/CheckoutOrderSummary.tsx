@@ -1,44 +1,30 @@
-// Sticky checkout sidebar rendering verified line items, delivery/tax totals, and step action slot.
+// Sticky checkout sidebar rendering cart line items, delivery/tax totals, and step action slot.
 import type { ReactNode } from "react";
 import {
   DELIVERY_OPTION_META,
+  type CartItem,
   type DeliveryMethod,
   type OrderPricingSummary,
-  type Product,
 } from "@techavenue/shared";
-import type { CartItem } from "@techavenue/shared";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
   getPrimaryProductImage,
   handleProductImageError,
 } from "../../utils/productImage";
-import { Loader } from "../common/Loader";
-import { ErrorState } from "../common/ErrorState";
-
-export interface ResolvedCheckoutEntry {
-  item: CartItem;
-  product: Product;
-}
 
 export interface CheckoutOrderSummaryProps {
-  entries: ResolvedCheckoutEntry[];
+  items: CartItem[];
   itemCount: number;
   pricing: OrderPricingSummary;
   deliveryMethod: DeliveryMethod;
-  isLoadingProducts: boolean;
-  productsError: string | null;
-  onRetryProducts: () => void;
   actions: ReactNode;
 }
 
 export function CheckoutOrderSummary({
-  entries,
+  items,
   itemCount,
   pricing,
   deliveryMethod,
-  isLoadingProducts,
-  productsError,
-  onRetryProducts,
   actions,
 }: CheckoutOrderSummaryProps) {
   return (
@@ -47,27 +33,11 @@ export function CheckoutOrderSummary({
         Order Summary
       </h2>
 
-      {isLoadingProducts && entries.length === 0 && (
-        <div className="mt-4">
-          <Loader message="Verifying item prices..." />
-        </div>
-      )}
-
-      {!isLoadingProducts && productsError && entries.length === 0 && (
-        <div className="mt-4">
-          <ErrorState
-            title="Could not load cart items"
-            message={productsError}
-            onRetry={onRetryProducts}
-          />
-        </div>
-      )}
-
-      {entries.length > 0 && (
+      {items.length > 0 && (
         <ul className="mt-5 divide-y divide-border border-y border-border">
-          {entries.map(({ item, product }) => (
+          {items.map(({ product, quantity }) => (
             <li
-              key={item.productId}
+              key={product.id}
               className="flex items-center justify-between gap-4 py-3.5"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -82,12 +52,12 @@ export function CheckoutOrderSummary({
                     {product.name}
                   </p>
                   <p className="text-xs text-secondary">
-                    Qty: {item.quantity} &times; {formatCurrency(product.price)}
+                    Qty: {quantity} &times; {formatCurrency(product.price)}
                   </p>
                 </div>
               </div>
               <span className="shrink-0 text-sm font-semibold text-primary">
-                {formatCurrency(product.price * item.quantity)}
+                {formatCurrency(product.price * quantity)}
               </span>
             </li>
           ))}

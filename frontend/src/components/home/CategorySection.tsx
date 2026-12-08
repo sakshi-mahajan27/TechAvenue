@@ -18,7 +18,11 @@ import {
 import type { ProductCategory } from "@techavenue/shared";
 import { Loader } from "../common/Loader";
 import { ErrorState } from "../common/ErrorState";
-import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
+import { useAppDispatch } from "../../store/hooks";
+import {
+  resetProductFilters,
+  setCategoryFilter,
+} from "../../store/slices/productSlice";
 
 // Maps shared category names to representative FontAwesome hardware icons
 const CATEGORY_ICONS: Record<ProductCategory, IconDefinition> = {
@@ -47,20 +51,11 @@ export function CategorySection({
   error,
   onRetry,
 }: CategorySectionProps) {
-  // Trigger reveal-on-scroll staggered entrance once the section enters the viewport
-  const { ref, isRevealed } = useRevealOnScroll<HTMLElement>();
+  const dispatch = useAppDispatch();
 
   return (
-    <section
-      ref={ref}
-      className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20"
-    >
-      <div
-        className={[
-          "flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end",
-          isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
-        ].join(" ")}
-      >
+    <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Categories
@@ -71,6 +66,7 @@ export function CategorySection({
         </div>
         <Link
           to="/shop"
+          onClick={() => dispatch(resetProductFilters())}
           className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
         >
           <span>Browse all categories</span>
@@ -92,20 +88,15 @@ export function CategorySection({
 
       {!isLoading && !error && (
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((category, index) => (
-            <div
-              key={category}
-              style={
-                isRevealed ? { animationDelay: `${index * 220}ms` } : undefined
-              }
-              className={[
-                "h-full",
-                isRevealed ? "animate-home-reveal" : "opacity-0 translate-y-4",
-              ].join(" ")}
-            >
+          {categories.map((category) => (
+            <div key={category} className="h-full">
               <Link
-                to={`/shop?category=${encodeURIComponent(category)}`}
-                className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:shadow-sm motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                to="/shop"
+                onClick={() => {
+                  dispatch(resetProductFilters());
+                  dispatch(setCategoryFilter(category));
+                }}
+                className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:shadow-md motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-muted/60 text-primary transition-colors duration-200 group-hover:bg-brand group-hover:text-button-text">
                   <FontAwesomeIcon

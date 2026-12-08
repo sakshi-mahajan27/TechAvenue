@@ -1,4 +1,4 @@
-// Order confirmation view: renders itemized order summary either from checkout navigation state or GET /api/orders/:id.
+// Order confirmation view: displays itemized order summary from checkout state or falls back to GET /api/orders.
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -35,9 +35,9 @@ export function OrderConfirmationPage() {
   const [isLoading, setIsLoading] = useState(!initialOrder);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetches order record from backend when loaded via bookmark, refresh, or profile history
+  // Loads the user's orders and locates this order when refreshed or opened directly without router state
   const loadOrder = useCallback(
-    async (signal?: AbortSignal) => {
+    async (isCancelled: () => boolean = () => false) => {
       if (!id) {
         setError("Order ID is missing.");
         setIsLoading(false);
@@ -48,10 +48,18 @@ export function OrderConfirmationPage() {
       setError(null);
 
       try {
-        const fetchedOrder = await orderService.fetchOrderById(id, signal);
-        setOrder(fetchedOrder);
+        const orders = await orderService.fetchMyOrders();
+        if (isCancelled()) {
+          return;
+        }
+        const matched = orders.find((item) => item.id === id) ?? null;
+        if (!matched) {
+          setError("The requested order could not be found.");
+          return;
+        }
+        setOrder(matched);
       } catch (err) {
-        if (signal?.aborted) {
+        if (isCancelled()) {
           return;
         }
         const message = getApiErrorMessage(
@@ -61,7 +69,7 @@ export function OrderConfirmationPage() {
         setError(message);
         toast.error(message, { id: "order-detail-error" });
       } finally {
-        if (!signal?.aborted) {
+        if (!isCancelled()) {
           setIsLoading(false);
         }
       }
@@ -78,11 +86,11 @@ export function OrderConfirmationPage() {
       return;
     }
 
-    const controller = new AbortController();
-    void loadOrder(controller.signal);
+    let cancelled = false;
+    void loadOrder(() => cancelled);
 
     return () => {
-      controller.abort();
+      cancelled = true;
     };
   }, [initialOrder, loadOrder]);
 
@@ -298,15 +306,6 @@ export function OrderConfirmationPage() {
                     : formatCurrency(order.deliveryCharge)}
                 </dd>
               </div>
-
-              {order.discount > 0 && (
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-secondary">Discount</dt>
-                  <dd className="font-medium text-success">
-                    -{formatCurrency(order.discount)}
-                  </dd>
-                </div>
-              )}
             </dl>
 
             <div className="mt-4 flex items-baseline justify-between gap-4">

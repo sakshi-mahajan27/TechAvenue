@@ -20,11 +20,11 @@ export function isSafeInternalRoute(route: unknown): route is string {
 }
 
 export function buildProductReturnState(
-  location: Pick<Location, "pathname" | "search">,
+  location: Pick<Location, "pathname">,
   scrollY: number
 ): ProductNavigationState {
   return {
-    from: `${location.pathname}${location.search}`,
+    from: location.pathname,
     scrollY: Number.isFinite(scrollY) && scrollY >= 0 ? scrollY : 0,
   };
 }

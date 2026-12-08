@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
 import type { ApiSuccess } from "@techavenue/shared";
 import { env } from "./config/env.js";
 import {
@@ -11,12 +12,11 @@ import {
   loadUsersFromFile,
 } from "./store/memoryStore.js";
 import { authRouter } from "./routes/authRoutes.js";
-import { locationRouter } from "./routes/locationRoutes.js";
 import { orderRouter } from "./routes/orderRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
-import { enforceSameOrigin, securityHeaders } from "./middleware/security.js";
+import { csrfProtection } from "./middleware/security.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,7 +27,6 @@ const __dirname = path.dirname(__filename);
  */
 export function createApp(): Express {
   const app = express();
-  app.disable("x-powered-by");
 
   if (env.isProduction) {
     // Trust first reverse-proxy hop so req.ip and req.protocol reflect HTTPS client requests
@@ -38,10 +37,11 @@ export function createApp(): Express {
   loadUsersFromFile();
   loadOrdersFromFile();
 
-  app.use(securityHeaders);
+  // Apply standard HTTP security headers; CSP disabled to permit external product images and inline theme script
+  app.use(helmet({ contentSecurityPolicy: false }));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
-  app.use("/api", enforceSameOrigin);
+  app.use("/api", csrfProtection);
 
   app.get(
     "/api/health",
@@ -54,7 +54,6 @@ export function createApp(): Express {
   );
 
   app.use("/api/auth", authRouter);
-  app.use("/api/location", locationRouter);
   app.use("/api/orders", orderRouter);
   app.use("/api/products", productRouter);
 

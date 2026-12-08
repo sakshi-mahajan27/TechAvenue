@@ -1,17 +1,13 @@
-// Checkout Step 1: captures and validates shipping address details with optional browser geolocation autofill.
-import { useEffect, useMemo, useRef, useState } from "react";
+// Checkout Step 1: captures and validates shipping address details with authenticated user contact autofill.
+import { useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faArrowRight,
   faBagShopping,
-  faCircleCheck,
-  faCircleExclamation,
-  faLocationCrosshairs,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   addressSchema,
@@ -21,13 +17,15 @@ import {
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { selectAuthUser } from "../store/slices/authSlice";
 import {
+  selectCartItemCount,
+  selectCartItems,
+  selectCartSubtotal,
+} from "../store/slices/cartSlice";
+import {
   selectCheckoutAddress,
   selectCheckoutDeliveryMethod,
   setCheckoutAddress,
 } from "../store/slices/checkoutSlice";
-import { useResolvedCart } from "../hooks/useResolvedCart";
-import * as locationService from "../services/locationService";
-import { getApiErrorMessage } from "../utils/errorHandler";
 import { Input } from "../components/common/Input";
 import { Button } from "../components/common/Button";
 import { CheckoutStepper } from "../components/checkout/CheckoutStepper";
@@ -40,30 +38,9 @@ export function CheckoutPage() {
   const user = useAppSelector(selectAuthUser);
   const savedAddress = useAppSelector(selectCheckoutAddress);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
-  const {
-    items,
-    resolvedEntries,
-    itemCount,
-    subtotal,
-    isLoading: isLoadingProducts,
-    error: productsError,
-    retryResolve,
-  } = useResolvedCart();
-
-  const [isLocating, setIsLocating] = useState(false);
-  const [locationFeedback, setLocationFeedback] = useState<{
-    tone: "success" | "warning" | "error";
-    message: string;
-    attribution?: string;
-  } | null>(null);
-  const locationAbortRef = useRef<AbortController | null>(null);
-
-  // Abort any pending reverse-geocode request if the shopper leaves checkout
-  useEffect(() => {
-    return () => {
-      locationAbortRef.current?.abort();
-    };
-  }, []);
+  const items = useAppSelector(selectCartItems);
+  const itemCount = useAppSelector(selectCartItemCount);
+  const subtotal = useAppSelector(selectCartSubtotal);
 
   const pricing = useMemo(
     () => calculateOrderPricing(subtotal, deliveryMethod),
@@ -91,7 +68,6 @@ export function CheckoutPage() {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<AddressInput>({
     resolver: zodResolver(addressSchema),
@@ -104,193 +80,6 @@ export function CheckoutPage() {
       reset(defaultValues);
     }
   }, [savedAddress, user, isDirty, reset, defaultValues]);
-
-  // Resolves browser GPS coordinates via the backend reverse-geocode proxy to prefill Indian addresses
-  const handleUseCurrentLocation = () => {
-    // Geolocation API requires HTTPS in production browsers (localhost is exempt)
-    if (!window.isSecureContext) {
-      const message =
-        "Location access requires a secure HTTPS connection.";
-
-      setLocationFeedback({ tone: "error", message });
-      toast.error(message, { id: "geo-insecure" });
-      return;
-    }
-
-    if (!("geolocation" in navigator)) {
-      const message =
-        "Location services are unavailable in your browser. Please enter your address manually.";
-
-      setLocationFeedback({ tone: "error", message });
-      toast.error(message, { id: "geo-unsupported" });
-      return;
-    }
-
-    locationAbortRef.current?.abort();
-
-    const controller = new AbortController();
-    locationAbortRef.current = controller;
-
-    setIsLocating(true);
-    setLocationFeedback(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        void (async () => {
-          try {
-            const { latitude, longitude } = position.coords;
-
-            const result = await locationService.reverseGeocode(
-              latitude,
-              longitude,
-              controller.signal
-            );
-
-            if (controller.signal.aborted) {
-              return;
-            }
-
-            const { address, attribution } = result;
-
-            if (!address.withinIndia) {
-              const message =
-                "Delivery is currently available only within India.";
-
-              setLocationFeedback({
-                tone: "warning",
-                message,
-                attribution,
-              });
-
-              toast.error(message, { id: "geo-outside-india" });
-              return;
-            }
-
-            let populatedCount = 0;
-
-            const applyField = (
-              field: keyof AddressInput,
-              value?: string
-            ) => {
-              const trimmed = value?.trim();
-
-              if (!trimmed) {
-                return;
-              }
-
-              setValue(field, trimmed, {
-                shouldDirty: true,
-                shouldValidate: true,
-              });
-
-              populatedCount += 1;
-            };
-
-            applyField("addressLine1", address.addressLine1);
-            applyField("addressLine2", address.addressLine2);
-            applyField("city", address.city);
-            applyField("state", address.state);
-            applyField("postalCode", address.postalCode);
-            applyField("country", address.country);
-
-            if (populatedCount === 0) {
-              const message =
-                "Location detected, but address details were incomplete. Please enter your address manually.";
-
-              setLocationFeedback({
-                tone: "warning",
-                message,
-                attribution,
-              });
-
-              toast.error(message, { id: "geo-incomplete" });
-              return;
-            }
-
-            setLocationFeedback({
-              tone: "success",
-              message:
-                "Address detected successfully. Please review and update the details if required.",
-              attribution,
-            });
-
-            toast.success("Address updated successfully.", {
-              id: "geo-success",
-            });
-          } catch (err) {
-            if (controller.signal.aborted) {
-              return;
-            }
-
-            const message = getApiErrorMessage(
-              err,
-              "Unable to retrieve your address. Please enter it manually."
-            );
-
-            setLocationFeedback({ tone: "error", message });
-
-            toast.error(message, {
-              id: "geo-service-error",
-            });
-          } finally {
-            if (!controller.signal.aborted) {
-              setIsLocating(false);
-            }
-          }
-        })();
-      },
-
-      (geoError) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setIsLocating(false);
-
-        let message: string;
-
-        switch (geoError.code) {
-          case geoError.PERMISSION_DENIED:
-            message =
-              "Location access denied. Please click the site settings icon beside the browser address bar, allow Location access, and try again.";
-            break;
-
-          case geoError.POSITION_UNAVAILABLE:
-            message =
-              "Unable to detect your location. Please enable your device location services and try again.";
-            break;
-
-          case geoError.TIMEOUT:
-            message =
-              "Location request timed out. Please try again.";
-            break;
-
-          default:
-            message =
-              "Unable to access your location. Please enter your address manually.";
-        }
-
-        setLocationFeedback({
-          tone: "warning",
-          message,
-        });
-
-        toast.error(message, {
-          id: "geo-error",
-        });
-      },
-
-      {
-        enableHighAccuracy: true,
-        timeout: 20000,
-        maximumAge: 0,
-      }
-    );
-  };
 
   const onSubmit = (values: AddressInput) => {
     if (items.length === 0) {
@@ -354,65 +143,14 @@ export function CheckoutPage() {
         >
           <div className="lg:col-span-7">
             <section className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div>
-                  <h2 className="font-heading text-xl font-bold text-primary">
-                    Delivery Address
-                  </h2>
-                  <p className="mt-1 text-sm text-secondary">
-                    Enter your shipping details before choosing delivery speed.
-                  </p>
-                </div>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  isLoading={isLocating}
-                  onClick={handleUseCurrentLocation}
-                  className="shrink-0"
-                >
-                  <FontAwesomeIcon
-                    icon={faLocationCrosshairs}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {isLocating ? "Detecting..." : "Use Current Location"}
-                  </span>
-                </Button>
+              <div>
+                <h2 className="font-heading text-xl font-bold text-primary">
+                  Delivery Address
+                </h2>
+                <p className="mt-1 text-sm text-secondary">
+                  Enter your shipping details before choosing delivery speed.
+                </p>
               </div>
-
-              {locationFeedback && (
-                <div
-                  role="status"
-                  className={[
-                    "mt-5 flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-xs sm:text-sm",
-                    locationFeedback.tone === "success"
-                      ? "border-success/30 bg-success/10 text-success"
-                      : locationFeedback.tone === "warning"
-                        ? "border-border bg-background text-primary"
-                        : "border-error/30 bg-error/10 text-error",
-                  ].join(" ")}
-                >
-                  <FontAwesomeIcon
-                    icon={
-                      locationFeedback.tone === "success"
-                        ? faCircleCheck
-                        : faCircleExclamation
-                    }
-                    className="mt-0.5 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p>{locationFeedback.message}</p>
-                    {locationFeedback.attribution && (
-                      <p className="text-[11px] opacity-80">
-                        {locationFeedback.attribution}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
 
               <div className="mt-6 space-y-5">
                 <Input
@@ -526,24 +264,17 @@ export function CheckoutPage() {
 
           <aside className="lg:col-span-5">
             <CheckoutOrderSummary
-              entries={resolvedEntries}
+              items={items}
               itemCount={itemCount}
               pricing={pricing}
               deliveryMethod={deliveryMethod}
-              isLoadingProducts={isLoadingProducts}
-              productsError={productsError}
-              onRetryProducts={() => void retryResolve()}
               actions={
                 <Button
                   type="submit"
                   variant="primary"
                   size="lg"
                   fullWidth
-                  disabled={
-                    isSubmitting ||
-                    isLoadingProducts ||
-                    resolvedEntries.length === 0
-                  }
+                  disabled={isSubmitting || items.length === 0}
                 >
                   <span>Continue to Delivery</span>
                   <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />

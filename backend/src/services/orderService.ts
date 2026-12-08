@@ -13,7 +13,6 @@ import {
   findOrderByNumberInStore,
   findOrdersByUserIdInStore,
   findProductInMemory,
-  findOrderByIdInStore,
 } from "../store/memoryStore.js";
 import { AppError } from "../utils/AppError.js";
 import { generateId } from "../utils/generateId.js";
@@ -110,6 +109,18 @@ export function createOrder(userId: string, input: CreateOrderInput): Order {
 
   const deliveryMethod: DeliveryMethod = input.deliveryMethod ?? "standard";
   const pricing = calculateOrderPricing(subtotal, deliveryMethod);
+
+  // Reject order placement if locally stored cart totals no longer match authoritative backend pricing
+  if (
+    input.expectedTotal !== undefined &&
+    Math.round(input.expectedTotal) !== pricing.total
+  ) {
+    throw new AppError(
+      "Product prices or totals have changed. Please review your updated cart total before placing your order.",
+      409
+    );
+  }
+
   const createdAt = new Date();
   const id = generateId();
 
@@ -124,7 +135,6 @@ export function createOrder(userId: string, input: CreateOrderInput): Order {
     subtotal: pricing.subtotal,
     tax: pricing.tax,
     deliveryCharge: pricing.deliveryCharge,
-    discount: pricing.discount,
     total: pricing.total,
     estimatedDeliveryDate: calculateEstimatedDeliveryDate(
       createdAt,
@@ -139,23 +149,4 @@ export function createOrder(userId: string, input: CreateOrderInput): Order {
 
 export function getOrdersForUser(userId: string): Order[] {
   return findOrdersByUserIdInStore(userId);
-}
-
-/**
- * Returns an order only if it belongs to the requesting user; rejects cross-user access with 403.
- */
-export function getOrderByIdForUser(orderId: string, userId: string): Order {
-  const order = findOrderByIdInStore(orderId);
-  if (!order) {
-    throw new AppError("Order not found.", 404);
-  }
-
-  if (order.userId !== userId) {
-    throw new AppError(
-      "You do not have permission to view this order.",
-      403
-    );
-  }
-
-  return order;
 }

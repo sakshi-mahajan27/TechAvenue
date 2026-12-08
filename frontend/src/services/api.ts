@@ -8,12 +8,13 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler): void {
   onUnauthorized = handler;
 }
 
-// Shared Axios instance sending HTTP-only session cookies with every /api request
+// Shared Axios instance sending HTTP-only session cookies and CSRF header with every /api request
 export const api = axios.create({
   baseURL: "/api",
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
+    "X-Requested-With": "XMLHttpRequest",
   },
 });
 

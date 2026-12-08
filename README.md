@@ -1,6 +1,6 @@
 # TechAvenue
 
-TechAvenue is a modern electronics e-commerce storefront designed to deliver a fast, clean shopping experience across desktop and mobile devices. Users can browse 240 curated electronics products across 10 categories, compare ratings and discounts, manage a persistent shopping cart, autofill shipping addresses using geolocation, and place orders through a guided multi-step checkout flow.
+TechAvenue is a modern electronics e-commerce storefront designed to deliver a fast, clean shopping experience across desktop and mobile devices. Users can browse 240 curated electronics products across 10 categories, compare ratings and discounts, manage a persistent shopping cart, and place orders through a guided multi-step checkout flow.
 
 ---
 
@@ -9,10 +9,10 @@ TechAvenue is a modern electronics e-commerce storefront designed to deliver a f
 - **Curated Electronics Catalogue:** Browse 240 electronics products across 10 categories with detailed specifications and fallback images.
 - **Smart Browsing & Discovery:** Filter by category, brand, and price range, search products in real time, paginate results, and sort by featured items, price, rating, or discount percentage.
 - **Ratings & Dynamic Discounts:** Star ratings, review counts, and live discount badges calculated from original and selling prices.
-- **Context-Preserving Navigation:** Return directly from product details to your previous page, filters, sort order, page number, and scroll position.
+- **Context-Preserving Navigation:** Return from product details to your previous page, active Redux filters, sort order, page number, and scroll position.
 - **User Accounts & Order History:** Secure sign-up and sign-in with HTTP-only cookie sessions and a personal profile showing past orders.
-- **Persistent Shopping Cart:** Add items, adjust quantities, clear the cart with confirmation, and automatically merge guest cart items upon sign-in.
-- **Guided 3-Step Checkout:** Enter delivery details (with optional current-location address autofill), select Standard or Express delivery, confirm payment method, and view order confirmation.
+- **Persistent Shopping Cart:** Add items, adjust quantities, clear the cart with confirmation, preserve guest carts across sign-in, and isolate carts across accounts (`techavenue_cart`).
+- **Guided 3-Step Checkout:** Enter delivery details (with authenticated profile contact autofill), select Standard or Express delivery, confirm payment method, and view order confirmation.
 - **Light & Dark Themes:** Switch smoothly between Light and Dark themes with preference persistence across visits.
 - **Responsive Experience:** Mobile navigation drawer, centered loading indicators, toast notifications, and a custom 404 page.
 
@@ -32,9 +32,8 @@ TechAvenue is a modern electronics e-commerce storefront designed to deliver a f
 ### Backend & Shared
 - **Node.js** & **Express 5** (REST API server and production static host)
 - **TypeScript** & **Zod** (shared types, validation schemas, pricing, and discount utilities in `shared/`)
-- **JSON Web Tokens (`jsonwebtoken`)** & **`bcryptjs`** (authentication and password hashing)
+- **Helmet**, **`express-rate-limit`**, **JSON Web Tokens (`jsonwebtoken`)**, & **`bcryptjs`** (security headers, auth rate limiting, session authentication, and password hashing)
 - **JSON File & In-Memory Store** (product catalogue, user accounts, and order storage without an external database)
-- **OpenStreetMap Nominatim Proxy** (reverse geocoding for checkout address autofill)
 
 ---
 
@@ -53,7 +52,7 @@ TechAvenue/
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── schemas/                  # authSchema.ts, orderSchema.ts
-│   ├── types/                    # api, cart, location, order, product, user
+│   ├── types/                    # api, cart, order, product, user
 │   └── utils/                    # calculateDiscountPercentage.ts, orderPricing.ts
 ├── backend/
 │   ├── .env.example
@@ -64,10 +63,10 @@ TechAvenue/
 │       ├── app.ts
 │       ├── server.ts
 │       ├── config/               # env.ts
-│       ├── controllers/          # auth, location, order, product
-│       ├── middleware/           # authenticate, errorHandler, notFound, rateLimit, security, validate
-│       ├── routes/               # authRoutes, locationRoutes, orderRoutes, productRoutes
-│       ├── services/             # auth, location, order, product
+│       ├── controllers/          # auth, order, product
+│       ├── middleware/           # authenticate, errorHandler, notFound, security, validate
+│       ├── routes/               # authRoutes, orderRoutes, productRoutes
+│       ├── services/             # auth, order, product
 │       ├── store/                # memoryStore.ts
 │       ├── types/                # express.d.ts
 │       └── utils/                # AppError.ts, generateId.ts
@@ -78,16 +77,16 @@ TechAvenue/
     ├── vite.config.ts
     ├── public/
     │   ├── favicon.svg
-    │   └── images/               # logo.png, pageNotFound.png, fallback_image.jpg
+    │   └── images/               # logo.png, homePage.png, pageNotFound.png, fallback_image.jpg
     └── src/
         ├── App.tsx
         ├── index.css
         ├── main.tsx
         ├── components/           # cart, checkout, common, home, layout, product, profile
-        ├── hooks/                # useRestoreScroll.ts, useRevealOnScroll.ts
+        ├── hooks/                # useRestoreScroll.ts
         ├── pages/                # Home, Shop, ProductDetails, Cart, Checkout, Delivery, Payment, OrderConfirmation, Profile, Login, Register, NotFound
         ├── routes/               # ProtectedRoute.tsx
-        ├── services/             # api, auth, location, order, product
+        ├── services/             # api, auth, order, product
         ├── store/                # store.ts, hooks.ts, slices (auth, cart, checkout, product, theme)
         └── utils/                # errorHandler, formatCurrency, formatDate, productImage, productNavigation, storage
 ```

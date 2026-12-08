@@ -11,7 +11,6 @@ export interface CartSummaryProps {
   deliveryCharge: number;
   total: number;
   isAuthenticated: boolean;
-  isResolving?: boolean;
   onCheckout: () => void;
 }
 
@@ -22,11 +21,10 @@ export function CartSummary({
   deliveryCharge,
   total,
   isAuthenticated,
-  isResolving = false,
   onCheckout,
 }: CartSummaryProps) {
-  // Disable checkout while cart is empty or while item pricing is still syncing with the backend
-  const isCheckoutDisabled = itemCount === 0 || isResolving;
+  // Disable checkout while cart is empty
+  const isCheckoutDisabled = itemCount === 0;
 
   return (
     <aside className="rounded-xl border border-border bg-surface p-5 sm:p-6">

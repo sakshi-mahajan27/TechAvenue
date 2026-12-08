@@ -29,7 +29,7 @@ export interface Product {
   featured: boolean;
 }
 
-// Supported backend sorting options; "featured" acts as the default Shop order
+// Supported sorting options; "featured" acts as the default Shop order
 export const PRODUCT_SORT_OPTIONS = [
   "featured",
   "price-asc",
@@ -42,30 +42,10 @@ export const PRODUCT_SORT_OPTIONS = [
 
 export type ProductSortOption = (typeof PRODUCT_SORT_OPTIONS)[number];
 
-export interface PaginationMeta {
-  currentPage: number;
-  pageSize: number;
-  totalProducts: number;
-  totalPages: number;
-}
-
 export interface ProductListData {
   products: Product[];
-  pagination: PaginationMeta;
 }
 
 export interface ProductDetailData {
   product: Product;
-}
-
-export interface ProductBatchData {
-  products: Product[];
-}
-
-export interface CategoriesData {
-  categories: ProductCategory[];
-}
-
-export interface BrandsData {
-  brands: string[];
 }

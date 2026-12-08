@@ -1,7 +1,11 @@
-import type { CartItem } from "@techavenue/shared";
+import type { CartItem, Product } from "@techavenue/shared";
 
-export const CART_STORAGE_PREFIX = "store:cart:v1";
-const GUEST_CART_KEY = `${CART_STORAGE_PREFIX}:guest`;
+export const CART_STORAGE_KEY = "techavenue_cart";
+
+export interface StoredCartData {
+  ownerId: string | null;
+  items: CartItem[];
+}
 
 function canUseLocalStorage(): boolean {
   return (
@@ -9,25 +13,34 @@ function canUseLocalStorage(): boolean {
   );
 }
 
-/**
- * Builds the LocalStorage key for the active user or guest session.
- */
-export function getCartStorageKey(userId?: string | null): string {
-  const normalizedId = typeof userId === "string" ? userId.trim() : "";
-  return normalizedId
-    ? `${CART_STORAGE_PREFIX}:${normalizedId}`
-    : GUEST_CART_KEY;
+function isValidStoredProduct(raw: unknown): raw is Product {
+  if (!raw || typeof raw !== "object") {
+    return false;
+  }
+
+  const product = raw as Record<string, unknown>;
+  return (
+    typeof product.id === "string" &&
+    product.id.trim().length > 0 &&
+    typeof product.name === "string" &&
+    typeof product.brand === "string" &&
+    typeof product.category === "string" &&
+    typeof product.price === "number" &&
+    Number.isFinite(product.price) &&
+    product.price >= 0 &&
+    Array.isArray(product.images)
+  );
 }
 
 /**
- * Validates and normalizes untrusted parsed JSON into deduplicated cart items.
+ * Validates and deduplicates parsed cart entries into CartItem[] with product snapshots.
  */
 export function normalizeCartItems(raw: unknown): CartItem[] {
   if (!Array.isArray(raw)) {
     return [];
   }
 
-  const quantityById = new Map<string, number>();
+  const itemById = new Map<string, CartItem>();
 
   for (const entry of raw) {
     if (!entry || typeof entry !== "object") {
@@ -35,11 +48,12 @@ export function normalizeCartItems(raw: unknown): CartItem[] {
     }
 
     const record = entry as Record<string, unknown>;
-    const productId =
-      typeof record.productId === "string" ? record.productId.trim() : "";
-    const quantity = Number(record.quantity);
+    if (!isValidStoredProduct(record.product)) {
+      continue;
+    }
 
-    if (!productId || !Number.isFinite(quantity)) {
+    const quantity = Number(record.quantity);
+    if (!Number.isFinite(quantity)) {
       continue;
     }
 
@@ -48,81 +62,94 @@ export function normalizeCartItems(raw: unknown): CartItem[] {
       continue;
     }
 
-    quantityById.set(
-      productId,
-      (quantityById.get(productId) ?? 0) + normalizedQty
-    );
+    const productId = record.product.id.trim();
+    const existing = itemById.get(productId);
+    if (existing) {
+      existing.quantity += normalizedQty;
+    } else {
+      itemById.set(productId, {
+        product: { ...record.product, id: productId },
+        quantity: normalizedQty,
+      });
+    }
   }
 
-  return Array.from(quantityById.entries()).map(([productId, quantity]) => ({
-    productId,
-    quantity,
-  }));
+  return Array.from(itemById.values());
 }
 
 /**
- * Reads cart items from LocalStorage safely, returning an empty array on missing or malformed data.
+ * Reads the active cart and its owner identifier safely from LocalStorage.
  */
-export function readCartFromStorage(userId?: string | null): CartItem[] {
+export function readCartFromStorage(): StoredCartData {
   if (!canUseLocalStorage()) {
-    return [];
+    return { ownerId: null, items: [] };
   }
 
   try {
-    const rawValue = window.localStorage.getItem(getCartStorageKey(userId));
+    const rawValue = window.localStorage.getItem(CART_STORAGE_KEY);
     if (!rawValue) {
-      return [];
+      return { ownerId: null, items: [] };
     }
-    return normalizeCartItems(JSON.parse(rawValue));
+
+    const parsed: unknown = JSON.parse(rawValue);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ownerId: null, items: [] };
+    }
+
+    const record = parsed as Record<string, unknown>;
+    const ownerId =
+      typeof record.ownerId === "string" && record.ownerId.trim().length > 0
+        ? record.ownerId.trim()
+        : null;
+
+    return {
+      ownerId,
+      items: normalizeCartItems(record.items),
+    };
   } catch {
-    return [];
+    return { ownerId: null, items: [] };
   }
 }
 
 /**
- * Persists cart items to LocalStorage under the user-scoped or guest key.
+ * Persists the active cart items and optional owner ID under the single techavenue_cart key.
  */
 export function writeCartToStorage(
   items: readonly CartItem[],
-  userId?: string | null
+  ownerId: string | null = null
 ): void {
   if (!canUseLocalStorage()) {
     return;
   }
 
   try {
-    window.localStorage.setItem(
-      getCartStorageKey(userId),
-      JSON.stringify(normalizeCartItems(items))
-    );
+    const normalizedOwner =
+      typeof ownerId === "string" && ownerId.trim().length > 0
+        ? ownerId.trim()
+        : null;
+    const payload: StoredCartData = {
+      ownerId: normalizedOwner,
+      items: normalizeCartItems(items),
+    };
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage quota or private browsing write restrictions
   }
 }
 
 /**
- * Removes stored cart items for the specified user or guest session.
+ * Removes the stored active cart from LocalStorage.
  */
-export function removeCartFromStorage(userId?: string | null): void {
+export function clearCartStorage(): void {
   if (!canUseLocalStorage()) {
     return;
   }
 
   try {
-    window.localStorage.removeItem(getCartStorageKey(userId));
+    window.localStorage.removeItem(CART_STORAGE_KEY);
   } catch {
     // Ignore storage access errors
   }
-}
-
-/**
- * Merges two cart arrays by summing quantities for matching product IDs.
- */
-export function mergeCartItems(
-  primary: readonly CartItem[],
-  secondary: readonly CartItem[]
-): CartItem[] {
-  return normalizeCartItems([...primary, ...secondary]);
 }
 
 export type ThemeMode = "light" | "dark";

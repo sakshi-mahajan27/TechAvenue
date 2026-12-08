@@ -5,7 +5,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { calculateOrderPricing } from "@techavenue/shared";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useResolvedCart } from "../hooks/useResolvedCart";
+import {
+  selectCartItemCount,
+  selectCartItems,
+  selectCartSubtotal,
+} from "../store/slices/cartSlice";
 import {
   confirmCheckoutDelivery,
   selectCheckoutAddress,
@@ -26,15 +30,9 @@ export function DeliveryPage() {
   const addressValidated = useAppSelector(selectCheckoutAddressValidated);
   const deliveryMethod = useAppSelector(selectCheckoutDeliveryMethod);
 
-  const {
-    items,
-    resolvedEntries,
-    itemCount,
-    subtotal,
-    isLoading: isLoadingProducts,
-    error: productsError,
-    retryResolve,
-  } = useResolvedCart();
+  const items = useAppSelector(selectCartItems);
+  const itemCount = useAppSelector(selectCartItemCount);
+  const subtotal = useAppSelector(selectCartSubtotal);
 
   // Recompute delivery fee and order totals dynamically as the delivery tier changes
   const pricing = useMemo(
@@ -128,13 +126,10 @@ export function DeliveryPage() {
 
         <aside className="lg:col-span-5">
           <CheckoutOrderSummary
-            entries={resolvedEntries}
+            items={items}
             itemCount={itemCount}
             pricing={pricing}
             deliveryMethod={deliveryMethod}
-            isLoadingProducts={isLoadingProducts}
-            productsError={productsError}
-            onRetryProducts={() => void retryResolve()}
             actions={
               <>
                 <Button
@@ -142,7 +137,7 @@ export function DeliveryPage() {
                   variant="primary"
                   size="lg"
                   fullWidth
-                  disabled={isLoadingProducts || resolvedEntries.length === 0}
+                  disabled={items.length === 0}
                   onClick={handleContinueToPayment}
                 >
                   <span>Continue to Payment</span>

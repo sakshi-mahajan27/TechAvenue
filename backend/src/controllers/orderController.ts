@@ -1,4 +1,4 @@
-// Handle POST /api/orders, GET /api/orders, and GET /api/orders/:id for authenticated users.
+// Handle POST /api/orders and GET /api/orders for authenticated users.
 import type { Request, Response } from "express";
 import {
   createOrderSchema,
@@ -48,28 +48,5 @@ export function listOrders(
   res.status(200).json({
     success: true,
     data: { orders },
-  });
-}
-
-// GET /api/orders/:id: fetches a single order after verifying user ownership
-export function getOrderById(
-  req: Request,
-  res: Response<ApiSuccess<OrderData>>
-): void {
-  if (!req.user) {
-    throw new AppError("Authentication required.", 401);
-  }
-
-  const rawId = req.params.id;
-  const orderId = Array.isArray(rawId) ? rawId[0] : rawId;
-  if (!orderId || !orderId.trim()) {
-    throw new AppError("Order ID is required.", 400);
-  }
-
-  const order = orderService.getOrderByIdForUser(orderId.trim(), req.user.id);
-
-  res.status(200).json({
-    success: true,
-    data: { order },
   });
 }
